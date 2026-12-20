@@ -1,0 +1,10 @@
+{
+	"name": "kit-bench-ssr",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	}
+}
