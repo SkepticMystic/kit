@@ -210,24 +210,40 @@ function get_name(node) {
 }
 
 /**
+ * The last content and page options of each analysed file. Callers analyse every route module
+ * whenever one of them changes, so only parse a file again if its content changed
+ * @type {Map<string, { input: string, page_options: PageOptions | null }>}
+ */
+const page_options_cache = new Map();
+
+/**
  * Reads and statically analyses a file for page options
  * @param {string} filepath
  * @param {string} root The project root directory
  * @returns {PageOptions | null} Returns the page options for the file or `null` if unanalysable
  */
 export function get_page_options(filepath, root) {
-	const input = read(path.resolve(root, filepath));
+	const file = path.resolve(root, filepath);
+	const input = read(file);
 
-	try {
-		const page_options = statically_analyse_page_options(filepath, input);
-		if (page_options === null) {
-			return null;
+	let cached = page_options_cache.get(file);
+
+	if (cached?.input !== input) {
+		/** @type {PageOptions | null} */
+		let page_options = null;
+
+		try {
+			page_options = statically_analyse_page_options(filepath, input);
+		} catch {
+			// unanalysable
 		}
 
-		return page_options;
-	} catch {
-		return null;
+		cached = { input, page_options };
+		page_options_cache.set(file, cached);
 	}
+
+	// return a copy so that callers can't change the cached result
+	return cached.page_options && { ...cached.page_options };
 }
 
 /**
