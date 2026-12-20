@@ -613,6 +613,9 @@ class LazyFile {
 }
 
 const path_regex = /^[a-zA-Z_$]\w*(\.[a-zA-Z_$]\w*|\[(?:0|[1-9]\d*)\])*$/;
+const path_separator_regex = /\.|\[|\]/;
+const leading_digit_regex = /^\d/;
+const digits_regex = /^\d+$/;
 
 /** The largest valid array index */
 const MAX_ARRAY_INDEX = 2 ** 32 - 2;
@@ -625,11 +628,11 @@ export function split_path(path) {
 		e.form_field_invalid_name({ name: path });
 	}
 
-	const keys = path.split(/\.|\[|\]/).filter(Boolean);
+	const keys = path.split(path_separator_regex).filter(Boolean);
 
 	// larger numbers are not array indexes, but would still be treated as such,
 	// which would throw off the counting in `check_gaps`
-	if (keys.some((key) => /^\d/.test(key) && Number(key) > MAX_ARRAY_INDEX)) {
+	if (keys.some((key) => leading_digit_regex.test(key) && Number(key) > MAX_ARRAY_INDEX)) {
 		e.form_field_invalid_name({ name: path });
 	}
 
@@ -660,7 +663,7 @@ export function deep_set(object, keys, value) {
 
 		check_prototype_pollution(key);
 
-		const is_array = /^\d+$/.test(keys[i + 1]);
+		const is_array = digits_regex.test(keys[i + 1]);
 		const inner = Object.hasOwn(current, key) ? current[key] : undefined;
 		const exists = inner != null;
 
@@ -1066,7 +1069,7 @@ export function create_field_proxy(context, target = {}, path = []) {
 			if (typeof prop === 'symbol') return target[prop];
 
 			// array access like jobs[0]
-			const next = [...path, /^\d+$/.test(prop) ? parseInt(prop, 10) : prop];
+			const next = [...path, digits_regex.test(prop) ? parseInt(prop, 10) : prop];
 
 			return create_field_proxy(context, create_field_method(context, path, prop), next);
 		}
