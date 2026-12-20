@@ -21,7 +21,7 @@ import { get_manifest_routes } from '../../../core/sync/write_app_manifest.js';
 import { write_client_manifest } from '../../../core/sync/write_client_manifest.js';
 import { logger, runtime_directory } from '../../../core/utils.js';
 import { compact } from '../../../utils/array.js';
-import { copy, read, resolve_entry, walk } from '../../../utils/filesystem.js';
+import { copy, read, resolve_entry } from '../../../utils/filesystem.js';
 import { posixify } from '../../../utils/os.js';
 import { stackless } from '../../../utils/error.js';
 import * as e from '../../../messages/build-errors.js';
@@ -454,10 +454,14 @@ export function plugin_compile(
 				// are known from `manifest_data`. `immutable` and `prerendered` are not
 				// known yet — they get sentinel strings that are replaced after
 				// the client build and after prerendering respectively.
-				replace_manifest_placeholder_variables(server_chunks, `${out}/server`, {
-					assets: manifest_data.assets.map((asset) => ({ path: asset.file })),
-					routes: get_manifest_routes(manifest_data.routes)
-				});
+				const server_placeholder_files = replace_manifest_placeholder_variables(
+					server_chunks,
+					`${out}/server`,
+					{
+						assets: manifest_data.assets.map((asset) => ({ path: asset.file })),
+						routes: get_manifest_routes(manifest_data.routes)
+					}
+				);
 
 				vite_server_manifest = /** @type {Manifest} */ (
 					JSON.parse(read(`${out}/server/.vite/manifest.json`))
@@ -534,6 +538,9 @@ export function plugin_compile(
 				const skip_client_build = manifest_data.nodes.every(
 					(node) => node.page_options?.csr === false
 				);
+
+				/** @type {string[]} */
+				let client_placeholder_files = [];
 
 				if (
 					!skip_client_build &&
@@ -652,15 +659,19 @@ export function plugin_compile(
 					// for now — it's replaced after prerendering completes.
 					immutable = collect_immutable(vite_client_manifest, kit.appDir, inlined);
 
-					replace_manifest_placeholder_variables(client_chunks, `${out}/client`, {
-						immutable,
-						assets: manifest_data.assets.map((asset) => ({ path: asset.file })),
-						routes: get_manifest_routes(manifest_data.routes)
-					});
+					client_placeholder_files = replace_manifest_placeholder_variables(
+						client_chunks,
+						`${out}/client`,
+						{
+							immutable,
+							assets: manifest_data.assets.map((asset) => ({ path: asset.file })),
+							routes: get_manifest_routes(manifest_data.routes)
+						}
+					);
 
 					// Now that the client build is done, replace the `build` sentinel
 					// in the SSR output with the real build files
-					replace_manifest_placeholder_strings(`${out}/server`, { immutable });
+					replace_manifest_placeholder_strings(server_placeholder_files, { immutable });
 
 					const has_explicit_dynamic_public_env = Object.values(explicit_env_config ?? {}).some(
 						(variable) => variable.public && !variable.static
@@ -831,8 +842,12 @@ export function plugin_compile(
 					return { path: p.replace(kit.paths.base, '').slice(1) };
 				});
 
-				replace_manifest_placeholder_strings(`${out}/server`, { prerendered: prerendered_paths });
-				replace_manifest_placeholder_strings(`${out}/client`, { prerendered: prerendered_paths });
+				replace_manifest_placeholder_strings(server_placeholder_files, {
+					prerendered: prerendered_paths
+				});
+				replace_manifest_placeholder_strings(client_placeholder_files, {
+					prerendered: prerendered_paths
+				});
 
 				// For `inline` strategy, the entry file was deleted and read into
 				// `build_data.client.inline.script` — replace the sentinel there too
@@ -1047,6 +1062,7 @@ const collect_immutable = (manifest, app_dir, inlined) => {
  * Replaces manifest data placeholder identifiers in output chunks with real
  * values, or strings that are valid JS (so thecode doesn't crash during prerendering)
  * but findable on disk for later replacement by `replace_manifest_placeholder_strings`.
+ * Returns the paths of the files it wrote, which are the only files that can contain them.
  *
  * @param {Rolldown.RolldownOutput['output']} chunks
  * @param {string} output_dir
@@ -1056,6 +1072,7 @@ const collect_immutable = (manifest, app_dir, inlined) => {
  *   prerendered?: Array<{ path: string }>;
  *   routes?: Array<{ id: string; page: boolean; endpoint: boolean }>;
  * }} values
+ * @returns {string[]}
  */
 const replace_manifest_placeholder_variables = (chunks, output_dir, values) => {
 	/** @type {Record<string, string>} */
@@ -1070,6 +1087,9 @@ const replace_manifest_placeholder_variables = (chunks, output_dir, values) => {
 		__SVELTEKIT_MANIFEST_ROUTES__: JSON.stringify(values.routes ?? '__sveltekit_manifest_routes__')
 	};
 
+	/** @type {string[]} */
+	const files = [];
+
 	for (const chunk of chunks) {
 		if (chunk.type !== 'chunk') continue;
 		if (!chunk.code.includes('__SVELTEKIT_MANIFEST_')) continue;
@@ -1082,7 +1102,10 @@ const replace_manifest_placeholder_variables = (chunks, output_dir, values) => {
 
 		const file_path = `${output_dir}/${chunk.fileName}`;
 		fs.writeFileSync(file_path, code);
+		files.push(file_path);
 	}
+
+	return files;
 };
 
 /**
@@ -1091,13 +1114,13 @@ const replace_manifest_placeholder_variables = (chunks, output_dir, values) => {
  * pass ran (e.g. `build` wasn't known until after the client build,
  * `prerendered` wasn't known until after prerendering).
  *
- * @param {string} dir Directory to scan for .js files
+ * @param {string[]} files The files written by `replace_manifest_placeholder_variables`
  * @param {{
  *   immutable?: Array<{ path: string }>;
  *   prerendered?: Array<{ path: string }>;
  * }} values
  */
-const replace_manifest_placeholder_strings = (dir, values) => {
+const replace_manifest_placeholder_strings = (files, values) => {
 	/** @type {Array<[string, string]>} */
 	const replacements = [];
 
@@ -1108,10 +1131,10 @@ const replace_manifest_placeholder_strings = (dir, values) => {
 		replacements.push(['__sveltekit_manifest_prerendered__', JSON.stringify(values.prerendered)]);
 	}
 
-	for (const file of walk(dir)) {
-		if (!file.endsWith('.js')) continue;
+	for (const file_path of files) {
+		// the `inline` bundle strategy deletes the entry chunk after reading it
+		if (!fs.existsSync(file_path)) continue;
 
-		const file_path = `${dir}/${file}`;
 		let code = read(file_path);
 		let changed = false;
 
