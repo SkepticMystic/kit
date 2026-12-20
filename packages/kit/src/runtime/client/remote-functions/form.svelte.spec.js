@@ -64,6 +64,52 @@ test('distinct keyed form instances can attach independently', () => {
 	detach_second();
 });
 
+test('fields read earlier follow later changes to the form state', async () => {
+	const remote = form('hash/myForm').preflight({
+		'~standard': {
+			version: 1,
+			vendor: 'test',
+			validate: (value) => ({
+				issues:
+					/** @type {any} */ (value).name === 'bad' ? [{ message: 'Bad', path: ['name'] }] : []
+			})
+		}
+	});
+	const fields = remote.fields;
+
+	fields.name.set('a');
+	expect(remote.fields.name.value()).toBe('a');
+	expect(remote.for('other').fields.name.value()).toBeUndefined();
+
+	const { element, attach: mount } = attach(remote);
+	const input = document.createElement('input');
+	input.name = fields.name.as('text').name;
+	element.append(input);
+	const detach = mount();
+	try {
+		remote.fields.set({ name: 'b' });
+		expect(fields.name.value()).toBe('b');
+		expect(fields.name.dirty()).toBe(false);
+
+		remote.fields.name.set('c');
+		expect(fields.name.value()).toBe('c');
+		expect(fields.name.dirty()).toBe(true);
+		expect(fields.name.touched()).toBe(true);
+
+		input.value = 'bad';
+		await expect(remote.submit()).resolves.toBe(false);
+		expect(fields.name.issues()).toEqual([{ message: 'Bad', path: ['name'] }]);
+
+		input.value = 'reset';
+		element.dispatchEvent(new Event('reset'));
+		await vi.waitFor(() => expect(fields.name.value()).toBe('reset'));
+		expect(fields.name.dirty()).toBe(false);
+		expect(fields.name.issues()).toBeUndefined();
+	} finally {
+		detach();
+	}
+});
+
 test('submit throws synchronously before attachment', () => {
 	const remote = form('hash/myForm');
 	expect(() => remote.submit()).toThrowKitError('remote_form_not_attached');
