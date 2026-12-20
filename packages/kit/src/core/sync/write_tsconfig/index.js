@@ -120,7 +120,12 @@ function validate_config(dir, options) {
 		return;
 	}
 
-	const resolved = ts.parseJsonConfigFileContent(user_config.options, ts.sys, dir);
+	// TypeScript lists `fileNames` by walking every included directory, but only the exclusions
+	// check reads them, and it can only match a file if one of the excluded paths exists
+	const host = options.exclusions?.some(exclusion_exists)
+		? ts.sys
+		: { ...ts.sys, readDirectory: () => [] };
+	const resolved = ts.parseJsonConfigFileContent(user_config.options, host, dir);
 
 	const warnings = validate_resolved_config(
 		dir,
@@ -136,6 +141,20 @@ function validate_config(dir, options) {
 			issues: bullet_list(warnings)
 		});
 	}
+}
+
+/**
+ * Whether there is a file or directory that `validate_exclusions` would match against `exclusion`
+ * @param {string} exclusion
+ */
+function exclusion_exists(exclusion) {
+	const dir = path.dirname(exclusion);
+	const name = path.basename(exclusion);
+
+	return (
+		fs.existsSync(dir) &&
+		fs.readdirSync(dir).some((file) => file === name || file.startsWith(name + '.'))
+	);
 }
 
 /** @type {Map<string, number>} */
