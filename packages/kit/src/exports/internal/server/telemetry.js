@@ -30,12 +30,24 @@ export function init_tracing(api) {
 }
 
 /** @type {RecordSpan} */
-export async function record_span({ name, attributes, fn }) {
+export function record_span(options) {
 	if (otel === null) {
-		return fn(noop_span);
+		// with tracing off there is no span to wait for or end, so skip the `async` wrapper
+		// and return `fn`'s own promise, still turning a synchronous throw into a rejection
+		const { fn } = options;
+		try {
+			return fn(noop_span);
+		} catch (error) {
+			return Promise.reject(error);
+		}
 	}
 
-	const { SpanStatusCode, tracer } = await otel;
+	return record_otel_span(options);
+}
+
+/** @type {RecordSpan} */
+async function record_otel_span({ name, attributes, fn }) {
+	const { SpanStatusCode, tracer } = await /** @type {NonNullable<typeof otel>} */ (otel);
 
 	return tracer.startActiveSpan(name, { attributes }, async (span) => {
 		try {
