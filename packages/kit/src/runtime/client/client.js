@@ -2410,7 +2410,12 @@ function setup_preload() {
 		(entries) => {
 			for (const entry of entries) {
 				if (entry.isIntersecting) {
-					void _preload_code(new URL(/** @type {HTMLAnchorElement} */ (entry.target).href));
+					const { url } = get_link_info(
+						/** @type {HTMLAnchorElement | SVGAElement} */ (entry.target),
+						base,
+						app.hash
+					);
+					if (url) void _preload_code(url);
 					observer.unobserve(entry.target);
 				}
 			}
