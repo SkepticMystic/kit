@@ -417,6 +417,18 @@ describe('parse_remote_arg', () => {
 		]);
 	});
 
+	test('uses the transport decoders of the latest init_transport', () => {
+		init_transport(transport);
+		const payload = stringify_remote_arg(new Thing(1, 2));
+		expect(parse_remote_arg(payload)).toBeInstanceOf(Thing);
+
+		init_transport({});
+		expect(() => parse_remote_arg(payload)).toThrow('Unknown type Thing');
+
+		init_transport(transport);
+		expect(parse_remote_arg(payload)).toBeInstanceOf(Thing);
+	});
+
 	test('restores null-prototype objects', () => {
 		const value = Object.assign(Object.create(null), {
 			z: 1,

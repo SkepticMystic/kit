@@ -324,6 +324,16 @@ function url_friendly_base64_encode(string) {
 }
 
 /**
+ * The revivers hold no per-call state, so they are created once
+ * (and again if `init_transport` replaces the `decoders` they include)
+ * @type {Record<string, (value: any) => any> | undefined}
+ */
+let remote_arg_revivers;
+
+/** @type {Record<string, (value: any) => any> | undefined} */
+let remote_arg_revivers_decoders;
+
+/**
  * Parses the argument (if any) for a remote function
  * @param {string} string
  */
@@ -336,7 +346,12 @@ export function parse_remote_arg(string) {
 		base64_decode(string.replaceAll('-', '+').replaceAll('_', '/'))
 	);
 
-	return devalue.parse(json_string, create_remote_arg_revivers());
+	if (remote_arg_revivers_decoders !== decoders) {
+		remote_arg_revivers = create_remote_arg_revivers();
+		remote_arg_revivers_decoders = decoders;
+	}
+
+	return devalue.parse(json_string, remote_arg_revivers);
 }
 
 /**
