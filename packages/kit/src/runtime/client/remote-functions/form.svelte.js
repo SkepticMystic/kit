@@ -1,6 +1,7 @@
 /** @import { StandardSchemaV1 } from '@standard-schema/spec' */
 /** @import { RemoteFormInput, RemoteForm, RemoteQueryUpdate } from '$app/server' */
 /** @import { InternalRemoteFormIssue } from 'types' */
+/** @import { FieldContext } from '../../form-utils.js' */
 import { app_dir, base } from '#app/paths';
 import { DEV } from 'esm-env';
 import * as e from '../../../messages/client-errors.js';
@@ -600,6 +601,41 @@ export function form(id) {
 
 		let validate_id = 0;
 
+		// every member reads the instance's state when called, so one context serves every `fields` read
+		/** @type {FieldContext} */
+		const field_context = {
+			form_id: action_id_without_key,
+			get: () => input,
+			set: (path, value) => {
+				if (path.length === 0) {
+					input = value;
+				} else if (value !== deep_get(input, path)) {
+					deep_set(input, path.map(String), value);
+
+					const key = build_path_string(path);
+
+					if (element) {
+						touched[key] = true;
+						dirty[key] = true;
+						can_validate[key] = true;
+					}
+				}
+			},
+			get_issues: (path, all) => {
+				if (DEV && unread_issues !== null && path !== undefined) {
+					unread_issues = unread_issues.filter((issue) => {
+						return (
+							(all ? issue.path.slice(0, path.length) : issue.path).join('.') !== path.join('.')
+						);
+					});
+				}
+
+				return issues;
+			},
+			get_touched: () => touched,
+			get_dirty: () => dirty
+		};
+
 		Object.defineProperties(instance, {
 			element: {
 				get: () => element
@@ -634,40 +670,7 @@ export function form(id) {
 				}
 			},
 			fields: {
-				get: () =>
-					create_field_proxy({
-						form_id: action_id_without_key,
-						get: () => input,
-						set: (path, value) => {
-							if (path.length === 0) {
-								input = value;
-							} else if (value !== deep_get(input, path)) {
-								deep_set(input, path.map(String), value);
-
-								const key = build_path_string(path);
-
-								if (element) {
-									touched[key] = true;
-									dirty[key] = true;
-									can_validate[key] = true;
-								}
-							}
-						},
-						get_issues: (path, all) => {
-							if (DEV && unread_issues !== null && path !== undefined) {
-								unread_issues = unread_issues.filter((issue) => {
-									return (
-										(all ? issue.path.slice(0, path.length) : issue.path).join('.') !==
-										path.join('.')
-									);
-								});
-							}
-
-							return issues;
-						},
-						get_touched: () => touched,
-						get_dirty: () => dirty
-					})
+				get: () => create_field_proxy(field_context)
 			},
 			result: {
 				get: () => result
