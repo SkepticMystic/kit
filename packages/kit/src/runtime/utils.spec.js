@@ -47,6 +47,23 @@ describe('base64_decode', () => {
 	});
 });
 
+describe('base64_encode with Buffer', () => {
+	test('encodes only the viewed bytes', () => {
+		const bytes = text_encoder.encode('the quick brown fox').subarray(4, 9);
+
+		assert.equal(base64_encode(bytes), buffer.from('quick').toString('base64'));
+	});
+
+	test('encodes a wider typed array by element, as `Buffer.from` does', () => {
+		const elements = new Uint16Array([2, 3, 0x1ff]);
+
+		assert.equal(
+			base64_encode(/** @type {any} */ (elements)),
+			buffer.from(elements).toString('base64')
+		);
+	});
+});
+
 describe('stream_from_iterable without ReadableStream.from', () => {
 	const from = /** @type {any} */ (ReadableStream).from;
 

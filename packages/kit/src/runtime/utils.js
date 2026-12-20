@@ -52,7 +52,14 @@ export function base64_encode(bytes) {
 	// TODO replace with `bytes.toBase64()` when we require Node >= 25
 	// Using `Buffer` is faster than iterating
 	if (!BROWSER && globalThis.Buffer) {
-		return globalThis.Buffer.from(bytes).toString('base64');
+		// a view over `bytes`, so they aren't copied first. Only for one-byte elements: for a
+		// wider typed array, `Buffer.from(bytes)` takes each element's value, not its memory
+		const buffer =
+			bytes.BYTES_PER_ELEMENT === 1
+				? globalThis.Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+				: globalThis.Buffer.from(bytes);
+
+		return buffer.toString('base64');
 	}
 
 	let binary = '';
