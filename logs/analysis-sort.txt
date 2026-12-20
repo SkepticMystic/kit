@@ -1,0 +1,11 @@
+## sort_routes: 4 sorts of this fixture's routes per pass (natural + 3 shuffles), per pass; median (min-max) over 6 processes
+  alloc      base                        5.944MB (5.936-5.952)  +0.0%
+  alloc      base2                       5.948MB (5.941-5.954)  +0.1%
+  alloc      sort-routes-split-once      0.921MB (0.916-0.941)  -84.5%
+  cpu        base                        4.467ms (4.261-4.675)  +0.0%
+  cpu        base2                       4.539ms (4.249-5.129)  +1.6%
+  cpu        sort-routes-split-once      1.214ms (1.089-1.816)  -72.8%
+  str.split  base                     6704.000 (6704.000-6704.000)  +0.0%
+  str.split  base2                    6704.000 (6704.000-6704.000)  +0.0%
+  str.split  sort-routes-split-once    692.000 (692.000-692.000)  -89.7%
+routes 173 result hashes: {'8381217da0': ['base', 'base2', 'sort-routes-split-once']}

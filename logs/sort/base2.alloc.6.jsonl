@@ -1,0 +1,7 @@
+{"thread":0,"kind":"result","name":"sort_routes","hash":"8381217da0bd33a966255cdd6cafa5ed59a0cb8a","routes":173}
+{"kind":"win","name":"sort_routes","thread":0,"alloc":120413680,"cpu_us":129736,"passes":20,"w":0}
+{"kind":"win","name":"sort_routes","thread":0,"alloc":119087224,"cpu_us":89632,"passes":20,"w":1}
+{"kind":"win","name":"sort_routes","thread":0,"alloc":119074936,"cpu_us":93085,"passes":20,"w":2}
+{"kind":"win","name":"sort_routes","thread":0,"alloc":118721056,"cpu_us":95310,"passes":20,"w":3}
+{"kind":"win","name":"sort_routes","thread":0,"alloc":118675496,"cpu_us":93802,"passes":20,"w":4}
+{"kind":"total","thread":0,"mode":"alloc","alloc":1365359560,"cpu_us":1531856,"acc":{},"C":{"oxc_parse":98,"ts_parse":49},"flags":{"ts_loaded":true,"patched":["oxc_parse_counter","ts_parse_counter","find_server_assets_acc","list_features_acc","crawl_acc"],"acc_overhead":230722}}

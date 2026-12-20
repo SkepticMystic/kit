@@ -1,0 +1,2645 @@
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget000.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 0 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget001.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 1 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget002.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 2 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget008.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 8 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget003.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 3 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget004.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 4 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget005.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 5 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget010.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 10 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget018.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 18 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget013.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 13 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget019.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 19 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget020.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 20 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget012.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 12 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget014.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 14 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget021.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 21 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget015.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 15 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget022.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 22 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget016.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 16 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget023.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 23 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget017.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 17 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget024.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 24 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget025.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 25 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget027.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 27 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget026.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 26 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget011.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 11 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget007.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 7 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget009.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 9 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget006.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 6 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget028.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 28 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget030.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 30 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget031.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 31 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget032.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 32 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget034.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 34 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget033.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 33 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget036.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 36 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget035.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 35 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget037.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 37 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget038.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 38 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget040.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 40 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget039.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 39 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget041.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 41 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget042.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 42 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget043.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 43 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget069.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 69 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget044.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 44 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget070.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 70 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget045.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 45 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget046.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 46 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget047.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 47 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget048.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 48 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget049.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 49 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget083.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 83 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget054.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 54 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget071.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 71 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget057.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 57 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget050.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 50 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget072.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 72 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget051.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 51 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget058.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 58 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget055.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 55 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget052.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 52 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget059.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 59 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget053.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 53 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget056.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 56 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget073.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 73 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget060.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 60 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget061.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 61 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget062.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 62 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget063.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 63 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget064.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 64 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget074.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 74 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget065.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 65 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget066.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 66 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget067.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 67 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget068.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 68 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget075.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 75 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget098.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 98 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget076.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 76 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget077.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 77 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget078.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 78 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget079.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 79 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget080.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 80 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget099.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 99 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget081.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 81 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget086.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 86 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget087.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 87 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget089.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 89 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget088.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 88 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget101.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 101 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget090.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 90 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget085.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 85 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget084.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 84 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget100.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 100 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget082.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 82 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget091.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 91 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget092.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 92 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget093.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 93 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget094.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 94 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget095.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 95 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget102.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 102 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget096.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 96 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget097.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 97 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget103.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 103 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget142.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 142 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget105.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 105 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget119.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 119 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget113.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 113 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget106.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 106 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget107.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 107 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget108.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 108 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget109.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 109 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget110.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 110 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget111.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 111 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget112.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 112 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget114.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 114 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget115.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 115 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget116.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 116 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget117.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 117 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget118.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 118 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget120.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 120 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget121.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 121 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget122.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 122 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget123.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 123 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget124.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 124 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget125.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 125 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget126.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 126 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget127.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 127 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget135.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 135 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget132.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 132 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget128.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 128 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget129.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 129 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget130.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 130 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget131.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 131 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget133.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 133 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget134.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 134 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget136.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 136 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget137.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 137 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget138.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 138 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget139.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 139 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget140.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 140 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget141.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 141 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget161.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 161 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget143.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 143 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget144.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 144 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget145.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 145 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget146.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 146 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget147.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 147 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget148.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 148 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget149.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 149 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget150.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 150 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget151.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 151 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget152.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 152 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget153.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 153 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget154.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 154 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget155.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 155 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget156.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 156 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget157.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 157 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget158.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 158 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget159.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 159 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget160.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 160 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget162.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 162 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget163.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 163 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget164.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 164 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget029.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 29 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:30 PM [vite-plugin-svelte] src/lib/components/Widget104.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 104 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget093.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 93 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget109.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 109 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget110.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 110 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget111.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 111 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget112.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 112 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget113.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 113 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget114.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 114 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget115.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 115 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget116.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 116 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget117.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 117 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget118.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 118 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget119.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 119 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget120.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 120 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget121.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 121 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget130.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 130 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget122.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 122 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget131.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 131 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget123.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 123 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget132.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 132 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget124.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 124 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget142.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 142 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget125.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 125 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget133.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 133 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget126.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 126 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget134.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 134 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget127.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 127 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget135.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 135 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget128.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 128 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget136.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 136 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget129.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 129 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget137.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 137 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget138.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 138 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:31 PM [vite-plugin-svelte] src/lib/components/Widget152.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 152 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget139.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 139 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget153.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 153 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget140.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 140 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget154.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 154 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget141.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 141 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget155.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 155 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget143.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 143 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget144.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 144 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget145.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 145 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget146.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 146 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget151.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 151 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget156.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 156 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget147.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 147 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget148.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 148 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget149.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 149 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget150.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 150 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget157.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 157 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget164.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 164 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget158.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 158 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget159.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 159 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget160.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 160 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget161.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 161 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget162.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 162 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget104.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 104 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget163.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 163 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget094.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 94 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget095.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 95 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget096.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 96 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget105.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 105 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget097.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 97 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget106.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 106 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget098.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 98 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget099.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 99 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget107.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 107 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget100.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 100 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget101.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 101 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget108.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 108 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget102.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 102 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget103.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 103 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget076.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 76 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget034.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 34 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget080.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 80 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget078.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 78 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget077.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 77 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget079.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 79 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget081.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 81 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget083.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 83 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget065.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 65 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget089.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 89 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget082.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 82 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget063.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 63 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget084.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 84 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget035.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 35 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget087.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 87 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget064.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 64 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget085.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 85 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget072.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 72 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget088.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 88 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget066.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 66 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget086.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 86 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget067.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 67 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget090.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 90 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget068.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 68 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget091.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 91 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget069.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 69 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget092.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 92 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget070.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 70 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget049.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 49 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget071.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 71 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget037.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 37 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget073.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 73 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget038.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 38 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget074.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 74 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget039.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 39 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget075.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 75 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget040.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 40 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget041.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 41 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget048.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 48 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget042.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 42 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget056.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 56 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget045.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 45 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget050.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 50 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget043.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 43 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget052.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 52 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget044.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 44 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget053.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 53 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget046.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 46 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget054.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 54 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget047.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 47 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget055.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 55 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget051.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 51 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget058.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 58 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget059.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 59 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget007.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 7 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget057.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 57 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget008.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 8 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget009.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 9 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget010.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 10 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget011.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 11 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget006.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 6 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget012.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 12 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget013.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 13 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget014.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 14 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget015.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 15 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget016.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 16 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget017.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 17 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget018.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 18 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget019.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 19 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget020.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 20 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget021.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 21 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget022.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 22 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget023.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 23 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget024.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 24 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget025.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 25 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget026.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 26 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget027.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 27 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget028.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 28 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget029.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 29 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget030.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 30 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget031.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 31 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget032.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 32 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget033.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 33 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget061.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 61 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget060.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 60 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget062.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 62 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget036.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 36 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget002.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 2 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget005.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 5 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget003.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 3 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget004.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 4 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget000.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 0 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+12:15:32 PM [vite-plugin-svelte] src/lib/components/Widget001.svelte:4:16 This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+2:   /** @type {{ label: string, value?: number }} */
+3:   let { label, value = 1 } = $props();
+4:   let n = $state(value);
+                         ^
+5: </script>
+6: 
+
+Run npm run preview to preview your production build locally.
+
+> Using kit-bench-adapter
+✔ done

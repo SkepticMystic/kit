@@ -1,0 +1,4 @@
+base {"what":"import","alloc":140055384,"cpu_us":523843,"ts_loaded":true}
+base {"what":"preview","alloc":110198552,"cpu_us":539734,"ts_loaded":true}
+lazy-typescript {"what":"import","alloc":125450032,"cpu_us":307649,"ts_loaded":false}
+lazy-typescript {"what":"preview","alloc":104115840,"cpu_us":314277,"ts_loaded":false}

@@ -1,0 +1,42 @@
+## whole `vite build` (main + 2 worker threads), V8 total_allocated_bytes, MB: median (min-max), n=4
+base          sum 2932.1 (2880.6-2978.1)  main 1451.7 (1420.0-1502.6)  cpu_ms 5461.6 (5404.5-6775.3)
+base2 (A/A)   sum 2902.4 (2866.2-2957.5) (-1.01%)  main 1438.8 (1408.6-1490.9) (-0.89%)  cpu_ms 5543.2 (5311.1-5995.7) (+1.49%)
+params-import-lazy           sum 2880.1 (2824.7-2898.7) (-1.77%)  main 1427.6 (1382.2-1434.1) (-1.66%)  cpu_ms 5946.1 (5270.7-6646.5) (+8.87%)
+remove-empty-dirs-dirent     sum 2918.7 (2902.4-2929.8) (-0.46%)  main 1453.6 (1437.9-1484.2) (+0.13%)  cpu_ms 5720.6 (5318.8-7555.5) (+4.74%)
+sort-routes-split-once       sum 2898.5 (2833.2-2964.8) (-1.14%)  main 1436.6 (1379.2-1511.0) (-1.04%)  cpu_ms 5604.3 (5399.2-6871.4) (+2.61%)
+list-features-no-tracked     sum 2928.5 (2840.5-2958.5) (-0.12%)  main 1461.9 (1403.5-1493.2) (+0.70%)  cpu_ms 5992.5 (5421.4-6177.9) (+9.72%)
+crawl-startswith             sum 2951.9 (2889.6-3006.1) (+0.68%)  main 1479.3 (1434.7-1529.0) (+1.90%)  cpu_ms 5522.2 (5184.5-7161.0) (+1.11%)
+sync-skip-component-update   sum 2920.6 (2916.3-2972.3) (-0.39%)  main 1454.2 (1440.7-1504.5) (+0.17%)  cpu_ms 5478.9 (5146.6-6070.5) (+0.32%)
+page-options-cache           sum 2916.4 (2884.1-2939.9) (-0.54%)  main 1452.4 (1416.7-1490.4) (+0.04%)  cpu_ms 5606.9 (5284.7-5939.6) (+2.66%)
+lazy-typescript              sum 2899.6 (2806.7-2946.1) (-1.11%)  main 1435.8 (1393.1-1469.2) (-1.09%)  cpu_ms 5538.8 (5377.1-6077.1) (+1.42%)
+tsconfig-validate-cheaper    sum 2904.9 (2880.8-2932.8) (-0.93%)  main 1455.1 (1431.0-1502.5) (+0.23%)  cpu_ms 5402.6 (5306.6-7447.1) (-1.08%)
+server-assets-shared-walk    sum 2944.5 (2892.3-2986.0) (+0.42%)  main 1468.2 (1413.0-1539.9) (+1.13%)  cpu_ms 5451.8 (5243.5-5723.3) (-0.18%)
+
+## per-function accumulators inside the real build (count mode; per whole build): calls, counters
+base {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+base2 {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+params-import-lazy {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+remove-empty-dirs-dirent {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+sort-routes-split-once {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+list-features-no-tracked {'list_features': (167, {}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+crawl-startswith {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.startsWith': 26850, 'str.slice': 20674}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+sync-skip-component-update {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+page-options-cache {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+lazy-typescript {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+tsconfig-validate-cheaper {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3464, 'find_deps': 310, 'resolve_symlinks': 744})}
+server-assets-shared-walk {'list_features': (167, {'Set.add': 1025, 'Array.find': 167}), 'crawl': (3, {'str.slice': 47524}), 'find_server_assets': (4, {'Set.add': 3384, 'resolve_symlinks': 350})}
+
+## build tree digests (sha1 over every file in .svelte-kit + node_modules/$app), all runs
+{('e360b4c1a9738a5f98db1eb9dfce910586a88adc', '1350'): 96}
+
+## acc result-hash lists identical to base (real build, run 1 count mode)?
+params-import-lazy True
+remove-empty-dirs-dirent True
+sort-routes-split-once True
+list-features-no-tracked True
+crawl-startswith True
+sync-skip-component-update True
+page-options-cache True
+lazy-typescript True
+tsconfig-validate-cheaper True
+server-assets-shared-walk True

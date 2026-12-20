@@ -1,0 +1,16 @@
+## real `vite dev` server (in-process), save then wait 1.5s: what sync redid per save (median of 3 saves x 2 processes)
+ save page.svelte
+   base                         alloc   3.92MB (idle window 0.15MB)  oxc_parse 49.0  ts_parse 0.0  readFileSync 78.0  statSync 4.0
+   base2                        alloc   3.01MB (idle window 0.21MB)  oxc_parse 49.0  ts_parse 0.0  readFileSync 78.0  statSync 4.0
+   sync-skip-component-update   alloc   0.78MB (idle window 0.12MB)  oxc_parse 0.0  ts_parse 0.0  readFileSync 0.0  statSync 0.0
+   page-options-cache           alloc   3.46MB (idle window 0.22MB)  oxc_parse 0.0  ts_parse 0.0  readFileSync 78.0  statSync 4.0
+ save layout.svelte
+   base                         alloc   4.10MB (idle window 0.15MB)  oxc_parse 49.0  ts_parse 31.0  readFileSync 110.0  statSync 5.0
+   base2                        alloc   6.74MB (idle window 0.21MB)  oxc_parse 49.0  ts_parse 31.0  readFileSync 110.0  statSync 5.0
+   sync-skip-component-update   alloc   0.78MB (idle window 0.12MB)  oxc_parse 0.0  ts_parse 0.0  readFileSync 0.0  statSync 0.0
+   page-options-cache           alloc   5.17MB (idle window 0.22MB)  oxc_parse 0.0  ts_parse 31.0  readFileSync 110.0  statSync 5.0
+ save page.js
+   base                         alloc   2.58MB (idle window 0.15MB)  oxc_parse 49.0  ts_parse 1.0  readFileSync 80.0  statSync 4.0
+   base2                        alloc   2.48MB (idle window 0.21MB)  oxc_parse 49.0  ts_parse 1.0  readFileSync 80.0  statSync 4.0
+   sync-skip-component-update   alloc   3.64MB (idle window 0.12MB)  oxc_parse 49.0  ts_parse 1.0  readFileSync 80.0  statSync 4.0
+   page-options-cache           alloc   2.03MB (idle window 0.22MB)  oxc_parse 1.0  ts_parse 1.0  readFileSync 80.0  statSync 4.0

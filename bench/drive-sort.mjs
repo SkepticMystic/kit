@@ -1,0 +1,21 @@
+// node --import instr.mjs drive-sort.mjs  (cwd = app): sort_routes(routes) on this fixture's routes (natural order + 3 seeded shuffles = 4 sorts per pass), 20 passes per window
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { pathToFileURL } from 'node:url';
+const B = globalThis.__bench; const app = process.cwd();
+const kit = fs.realpathSync(path.join(app, 'node_modules/@sveltejs/kit')) + '/src';
+const imp = (p) => import(pathToFileURL(path.join(kit, p)).href);
+const vite = await import(pathToFileURL(path.join(fs.realpathSync(path.join(app, 'node_modules/vite')), 'dist/node/index.js')).href);
+const { extract_svelte_config, load_vite_config } = await imp('core/config/index.js');
+const vc = await load_vite_config(undefined, undefined, undefined, vite);
+const config = extract_svelte_config(vc);
+const md = (await imp('core/sync/create_manifest_data/index.js')).default(config, vc.root);
+const { sort_routes } = await imp('core/sync/create_manifest_data/sort.js');
+const ids = md.routes.map((r) => r.id);
+let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const inputs = [ids, shuffle(ids), shuffle(ids), shuffle(ids)];
+const mk = (list) => list.map((id) => ({ id }));
+const out = inputs.map((l) => sort_routes(mk(l)).map((r) => r.id));
+B.rec({ kind: 'result', name: 'sort_routes', hash: crypto.createHash('sha1').update(JSON.stringify(out)).digest('hex'), routes: ids.length });
+const pass = () => { for (const l of inputs) sort_routes(mk(l)); };
+for (let i = 0; i < 5; i++) pass();
+for (let w = 0; w < 5; w++) await B.win('sort_routes', () => { for (let i = 0; i < 20; i++) pass(); }, { passes: 20, w });

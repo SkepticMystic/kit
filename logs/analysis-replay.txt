@@ -1,0 +1,120 @@
+
+### list_features, tracked_features {} (as in the real build)  [replay.list_features.untracked], per pass
+  alloc             base 0.14MB (0.14-0.15) | A/A 0.15MB (0.14-0.15) +0.2%
+      list-features-no-tracked     0.05MB (0.05-0.05)  -63.2%
+      server-assets-shared-walk    0.14MB (0.14-0.15)  -0.2%
+      crawl-startswith             0.15MB (0.14-0.15)  +0.7%
+  cpu               base 0.24ms (0.23-0.31) | A/A 0.24ms (0.22-0.26) +1.2%
+      list-features-no-tracked     0.01ms (0.01-0.02)  -94.4%
+      server-assets-shared-walk    0.24ms (0.22-0.26)  -1.6%
+      crawl-startswith             0.24ms (0.22-0.27)  +0.5%
+  Set.add           base 1025.00 (1025.00-1025.00) | A/A 1025.00 (1025.00-1025.00) +0.0%
+      list-features-no-tracked     0.00 (0.00-0.00)  -100.0%
+      server-assets-shared-walk    1025.00 (1025.00-1025.00)  +0.0%
+      crawl-startswith             1025.00 (1025.00-1025.00)  +0.0%
+  Array.find        base 167.00 (167.00-167.00) | A/A 167.00 (167.00-167.00) +0.0%
+      list-features-no-tracked     0.00 (0.00-0.00)  -100.0%
+      server-assets-shared-walk    167.00 (167.00-167.00)  +0.0%
+      crawl-startswith             167.00 (167.00-167.00)  +0.0%
+
+### list_features, hooks chunk tracked  [replay.list_features.tracked_one], per pass
+  alloc             base 0.15MB (0.15-0.15) | A/A 0.15MB (0.15-0.15) +0.2%
+      list-features-no-tracked     0.16MB (0.16-0.16)  +7.9%
+      server-assets-shared-walk    0.15MB (0.15-0.16)  +0.7%
+      crawl-startswith             0.15MB (0.15-0.15)  +0.0%
+  cpu               base 0.23ms (0.17-0.35) | A/A 0.18ms (0.18-0.30) -21.2%
+      list-features-no-tracked     0.26ms (0.21-0.33)  +9.4%
+      server-assets-shared-walk    0.21ms (0.18-0.25)  -9.6%
+      crawl-startswith             0.19ms (0.18-0.27)  -20.5%
+  Set.add           base 1192.00 (1192.00-1192.00) | A/A 1192.00 (1192.00-1192.00) +0.0%
+      list-features-no-tracked     1192.00 (1192.00-1192.00)  +0.0%
+      server-assets-shared-walk    1192.00 (1192.00-1192.00)  +0.0%
+      crawl-startswith             1192.00 (1192.00-1192.00)  +0.0%
+  Array.find        base 167.00 (167.00-167.00) | A/A 167.00 (167.00-167.00) +0.0%
+      list-features-no-tracked     167.00 (167.00-167.00)  +0.0%
+      server-assets-shared-walk    167.00 (167.00-167.00)  +0.0%
+      crawl-startswith             167.00 (167.00-167.00)  +0.0%
+
+### list_features, 1+~22 tracked chunks  [replay.list_features.tracked_many], per pass
+  alloc             base 0.15MB (0.14-0.15) | A/A 0.15MB (0.14-0.15) +1.8%
+      list-features-no-tracked     0.19MB (0.19-0.19)  +28.7%
+      server-assets-shared-walk    0.15MB (0.14-0.16)  +1.6%
+      crawl-startswith             0.15MB (0.14-0.15)  +1.1%
+  cpu               base 0.26ms (0.19-0.35) | A/A 0.20ms (0.19-0.23) -24.8%
+      list-features-no-tracked     0.33ms (0.20-0.38)  +23.2%
+      server-assets-shared-walk    0.26ms (0.20-0.31)  -1.3%
+      crawl-startswith             0.24ms (0.19-0.32)  -9.2%
+  Set.add           base 1197.00 (1197.00-1197.00) | A/A 1197.00 (1197.00-1197.00) +0.0%
+      list-features-no-tracked     1197.00 (1197.00-1197.00)  +0.0%
+      server-assets-shared-walk    1197.00 (1197.00-1197.00)  +0.0%
+      crawl-startswith             1197.00 (1197.00-1197.00)  +0.0%
+  Array.find        base 167.00 (167.00-167.00) | A/A 167.00 (167.00-167.00) +0.0%
+      list-features-no-tracked     167.00 (167.00-167.00)  +0.0%
+      server-assets-shared-walk    167.00 (167.00-167.00)  +0.0%
+      crawl-startswith             167.00 (167.00-167.00)  +0.0%
+
+### find_server_assets (build calls, 4 calls/pass)  [replay.find_server_assets], per pass
+  alloc             base 1.13MB (1.12-1.14) | A/A 1.13MB (1.13-1.14) +0.0%
+      list-features-no-tracked     1.13MB (1.13-1.14)  -0.0%
+      server-assets-shared-walk    0.63MB (0.63-0.64)  -44.1%
+      crawl-startswith             1.14MB (1.11-1.14)  +0.3%
+  cpu               base 0.74ms (0.68-0.75) | A/A 0.69ms (0.62-0.82) -6.5%
+      list-features-no-tracked     0.66ms (0.64-1.08)  -10.1%
+      server-assets-shared-walk    0.44ms (0.34-0.47)  -40.8%
+      crawl-startswith             0.63ms (0.61-0.66)  -13.8%
+  Set.add           base 3464.00 (3464.00-3464.00) | A/A 3464.00 (3464.00-3464.00) +0.0%
+      list-features-no-tracked     3464.00 (3464.00-3464.00)  +0.0%
+      server-assets-shared-walk    3384.00 (3384.00-3384.00)  -2.3%
+      crawl-startswith             3464.00 (3464.00-3464.00)  +0.0%
+  find_deps         base 310.00 (310.00-310.00) | A/A 310.00 (310.00-310.00) +0.0%
+      list-features-no-tracked     310.00 (310.00-310.00)  +0.0%
+      server-assets-shared-walk    0.00 (0.00-0.00)  -100.0%
+      crawl-startswith             310.00 (310.00-310.00)  +0.0%
+  resolve_symlinks  base 744.00 (744.00-744.00) | A/A 744.00 (744.00-744.00) +0.0%
+      list-features-no-tracked     744.00 (744.00-744.00)  +0.0%
+      server-assets-shared-walk    350.00 (350.00-350.00)  -53.0%
+      crawl-startswith             744.00 (744.00-744.00)  +0.0%
+
+### find_server_assets, assets injected  [replay.find_server_assets.injected], per pass
+  alloc             base 1.45MB (1.44-1.46) | A/A 1.45MB (1.43-1.46) -0.2%
+      list-features-no-tracked     1.45MB (1.43-1.46)  -0.3%
+      server-assets-shared-walk    0.65MB (0.64-0.66)  -55.3%
+      crawl-startswith             1.46MB (1.45-1.46)  +0.4%
+  cpu               base 1.11ms (1.01-1.21) | A/A 1.11ms (1.06-1.40) -0.4%
+      list-features-no-tracked     1.08ms (0.97-1.22)  -3.0%
+      server-assets-shared-walk    0.48ms (0.46-0.51)  -56.5%
+      crawl-startswith             1.14ms (0.99-1.20)  +2.6%
+  Set.add           base 4108.00 (4108.00-4108.00) | A/A 4108.00 (4108.00-4108.00) +0.0%
+      list-features-no-tracked     4108.00 (4108.00-4108.00)  +0.0%
+      server-assets-shared-walk    3500.00 (3500.00-3500.00)  -14.8%
+      crawl-startswith             4108.00 (4108.00-4108.00)  +0.0%
+  find_deps         base 310.00 (310.00-310.00) | A/A 310.00 (310.00-310.00) +0.0%
+      list-features-no-tracked     310.00 (310.00-310.00)  +0.0%
+      server-assets-shared-walk    0.00 (0.00-0.00)  -100.0%
+      crawl-startswith             310.00 (310.00-310.00)  +0.0%
+  resolve_symlinks  base 744.00 (744.00-744.00) | A/A 744.00 (744.00-744.00) +0.0%
+      list-features-no-tracked     744.00 (744.00-744.00)  +0.0%
+      server-assets-shared-walk    350.00 (350.00-350.00)  -53.0%
+      crawl-startswith             744.00 (744.00-744.00)  +0.0%
+
+### crawl, 3 prerendered pages/pass  [replay.crawl], per pass
+  alloc             base 3.23MB (3.22-3.23) | A/A 3.23MB (3.22-3.23) -0.0%
+      list-features-no-tracked     3.23MB (3.22-3.23)  +0.1%
+      server-assets-shared-walk    3.23MB (3.22-3.23)  -0.1%
+      crawl-startswith             2.58MB (2.58-2.58)  -20.0%
+  cpu               base 4.74ms (4.72-4.93) | A/A 4.72ms (4.63-4.88) -0.4%
+      list-features-no-tracked     4.71ms (4.64-4.93)  -0.5%
+      server-assets-shared-walk    4.69ms (4.66-4.85)  -1.0%
+      crawl-startswith             4.64ms (4.48-4.91)  -2.0%
+  str.slice         base 47524.00 (47524.00-47524.00) | A/A 47524.00 (47524.00-47524.00) +0.0%
+      list-features-no-tracked     47524.00 (47524.00-47524.00)  +0.0%
+      server-assets-shared-walk    47524.00 (47524.00-47524.00)  +0.0%
+      crawl-startswith             20674.00 (20674.00-20674.00)  -56.5%
+
+### result hashes (function outputs) per variant
+list_features.untracked {'5f660bc9bd': 12} ALL IDENTICAL
+list_features.tracked_one {'4bbc5ff91d': 12} ALL IDENTICAL
+list_features.tracked_many {'979f6490ff': 12} ALL IDENTICAL
+find_server_assets {'c4d7c38f7b': 12} ALL IDENTICAL
+find_server_assets.injected {'15b6b3c6c3': 12} ALL IDENTICAL
+crawl {'481575e5c7': 12} ALL IDENTICAL

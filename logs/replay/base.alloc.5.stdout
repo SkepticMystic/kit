@@ -1,0 +1,16 @@
+node:fs:3487
+      const stats = binding.lstat(base, true, undefined, true /* throwIfNoEntry */);
+                            ^
+
+Error: ENOENT: no such file or directory, lstat '/home/user/work/app/node_modules/@sveltejs/kit'
+    at Object.realpathSync (node:fs:3487:29)
+    at file:///home/user/work/bench/drive-replay.mjs:8:16
+    at ModuleJobSync.run (node:internal/modules/esm/module_job:679:46)
+    at node:internal/modules/esm/loader:704:42 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/home/user/work/app/node_modules/@sveltejs/kit'
+}
+
+Node.js v26.15.1

@@ -1,0 +1,11 @@
+{"kind":"win","name":"devsave.page.svelte","thread":0,"alloc":4562640,"cpu_us":11754,"i":0}
+{"kind":"win","name":"devsave.page.svelte","thread":0,"alloc":4721376,"cpu_us":78173,"i":1}
+{"kind":"win","name":"devsave.page.svelte","thread":0,"alloc":2239256,"cpu_us":9936,"i":2}
+{"kind":"win","name":"devsave.layout.svelte","thread":0,"alloc":4147144,"cpu_us":24693,"i":0}
+{"kind":"win","name":"devsave.layout.svelte","thread":0,"alloc":3861640,"cpu_us":17765,"i":1}
+{"kind":"win","name":"devsave.layout.svelte","thread":0,"alloc":5156600,"cpu_us":21481,"i":2}
+{"kind":"win","name":"devsave.page.js","thread":0,"alloc":3300904,"cpu_us":7582,"i":0}
+{"kind":"win","name":"devsave.page.js","thread":0,"alloc":2664528,"cpu_us":7802,"i":1}
+{"kind":"win","name":"devsave.page.js","thread":0,"alloc":2230848,"cpu_us":7085,"i":2}
+{"kind":"win","name":"devsave.idle","thread":0,"alloc":179200,"cpu_us":531}
+{"kind":"total","thread":0,"mode":"alloc","alloc":853503080,"cpu_us":1467003,"acc":{},"C":{"oxc_parse":637,"ts_parse":177},"flags":{"ts_loaded":true,"patched":["oxc_parse_counter","ts_parse_counter","find_server_assets_acc","list_features_acc","crawl_acc"],"acc_overhead":230604}}

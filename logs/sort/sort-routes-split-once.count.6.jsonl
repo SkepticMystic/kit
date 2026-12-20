@@ -1,0 +1,7 @@
+{"thread":0,"kind":"result","name":"sort_routes","hash":"8381217da0bd33a966255cdd6cafa5ed59a0cb8a","routes":173}
+{"kind":"win","name":"sort_routes","thread":0,"alloc":22268808,"cpu_us":69797,"C":{"str.slice":27280,"str.split":13840},"passes":20,"w":0}
+{"kind":"win","name":"sort_routes","thread":0,"alloc":19229296,"cpu_us":51242,"C":{"str.slice":27280,"str.split":13840},"passes":20,"w":1}
+{"kind":"win","name":"sort_routes","thread":0,"alloc":18568752,"cpu_us":29245,"C":{"str.slice":27280,"str.split":13840},"passes":20,"w":2}
+{"kind":"win","name":"sort_routes","thread":0,"alloc":18048936,"cpu_us":22709,"C":{"str.slice":27280,"str.split":13840},"passes":20,"w":3}
+{"kind":"win","name":"sort_routes","thread":0,"alloc":18268384,"cpu_us":28996,"C":{"str.slice":27280,"str.split":13840},"passes":20,"w":4}
+{"kind":"total","thread":0,"mode":"count","alloc":830136680,"cpu_us":1155770,"acc":{},"C":{"fs.realpathSync":1703,"fs.readFileSync":1315,"fs.openSync":429,"fs.readSync":429,"fs.closeSync":429,"str.startsWith":4363,"str.slice":148964,"Set.add":4128,"str.split":78883,"fs.existsSync":672,"Array.find":2714,"fs.statSync":1376,"fs.accessSync":4,"fs.readdirSync":1591,"oxc_parse":98,"fs.rmSync":1,"fs.mkdirSync":173,"ts_parse":49,"fs.writeFileSync":7},"flags":{"ts_loaded":true,"patched":["oxc_parse_counter","ts_parse_counter","find_deps_counters","find_server_assets_acc","list_features_acc","crawl_acc"],"acc_overhead":233819}}

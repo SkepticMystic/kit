@@ -1,0 +1,12 @@
+## import @sveltejs/kit/vite, no compile cache n=15
+  base             alloc MiB   133.9 (min 125.7, max 140.0) +0.0%   cpu ms    541 (min 476) +0.0%
+  lazy-typescript  alloc MiB   117.0 (min 110.9, max 125.5) -12.7%   cpu ms    341 (min 301) -37.1%
+  base2            alloc MiB   134.5 (min 127.2, max 138.5) +0.4%   cpu ms    544 (min 486) +0.5%
+## import @sveltejs/kit/vite, compile cache on n=15
+  base             alloc MiB   128.2 (min 120.9, max 134.1) +0.0%   cpu ms    394 (min 339) +0.0%
+  lazy-typescript  alloc MiB   110.6 (min 104.3, max 115.7) -13.7%   cpu ms    268 (min 238) -32.0%
+  base2            alloc MiB   127.3 (min 121.3, max 132.7) -0.7%   cpu ms    398 (min 352) +1.1%
+## vite preview start+close, compile cache on n=15
+  base             alloc MiB    96.3 (min 92.6, max 104.9) +0.0%   cpu ms    424 (min 377) +0.0%
+  lazy-typescript  alloc MiB    88.6 (min 80.2, max 92.3) -7.9%   cpu ms    263 (min 229) -38.0%
+  base2            alloc MiB    97.2 (min 90.4, max 105.0) +1.0%   cpu ms    428 (min 375) +1.0%
