@@ -70,6 +70,33 @@ test('loads the implementation for the installed version', async () => {
 	expect(await load_typescript('this-package-does-not-exist')).toBeUndefined();
 });
 
+describe('init_typescript', () => {
+	beforeEach(() => {
+		vi.resetModules();
+	});
+
+	test('loads TypeScript once it is called, and not on import', async () => {
+		const typescript = await import('./index.js');
+		expect(typescript.ts).toBeUndefined();
+		expect(() => typescript.assert_typescript_initialized()).toThrow('init_typescript');
+
+		const initialized = typescript.init_typescript();
+		expect(typescript.init_typescript()).toBe(initialized);
+		await initialized;
+
+		expect(typescript.ts).toBe(ts6);
+		expect(() => typescript.assert_typescript_initialized()).not.toThrow();
+	});
+
+	test('keeps the implementation that was set before it is called', async () => {
+		const typescript = await import('./index.js');
+		typescript.set_typescript(ts7);
+		await typescript.init_typescript();
+
+		expect(typescript.ts).toBe(ts7);
+	});
+});
+
 describe('package discovery', () => {
 	const load_tsrs = vi.fn(() => ({ default: { version: '7.1.0-beta.tsrs7' } }));
 

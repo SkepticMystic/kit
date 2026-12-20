@@ -3,7 +3,7 @@ import process from 'node:process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { write_if_changed } from '../utils.js';
-import { ts } from '../typescript/index.js';
+import { assert_typescript_initialized, ts } from '../typescript/index.js';
 import {
 	ESSENTIAL_OPTIONS,
 	normalize_config,
@@ -101,6 +101,8 @@ function write_parent_tsconfig(root, id, config, transform) {
  * @param {any} options.example What to print if the user config does _not_ extend the generated config
  */
 function validate_config(dir, options) {
+	assert_typescript_initialized();
+
 	if (!ts) {
 		// The user has not installed TypeScript. Skip validation of config.
 		return;
