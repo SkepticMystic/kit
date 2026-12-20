@@ -601,4 +601,94 @@ describe('CSPs in prod', () => {
 			"script-src 'self' 'report-sha256' 'report-sha384' 'report-sha512'"
 		);
 	});
+
+	test('does not carry hashes added for one response into the next', async () => {
+		/** @type {import('./types.js').CspConfig} */
+		const config = {
+			mode: 'auto',
+			directives: {
+				'default-src': ['self'],
+				'script-src-elem': ['self', 'https://example.com']
+			},
+			reportOnly: {
+				'script-src': ['self'],
+				'report-uri': ['/']
+			}
+		};
+		const original = structuredClone(config);
+
+		const first = new Csp(config, { prerender: true });
+		await first.add_script('');
+		first.add_script_hashes(['sha256-first']);
+
+		const sources = "'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-first'";
+		assert.equal(
+			first.csp_provider.get_header(),
+			`default-src 'self'; script-src-elem 'self' https://example.com ${sources}; script-src 'self' ${sources}`
+		);
+		assert.equal(
+			first.report_only_provider.get_header(),
+			`script-src 'self' ${sources}; report-uri /`
+		);
+
+		const second = new Csp(config, { prerender: true });
+		second.add_script_hashes(['sha256-second']);
+
+		assert.equal(
+			second.csp_provider.get_header(),
+			"default-src 'self'; script-src-elem 'self' https://example.com 'sha256-second'; script-src 'self' 'sha256-second'"
+		);
+		assert.equal(
+			second.csp_provider.get_meta(),
+			`<meta http-equiv="content-security-policy" content="default-src 'self'; script-src-elem 'self' https://example.com 'sha256-second'; script-src 'self' 'sha256-second'">`
+		);
+		assert.equal(
+			second.report_only_provider.get_header(),
+			"script-src 'self' 'sha256-second'; report-uri /"
+		);
+
+		const third = new Csp(config, { prerender: true });
+		assert.equal(
+			third.csp_provider.get_header(),
+			"default-src 'self'; script-src-elem 'self' https://example.com"
+		);
+		assert.equal(third.report_only_provider.get_header(), "script-src 'self'; report-uri /");
+
+		// the first response's header is unchanged by the later ones
+		assert.equal(
+			first.csp_provider.get_header(),
+			`default-src 'self'; script-src-elem 'self' https://example.com ${sources}; script-src 'self' ${sources}`
+		);
+
+		assert.deepEqual(config, original);
+	});
+
+	test('does not carry nonces added for one response into the next', async () => {
+		/** @type {import('./types.js').CspConfig} */
+		const config = {
+			mode: 'nonce',
+			directives: {
+				'script-src': ['self'],
+				'style-src': ['self']
+			},
+			reportOnly: {}
+		};
+
+		const first = new Csp(config, { prerender: false });
+		await first.add_script('');
+		await first.add_style('');
+
+		const second = new Csp(config, { prerender: false });
+		await second.add_script('');
+
+		assert.notEqual(first.nonce, second.nonce);
+		assert.equal(
+			first.csp_provider.get_header(),
+			`script-src 'self' 'nonce-${first.nonce}'; style-src 'self' 'nonce-${first.nonce}'`
+		);
+		assert.equal(
+			second.csp_provider.get_header(),
+			`script-src 'self' 'nonce-${second.nonce}'; style-src 'self'`
+		);
+	});
 });

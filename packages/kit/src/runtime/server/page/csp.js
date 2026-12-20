@@ -34,6 +34,23 @@ const quoted = new Set([
 
 const crypto_pattern = /^(nonce|sha\d\d\d)-/;
 
+/** @param {Iterable<string>} sources */
+function format_sources(sources) {
+	let formatted = '';
+	for (const source of sources) {
+		formatted += quoted.has(source) || crypto_pattern.test(source) ? ` '${source}'` : ` ${source}`;
+	}
+	return formatted;
+}
+
+/**
+ * The formatted sources of each configured directive, keyed by its array from the config,
+ * which is the same for every response. Sources added per response (nonces, hashes) are
+ * formatted separately and never cached.
+ * @type {WeakMap<string[], string>}
+ */
+const formatted_directives = new WeakMap();
+
 // CSP and CSP Report Only are extremely similar with a few caveats
 // the easiest/DRYest way to express this is with some private encapsulation
 class BaseProvider {
@@ -225,6 +242,12 @@ class BaseProvider {
 		const directives = { ...this.#directives };
 
 		/**
+		 * The sources added to each directive for this response, formatted after its configured ones
+		 * @type {Record<string, Set<import('types').Csp.Source>>}
+		 */
+		const added = {};
+
+		/**
 		 * @template {'style-src' | 'style-src-attr' | 'style-src-elem' | 'script-src' | 'script-src-elem'} K
 		 * @param {K} key
 		 * @param {Set<import('types').Csp.Source>} sources
@@ -232,10 +255,8 @@ class BaseProvider {
 		 */
 		const merge_sources = (key, sources, base) => {
 			if (sources.size > 0) {
-				directives[key] = /** @type {import('types').CspDirectives[K]} */ ([
-					...(base || []),
-					...sources
-				]);
+				directives[key] = base || [];
+				added[key] = sources;
 			}
 		};
 
@@ -265,16 +286,18 @@ class BaseProvider {
 
 			if (!value) continue;
 
-			const directive = [key];
+			let directive = key;
 			if (Array.isArray(value)) {
-				for (const source of value) {
-					directive.push(
-						quoted.has(source) || crypto_pattern.test(source) ? `'${source}'` : source
-					);
+				let formatted = formatted_directives.get(value);
+				if (formatted === undefined) {
+					formatted = format_sources(value);
+					formatted_directives.set(value, formatted);
 				}
+				directive += formatted;
 			}
+			if (key in added) directive += format_sources(added[key]);
 
-			header.push(directive.join(' '));
+			header.push(directive);
 		}
 
 		return header.join('; ');
