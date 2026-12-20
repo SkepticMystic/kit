@@ -125,11 +125,10 @@ export function has_prerendered_path(pathname) {
  * @returns {string}
  */
 export function get_node_type(node_id) {
-	const parts = node_id?.split('/');
-	const filename = parts?.at(-1);
+	const filename = node_id?.slice(node_id.lastIndexOf('/') + 1);
 	if (!filename) return 'unknown';
-	const dot_parts = filename.split('.');
-	return dot_parts.slice(0, -1).join('.');
+	const dot = filename.lastIndexOf('.');
+	return dot === -1 ? '' : filename.slice(0, dot);
 }
 
 /**
