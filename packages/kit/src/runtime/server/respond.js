@@ -44,6 +44,7 @@ import {
 import { server_data_serializer } from './page/data_serializer.js';
 import { get_remote_id, handle_remote_call } from './remote-functions.js';
 import { hooks, manifest } from './internal.js';
+import { noop } from '../../utils/functions.js';
 import { options } from '<sveltekit:generated>/server.js';
 import { respond_with_error, handle_fatal_error } from './page/respond_with_error.js';
 import * as e from '../../messages/server-errors.js';
@@ -252,8 +253,9 @@ export async function internal_respond(request, state) {
 	/** @type {string | null} */
 	let resolved_path = url.pathname;
 
-	// `reroute` hooks receive pathnames, so they must not run for route-ID resolution requests
-	if (!remote_id && !is_route_id_resolution_request) {
+	// `reroute` hooks receive pathnames, so they must not run for route-ID resolution requests.
+	// Without a `reroute` hook (`noop`), the path stays as it is
+	if (!remote_id && !is_route_id_resolution_request && hooks.reroute !== noop) {
 		// the flag is on this request's state rather than on `state.prerendering`, which all the
 		// subrequests of a prerendered page share, so concurrent subrequests can't leave it set
 		const inside_reroute = state.inside_reroute;
