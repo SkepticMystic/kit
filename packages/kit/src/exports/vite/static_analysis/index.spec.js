@@ -1,10 +1,51 @@
-import { expect, test } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { parseSync } from 'vite';
+import { expect, test, vi } from 'vitest';
 import { get_page_options, statically_analyse_page_options } from './index.js';
+
+vi.mock('vite', async (import_original) => {
+	const vite = /** @type {typeof import('vite')} */ (await import_original());
+	return { ...vite, parseSync: vi.fn(vite.parseSync) };
+});
 
 test('throws if the page options file does not exist', () => {
 	expect(() => get_page_options('missing/+page.server.js', import.meta.dirname)).toThrowError(
 		expect.objectContaining({ code: 'ENOENT' })
 	);
+});
+
+test('only parses a page options file again when its content changes', () => {
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'svelte-kit-page-options-'));
+	const file = path.join(root, '+page.js');
+	vi.mocked(parseSync).mockClear();
+
+	try {
+		fs.writeFileSync(file, 'export const ssr = false;');
+		const page_options = get_page_options('+page.js', root);
+		expect(page_options).toEqual({ ssr: false });
+
+		// callers get a copy of the cached result
+		/** @type {Record<string, any>} */ (page_options).ssr = true;
+		expect(get_page_options('+page.js', root)).toEqual({ ssr: false });
+		expect(parseSync).toHaveBeenCalledTimes(1);
+
+		fs.writeFileSync(file, 'export const ssr = true;');
+		expect(get_page_options('+page.js', root)).toEqual({ ssr: true });
+
+		fs.writeFileSync(file, 'export const ssr = some_variable;');
+		expect(get_page_options('+page.js', root)).toBe(null);
+		expect(get_page_options('+page.js', root)).toBe(null);
+		expect(parseSync).toHaveBeenCalledTimes(3);
+
+		fs.rmSync(file);
+		expect(() => get_page_options('+page.js', root)).toThrowError(
+			expect.objectContaining({ code: 'ENOENT' })
+		);
+	} finally {
+		fs.rmSync(root, { recursive: true, force: true });
+	}
 });
 
 test.each([
