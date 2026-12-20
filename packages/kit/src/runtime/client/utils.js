@@ -288,3 +288,29 @@ export function load_css(deps) {
 		document.head.appendChild(link);
 	}
 }
+
+/**
+ * Wraps a route node's loader so that its callers share one import. In a build, Vite turns each
+ * node's `import()` into a call to its preload helper, which goes over all of the node's
+ * dependencies again on every call, even once they have loaded. Navigations and preloads call
+ * a node's loader several times. A failed import, or one that a `vite:preloadError` listener
+ * prevented, is not kept, so the next call imports again.
+ * @param {import('types').CSRPageNodeLoader} loader
+ * @returns {import('types').CSRPageNodeLoader}
+ */
+export function memoize_node_loader(loader) {
+	/** @type {ReturnType<import('types').CSRPageNodeLoader> | undefined} */
+	let promise;
+
+	return () =>
+		(promise ??= loader().then(
+			(node) => {
+				if (!node) promise = undefined;
+				return node;
+			},
+			(error) => {
+				promise = undefined;
+				throw error;
+			}
+		));
+}

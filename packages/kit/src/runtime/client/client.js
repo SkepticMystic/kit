@@ -23,7 +23,8 @@ import {
 	is_external_url,
 	origin,
 	scroll_state,
-	load_css
+	load_css,
+	memoize_node_loader
 } from './utils.js';
 import { base, set_match_implementation } from '$app/paths/internal/client';
 import * as devalue from 'devalue';
@@ -488,6 +489,11 @@ async function _start(_app, _target, data) {
 	init_transport(app.hooks.transport ?? {});
 
 	await _app.hooks.init?.();
+
+	// replaced in place, so that every reference to a node's loader is the same function
+	for (let i = 0; i < _app.nodes.length; i += 1) {
+		if (_app.nodes[i]) _app.nodes[i] = memoize_node_loader(_app.nodes[i]);
+	}
 
 	routes = __SVELTEKIT_CLIENT_ROUTING__ ? parse_routes(_app) : [];
 	container = __SVELTEKIT_EMBEDDED__ ? _target : document.documentElement;
