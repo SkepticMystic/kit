@@ -1,0 +1,84 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base-rel vs resolve-route-static-id-rel: 19 request types, 6 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base-rel: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:55:38.222Z
+  resolve-route-static-id-rel: /home/user/wt/resolve-route-static-id @ f9e6b49bf1 (HEAD), built 2026-12-20T11:55:52.119Z
+!! home: responses differ (DIFF): status 200/200
+   first difference at line 7:
+   base-rel: link: <./_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <./_app/immutable/chunks/03Q8yIeP.js>; rel
+   resolve-route-static-id-rel: link: <./_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <./_app/immutable/chunks/CHCI7a2c.js>; rel
+!! items: responses differ (DIFF): status 200/200
+   first difference at line 7:
+   base-rel: link: <./_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <./_app/immutable/chunks/03Q8yIeP.js>; rel
+   resolve-route-static-id-rel: link: <./_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <./_app/immutable/chunks/CHCI7a2c.js>; rel
+!! blog: responses differ (DIFF): status 200/200
+   first difference at line 7:
+   base-rel: link: <../_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <../_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <../_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <../_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <../_app/immutable/chunks/03Q8yIeP.js>
+   resolve-route-static-id-rel: link: <../_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <../_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <../_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <../_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <../_app/immutable/chunks/CHCI7a2c.js>
+!! action: responses differ (DIFF): status 200/200
+   first difference at line 7:
+   base-rel: link: <./_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <./_app/immutable/chunks/03Q8yIeP.js>; rel
+   resolve-route-static-id-rel: link: <./_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <./_app/immutable/chunks/CHCI7a2c.js>; rel
+!! not-found: responses differ (DIFF): status 404/404
+   first difference at line 7:
+   base-rel: link: <../../_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <../../_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <../../_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <../../_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <../../_app/immutable/chun
+   resolve-route-static-id-rel: link: <../../_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <../../_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <../../_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <../../_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <../../_app/immutable/chun
+!! cookies: responses differ (DIFF): status 200/200
+   first difference at line 7:
+   base-rel: link: <./_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <./_app/immutable/chunks/03Q8yIeP.js>; rel
+   resolve-route-static-id-rel: link: <./_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <./_app/immutable/chunks/CHCI7a2c.js>; rel
+!! stream: responses differ (DIFF): status 200/200
+   first difference at line 6:
+   base-rel: link: <./_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <./_app/immutable/chunks/03Q8yIeP.js>; rel
+   resolve-route-static-id-rel: link: <./_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <./_app/immutable/chunks/CHCI7a2c.js>; rel
+!! remote-ssr: responses differ (DIFF): status 200/200
+   first difference at line 7:
+   base-rel: link: <./_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <./_app/immutable/chunks/03Q8yIeP.js>; rel
+   resolve-route-static-id-rel: link: <./_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <./_app/immutable/chunks/CHCI7a2c.js>; rel
+!! links: responses differ (DIFF): status 200/200
+   first difference at line 7:
+   base-rel: link: <./_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <./_app/immutable/chunks/03Q8yIeP.js>; rel
+   resolve-route-static-id-rel: link: <./_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <./_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <./_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <./_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <./_app/immutable/chunks/CHCI7a2c.js>; rel
+!! gen-member: responses differ (DIFF): status 200/200
+   first difference at line 7:
+   base-rel: link: <../../../_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <../../../_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <../../../_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <../../../_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <../../../_app
+   resolve-route-static-id-rel: link: <../../../_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <../../../_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <../../../_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <../../../_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <../../../_app
+!! gen-rest: responses differ (DIFF): status 200/200
+   first difference at line 7:
+   base-rel: link: <../../../_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <../../../_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <../../../_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <../../../_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <../../../_app
+   resolve-route-static-id-rel: link: <../../../_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <../../../_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <../../../_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <../../../_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <../../../_app
+!! gen-static: responses differ (DIFF): status 200/200
+   first difference at line 7:
+   base-rel: link: <../_app/immutable/entry/start.Biomwnyw.js>; rel="modulepreload", <../_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <../_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <../_app/immutable/chunks/PqEJ7u_z.js>; rel="modulepreload", <../_app/immutable/chunks/03Q8yIeP.js>
+   resolve-route-static-id-rel: link: <../_app/immutable/entry/start.DQ3j2Kvz.js>; rel="modulepreload", <../_app/immutable/entry/payload.DSmR2FwN.js>; rel="modulepreload", <../_app/immutable/chunks/DclECHGd.js>; rel="modulepreload", <../_app/immutable/chunks/h4zGw0Vw.js>; rel="modulepreload", <../_app/immutable/chunks/CHCI7a2c.js>
+gen 1 (slots base-rel, resolve-route-static-id-rel): resolve-route-static-id-rel vs base-rel per-type medians, geometric mean +0.23% [types -2.78%..+2.52%]; alloc +0.16% [-11.45%..+9.72%]
+gen 2 (slots resolve-route-static-id-rel, base-rel): resolve-route-static-id-rel vs base-rel per-type medians, geometric mean -2.62% [types -11.92%..+2.77%]; alloc -1.67% [-7.05%..+4.82%]
+gen 3 (slots base-rel, resolve-route-static-id-rel): resolve-route-static-id-rel vs base-rel per-type medians, geometric mean -3.18% [types -6.70%..+1.85%]; alloc +0.27% [-12.02%..+7.73%]
+gen 4 (slots resolve-route-static-id-rel, base-rel): resolve-route-static-id-rel vs base-rel per-type medians, geometric mean -1.41% [types -8.22%..+1.93%]; alloc -1.22% [-6.99%..+8.52%]
+gen 5 (slots base-rel, resolve-route-static-id-rel): resolve-route-static-id-rel vs base-rel per-type medians, geometric mean +0.70% [types -3.29%..+7.45%]; alloc -0.04% [-10.04%..+7.45%]
+gen 6 (slots resolve-route-static-id-rel, base-rel): resolve-route-static-id-rel vs base-rel per-type medians, geometric mean -1.54% [types -6.13%..+1.75%]; alloc -1.26% [-10.99%..+7.86%]
+
+per request type (900 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 30 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB base-rel resolve-route-static-id-rel      B/A | min ms base-rel resolve-route-static-id-rel      B/A | med ms base-rel resolve-route-static-id-rel      B/A |             paired med [IQR] | gens
+home          DIFF            176.9     177.4   +0.29% |        0.2903   0.2875   -0.96% |        0.5373   0.5306   -1.24% |   -3.06% [-24.28%, +23.03%] | -4.34%..+1.45%
+items         DIFF           2802.1    2801.8   -0.01% |        2.2470   2.2188   -1.25% |        3.0386   3.0700   +1.03% |   +0.40% [-7.49%, +9.47%] | -1.55%..+2.87%
+items-data    same           1815.9    1816.4   +0.03% |        1.7036   1.6672   -2.14% |        2.1710   2.1839   +0.59% |   +0.24% [-6.28%, +7.62%] | -0.20%..+2.35%
+blog          DIFF            270.4     266.8   -1.32% |        0.5420   0.5702   +5.21% |        0.8543   0.8459   -0.98% |   -1.20% [-14.90%, +13.26%] | -4.28%..+2.13%
+api-items     same             60.7      60.2   -0.87% |        0.1332   0.1178  -11.56% |        0.2664   0.2592   -2.70% |   -3.68% [-35.74%, +45.31%] | -8.22%..+1.58%
+api-small     same             47.9      47.7   -0.36% |        0.0571   0.0570   -0.09% |        0.1522   0.1539   +1.17% |   +2.21% [-46.59%, +84.91%] | -11.92%..+7.45%
+action        DIFF            215.1     213.5   -0.75% |        0.4337   0.4260   -1.76% |        0.6534   0.6441   -1.42% |   -2.24% [-17.76%, +18.29%] | -3.93%..+0.62%
+action-enh    same             66.9      66.6   -0.41% |        0.1255   0.1130   -9.98% |        0.2933   0.2852   -2.77% |   -0.16% [-41.71%, +61.87%] | -7.35%..+2.79%
+redirect      same             95.1      95.8   +0.73% |        0.1328   0.1267   -4.55% |        0.2960   0.2874   -2.90% |   -4.16% [-37.07%, +55.09%] | -10.97%..+0.81%
+not-found     DIFF            165.8     164.5   -0.79% |        0.3318   0.3329   +0.35% |        0.5368   0.5392   +0.44% |   -1.30% [-19.54%, +20.84%] | -2.74%..+2.41%
+cookies       DIFF            193.3     192.3   -0.54% |        0.4112   0.3651  -11.21% |        0.5981   0.5913   -1.13% |   -1.03% [-17.91%, +18.27%] | -5.66%..+0.55%
+stream        DIFF            289.9     289.9   -0.00% |        0.5031   0.5080   +0.97% |        0.7445   0.7399   -0.62% |   -0.69% [-13.38%, +13.33%] | -2.58%..+2.52%
+remote-ssr    DIFF            210.3     208.4   -0.92% |        0.3984   0.4032   +1.22% |        0.6046   0.6004   -0.70% |   -0.31% [-16.29%, +17.60%] | -4.08%..+1.71%
+remote-query  same             92.1      91.0   -1.16% |        0.1302   0.1244   -4.42% |        0.2824   0.2786   -1.36% |   +3.36% [-35.96%, +54.22%] | -2.00%..+2.77%
+links         DIFF            218.9     198.4   -9.38% |        0.4010   0.3903   -2.67% |        0.5936   0.5755   -3.05% |   -3.12% [-18.06%, +14.80%] | -5.85%..+0.29%
+remote-arg    same             76.7      75.7   -1.29% |        0.1621   0.1540   -5.00% |        0.3332   0.3346   +0.42% |   +0.81% [-29.15%, +42.52%] | -0.10%..+2.43%
+gen-member    DIFF            276.5     281.0   +1.62% |        0.4944   0.4695   -5.03% |        0.6906   0.6849   -0.83% |   -2.07% [-14.68%, +14.54%] | -3.14%..+0.82%
+gen-rest      DIFF            209.3     210.5   +0.58% |        0.3809   0.3735   -1.95% |        0.5799   0.5664   -2.32% |   -2.67% [-18.80%, +16.16%] | -4.90%..-0.25%
+gen-static    DIFF            200.0     198.9   -0.57% |        0.3402   0.3315   -2.54% |        0.5469   0.5319   -2.75% |   -1.26% [-21.21%, +22.03%] | -6.13%..+0.63%
+== resolve-route-static-id-rel vs base-rel (geometric mean over 19 types): alloc -0.82%  min -3.11%  median -1.12%  paired-median -1.07%   per-generation medians -3.18%..+0.70%
+   alloc windows: max within-variant range 15.14% (clean windows), 29 of 1140 set aside for a major GC
+responses: 7/19 identical (CSP nonces normalised)  !! SOME DIFFER
+wrote out/ssr-pair/base-rel-vs-resolve-route-static-id-rel.json

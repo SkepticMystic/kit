@@ -1,0 +1,28 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base2-rel vs ssr-relative-prefix-rel: 1 request types, 16 generations x 2 rounds x 20 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base2-rel: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:55:42.696Z
+  ssr-relative-prefix-rel: /home/user/wt/ssr-relative-prefix @ c273cc267f (HEAD), built 2026-12-20T11:55:47.350Z
+gen 1 (slots base2-rel, ssr-relative-prefix-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -0.71% [types -0.71%..-0.71%]; alloc -1.00% [-1.00%..-1.00%]
+gen 2 (slots ssr-relative-prefix-rel, base2-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -4.44% [types -4.44%..-4.44%]; alloc -1.99% [-1.99%..-1.99%]
+gen 3 (slots base2-rel, ssr-relative-prefix-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -9.12% [types -9.12%..-9.12%]; alloc -1.28% [-1.28%..-1.28%]
+gen 4 (slots ssr-relative-prefix-rel, base2-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -4.17% [types -4.17%..-4.17%]; alloc -1.49% [-1.49%..-1.49%]
+gen 5 (slots base2-rel, ssr-relative-prefix-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean +1.26% [types +1.26%..+1.26%]; alloc -1.25% [-1.25%..-1.25%]
+gen 6 (slots ssr-relative-prefix-rel, base2-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean +1.10% [types +1.10%..+1.10%]; alloc -1.77% [-1.77%..-1.77%]
+gen 7 (slots base2-rel, ssr-relative-prefix-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -14.38% [types -14.38%..-14.38%]; alloc -2.09% [-2.09%..-2.09%]
+gen 8 (slots ssr-relative-prefix-rel, base2-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean +7.07% [types +7.07%..+7.07%]; alloc -1.77% [-1.77%..-1.77%]
+gen 9 (slots base2-rel, ssr-relative-prefix-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean +0.77% [types +0.77%..+0.77%]; alloc -1.58% [-1.58%..-1.58%]
+gen 10 (slots ssr-relative-prefix-rel, base2-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -2.38% [types -2.38%..-2.38%]; alloc -1.77% [-1.77%..-1.77%]
+gen 11 (slots base2-rel, ssr-relative-prefix-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -3.26% [types -3.26%..-3.26%]; alloc -1.36% [-1.36%..-1.36%]
+gen 12 (slots ssr-relative-prefix-rel, base2-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -2.18% [types -2.18%..-2.18%]; alloc -1.83% [-1.83%..-1.83%]
+gen 13 (slots base2-rel, ssr-relative-prefix-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -3.59% [types -3.59%..-3.59%]; alloc -3.10% [-3.10%..-3.10%]
+gen 14 (slots ssr-relative-prefix-rel, base2-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -0.07% [types -0.07%..-0.07%]; alloc -2.23% [-2.23%..-2.23%]
+gen 15 (slots base2-rel, ssr-relative-prefix-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean +1.17% [types +1.17%..+1.17%]; alloc -1.60% [-1.60%..-1.60%]
+gen 16 (slots ssr-relative-prefix-rel, base2-rel): ssr-relative-prefix-rel vs base2-rel per-type medians, geometric mean -3.62% [types -3.62%..-3.62%]; alloc -1.53% [-1.53%..-1.53%]
+
+per request type (640 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 128 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB base2-rel ssr-relative-prefix-rel      B/A | min ms base2-rel ssr-relative-prefix-rel      B/A | med ms base2-rel ssr-relative-prefix-rel      B/A |             paired med [IQR] | gens
+links         same            243.0     237.6   -2.23% |        0.4374   0.4064   -7.08% |        0.6848   0.6675   -2.53% |   -1.40% [-15.35%, +15.72%] | -14.38%..+7.07%
+== ssr-relative-prefix-rel vs base2-rel (geometric mean over 1 types): alloc -2.23%  min -7.08%  median -2.53%  paired-median -1.40%   per-generation medians -14.38%..+7.07%
+   alloc windows: max within-variant range 9.06% (clean windows), 32 of 256 set aside for a major GC
+responses: 1/1 identical (CSP nonces normalised)
+wrote out/ssr-pair/links-base2-rel-vs-ssr-relative-prefix-rel.json

@@ -1,0 +1,36 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base-reportonly vs csp-format-directives-once-reportonly: 19 request types, 6 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base-reportonly: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:55:14.452Z
+  csp-format-directives-once-reportonly: /home/user/wt/csp-format-directives-once @ c6af7f0f99 (HEAD), built 2026-12-20T11:55:29.110Z
+gen 1 (slots base-reportonly, csp-format-directives-once-reportonly): csp-format-directives-once-reportonly vs base-reportonly per-type medians, geometric mean -3.48% [types -10.76%..+2.47%]; alloc -0.92% [-12.55%..+7.38%]
+gen 2 (slots csp-format-directives-once-reportonly, base-reportonly): csp-format-directives-once-reportonly vs base-reportonly per-type medians, geometric mean +0.81% [types -3.35%..+6.78%]; alloc -1.72% [-9.23%..+6.08%]
+gen 3 (slots base-reportonly, csp-format-directives-once-reportonly): csp-format-directives-once-reportonly vs base-reportonly per-type medians, geometric mean +2.22% [types -3.82%..+7.69%]; alloc -1.43% [-9.88%..+9.36%]
+gen 4 (slots csp-format-directives-once-reportonly, base-reportonly): csp-format-directives-once-reportonly vs base-reportonly per-type medians, geometric mean +2.48% [types -3.01%..+5.88%]; alloc -1.39% [-9.58%..+4.56%]
+gen 5 (slots base-reportonly, csp-format-directives-once-reportonly): csp-format-directives-once-reportonly vs base-reportonly per-type medians, geometric mean -0.86% [types -8.95%..+3.46%]; alloc -1.39% [-8.55%..+2.83%]
+gen 6 (slots csp-format-directives-once-reportonly, base-reportonly): csp-format-directives-once-reportonly vs base-reportonly per-type medians, geometric mean +0.78% [types -4.11%..+6.93%]; alloc -2.74% [-9.45%..+1.41%]
+
+per request type (900 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 30 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB base-reportonly csp-format-directives-once-reportonly      B/A | min ms base-reportonly csp-format-directives-once-reportonly      B/A | med ms base-reportonly csp-format-directives-once-reportonly      B/A |             paired med [IQR] | gens
+home          same            177.4     176.5   -0.50% |        0.3304   0.3243   -1.83% |        0.5270   0.5193   -1.46% |   -1.33% [-24.12%, +27.23%] | -5.16%..+0.34%
+items         same           2802.6    2801.2   -0.05% |        2.3975   2.3144   -3.47% |        3.1312   3.1429   +0.37% |   -0.28% [-8.81%, +8.33%] | -4.46%..+3.68%
+items-data    same           1815.0    1815.8   +0.04% |        1.7834   1.7751   -0.47% |        2.2365   2.2404   +0.18% |   +0.49% [-7.45%, +8.81%] | -3.82%..+2.76%
+blog          same            272.1     264.4   -2.81% |        0.6025   0.5916   -1.81% |        0.8544   0.8494   -0.59% |   -0.83% [-15.11%, +16.81%] | -5.25%..+2.45%
+api-items     same             60.0      60.6   +0.92% |        0.1359   0.1398   +2.83% |        0.2698   0.2721   +0.84% |   +0.24% [-35.62%, +50.92%] | -8.95%..+4.07%
+api-small     same             47.5      47.7   +0.40% |        0.0655   0.0641   -2.24% |        0.1541   0.1570   +1.92% |   -3.55% [-45.90%, +92.78%] | -4.46%..+7.69%
+action        same            207.2     201.2   -2.92% |        0.4495   0.4423   -1.60% |        0.6657   0.6726   +1.05% |   +1.13% [-17.04%, +22.07%] | -3.74%..+6.12%
+action-enh    same             66.6      66.9   +0.50% |        0.1336   0.1328   -0.61% |        0.3029   0.3037   +0.26% |   -1.60% [-41.13%, +65.14%] | -3.01%..+1.73%
+redirect      same             95.6      95.0   -0.60% |        0.1324   0.1347   +1.79% |        0.2943   0.3017   +2.51% |   +2.65% [-36.08%, +66.16%] | -3.35%..+6.93%
+not-found     same            168.7     159.5   -5.40% |        0.3621   0.3621   +0.03% |        0.5432   0.5492   +1.09% |   +1.55% [-18.85%, +25.79%] | -3.91%..+4.58%
+cookies       same            197.3     186.8   -5.35% |        0.4167   0.4019   -3.55% |        0.5953   0.5982   +0.49% |   +0.71% [-16.07%, +20.91%] | -7.74%..+3.47%
+stream        same            290.8     287.1   -1.29% |        0.5200   0.5299   +1.90% |        0.7403   0.7509   +1.43% |   +1.56% [-14.17%, +17.57%] | -3.54%..+4.72%
+remote-ssr    same            208.7     202.9   -2.77% |        0.3952   0.4043   +2.28% |        0.5996   0.6118   +2.05% |   +0.52% [-16.80%, +21.78%] | -3.16%..+5.30%
+remote-query  same             90.5      91.3   +0.96% |        0.1227   0.1345   +9.68% |        0.2850   0.2929   +2.79% |   +6.10% [-34.94%, +64.76%] | +1.84%..+5.88%
+links         same            210.1     205.3   -2.31% |        0.3815   0.3969   +4.04% |        0.5924   0.5984   +1.01% |   +0.77% [-16.71%, +24.04%] | -1.95%..+2.94%
+remote-arg    same             76.3      76.1   -0.25% |        0.1667   0.1563   -6.24% |        0.3380   0.3427   +1.38% |   +2.82% [-29.24%, +43.13%] | -1.68%..+3.46%
+gen-member    same            273.5     270.7   -1.05% |        0.4564   0.4515   -1.08% |        0.6888   0.6962   +1.07% |   +0.84% [-13.43%, +19.99%] | -6.52%..+3.33%
+gen-rest      same            209.5     206.3   -1.52% |        0.3801   0.3879   +2.06% |        0.5824   0.5886   +1.06% |   +0.79% [-18.58%, +22.67%] | -4.11%..+5.39%
+gen-static    same            201.9     195.1   -3.39% |        0.3409   0.3610   +5.89% |        0.5617   0.5502   -2.04% |   -2.27% [-21.46%, +22.52%] | -10.76%..+2.53%
+== csp-format-directives-once-reportonly vs base-reportonly (geometric mean over 19 types): alloc -1.46%  min +0.34%  median +0.80%  paired-median +0.52%   per-generation medians -3.48%..+2.48%
+   alloc windows: max within-variant range 19.01% (clean windows), 28 of 1140 set aside for a major GC
+responses: 19/19 identical (CSP nonces normalised)
+wrote out/ssr-pair/base-reportonly-vs-csp-format-directives-once-reportonly.json

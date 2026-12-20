@@ -1,0 +1,36 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base vs action-json-check-method-first: 19 request types, 6 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:52:44.736Z
+  action-json-check-method-first: /home/user/wt/action-json-check-method-first @ fbe942b907 (HEAD), built 2026-12-20T11:53:21.722Z
+gen 1 (slots base, action-json-check-method-first): action-json-check-method-first vs base per-type medians, geometric mean -2.27% [types -6.78%..+3.81%]; alloc -0.54% [-5.24%..+4.38%]
+gen 2 (slots action-json-check-method-first, base): action-json-check-method-first vs base per-type medians, geometric mean -0.33% [types -4.26%..+2.87%]; alloc -1.01% [-9.36%..+7.31%]
+gen 3 (slots base, action-json-check-method-first): action-json-check-method-first vs base per-type medians, geometric mean +0.61% [types -5.04%..+4.99%]; alloc +0.43% [-5.91%..+7.83%]
+gen 4 (slots action-json-check-method-first, base): action-json-check-method-first vs base per-type medians, geometric mean -0.39% [types -7.41%..+3.50%]; alloc -0.76% [-10.54%..+3.89%]
+gen 5 (slots base, action-json-check-method-first): action-json-check-method-first vs base per-type medians, geometric mean +0.14% [types -3.84%..+4.14%]; alloc +0.05% [-9.37%..+6.80%]
+gen 6 (slots action-json-check-method-first, base): action-json-check-method-first vs base per-type medians, geometric mean -4.33% [types -9.90%..+5.36%]; alloc -1.36% [-8.87%..+5.25%]
+
+per request type (900 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 30 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp    alloc KB base action-json-check-method-first      B/A |   min ms base action-json-check-method-first      B/A |   med ms base action-json-check-method-first      B/A |             paired med [IQR] | gens
+home          same            176.4     172.7   -2.05% |        0.3338   0.3168   -5.08% |        0.5308   0.5190   -2.23% |   -4.21% [-25.89%, +27.49%] | -5.62%..+0.03%
+items         same           2799.8    2799.7   -0.00% |        2.3105   2.3092   -0.06% |        3.2802   3.2092   -2.16% |   -1.01% [-13.15%, +9.08%] | -3.46%..+1.33%
+items-data    same           1816.9    1815.2   -0.09% |        1.6830   1.6804   -0.16% |        2.2526   2.2597   +0.32% |   +0.91% [-7.48%, +9.75%] | -0.98%..+5.36%
+blog          same            267.6     266.1   -0.55% |        0.6015   0.5709   -5.09% |        0.8611   0.8521   -1.04% |   +0.71% [-15.17%, +17.34%] | -8.28%..+3.50%
+api-items     same             60.5      60.3   -0.24% |        0.1286   0.1317   +2.44% |        0.2739   0.2709   -1.09% |   -0.61% [-32.59%, +42.38%] | -6.72%..+3.59%
+api-small     same             48.1      48.0   -0.17% |        0.0694   0.0673   -3.00% |        0.1654   0.1589   -3.92% |   -7.70% [-43.69%, +72.06%] | -5.58%..-0.69%
+action        same            216.3     214.8   -0.69% |        0.4418   0.4283   -3.05% |        0.6676   0.6733   +0.85% |   +0.48% [-15.96%, +20.48%] | -3.12%..+3.92%
+action-enh    same             66.6      66.7   +0.18% |        0.1389   0.1333   -4.04% |        0.2967   0.2949   -0.60% |   -2.10% [-36.06%, +56.77%] | -9.90%..+4.14%
+redirect      same             93.3      90.9   -2.53% |        0.1470   0.1269  -13.66% |        0.2963   0.2803   -5.39% |   -5.41% [-36.46%, +42.20%] | -9.80%..+0.14%
+not-found     same            162.8     164.4   +1.00% |        0.3665   0.3527   -3.76% |        0.5589   0.5565   -0.42% |   +1.23% [-17.12%, +19.06%] | -1.50%..+2.44%
+cookies       same            190.7     188.9   -0.94% |        0.4079   0.3901   -4.36% |        0.6139   0.6073   -1.07% |   -0.02% [-17.55%, +17.53%] | -4.65%..+2.25%
+stream        same            290.2     285.1   -1.73% |        0.5365   0.5289   -1.42% |        0.7739   0.7509   -2.97% |   -2.13% [-16.06%, +14.74%] | -5.58%..-1.00%
+remote-ssr    same            208.7     203.2   -2.61% |        0.4257   0.3891   -8.59% |        0.6101   0.5954   -2.41% |   -2.27% [-17.49%, +15.72%] | -8.70%..+0.39%
+remote-query  same             92.0      91.9   -0.11% |        0.1258   0.1278   +1.53% |        0.2791   0.2790   -0.04% |   -0.51% [-31.32%, +47.94%] | -4.94%..+3.81%
+links         same            210.4     209.6   -0.40% |        0.3867   0.3709   -4.08% |        0.5900   0.5759   -2.39% |   -2.27% [-18.47%, +15.66%] | -3.83%..-0.22%
+remote-arg    same             76.0      76.8   +0.99% |        0.1689   0.1700   +0.65% |        0.3369   0.3399   +0.90% |   +0.46% [-26.34%, +37.27%] | -2.21%..+3.26%
+gen-member    same            275.1     272.1   -1.08% |        0.4847   0.4456   -8.06% |        0.7091   0.7105   +0.20% |   -0.17% [-15.00%, +17.41%] | -1.78%..+3.90%
+gen-rest      same            204.8     203.5   -0.63% |        0.4001   0.3919   -2.04% |        0.6053   0.6037   -0.26% |   -0.61% [-19.06%, +22.36%] | -4.95%..+3.50%
+gen-static    same            197.7     196.3   -0.72% |        0.3751   0.3539   -5.65% |        0.5500   0.5533   +0.59% |   +0.42% [-19.33%, +26.26%] | -6.78%..+4.99%
+== action-json-check-method-first vs base (geometric mean over 19 types): alloc -0.66%  min -3.63%  median -1.23%  paired-median -1.33%   per-generation medians -4.33%..+0.61%
+   alloc windows: max within-variant range 16.66% (clean windows), 28 of 1140 set aside for a major GC
+responses: 19/19 identical (CSP nonces normalised)
+wrote out/ssr-pair/base-vs-action-json-check-method-first.json

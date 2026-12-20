@@ -1,0 +1,17 @@
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/base/packages/kit/src/utils/routing.js (A/A)
+  workload /home/user/kit-bench/mine/workloads/resolve-route.workload.mjs; cpu 1, node v26.15.1
+  14 cases per op; return values IDENTICAL
+  128 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 10.208  B 10.047  => -1.58%;  alloc bytes/op A 18749 B 18696 => -0.28%
+gen 2 (created B, A): median µs/op A 9.583  B 9.956  => +3.89%;  alloc bytes/op A 18690 B 18794 => +0.56%
+gen 3 (created A, B): median µs/op A 9.707  B 9.376  => -3.41%;  alloc bytes/op A 18760 B 18573 => -0.99%
+gen 4 (created B, A): median µs/op A 9.315  B 9.466  => +1.62%;  alloc bytes/op A 18593 B 18899 => +1.65%
+
+== B vs A, per op (14 calls):
+   alloc   A 18736 B 18768 bytes/op  => +0.17%   (median of 20 windows of >= 16 MB per side, range A 4.13%, B 5.14%; 1338.3 -> 1340.6 bytes/call)
+   min     A 7.417 B 7.541 µs/op  => +1.67%
+   median  A 9.652 B 9.677 µs/op  => +0.26%   (per generation -3.41%..+3.89%)
+   paired median -0.07%  IQR [-6.53%, +6.87%]   (400 pairs)
+   return values: identical

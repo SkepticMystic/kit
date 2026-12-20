@@ -1,0 +1,36 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base vs base2: 19 request types, 6 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:52:44.736Z
+  base2: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:52:49.268Z
+gen 1 (slots base, base2): base2 vs base per-type medians, geometric mean -4.63% [types -9.06%..+0.30%]; alloc +1.14% [-4.00%..+7.30%]
+gen 2 (slots base2, base): base2 vs base per-type medians, geometric mean -0.30% [types -3.86%..+4.89%]; alloc -0.22% [-5.74%..+2.56%]
+gen 3 (slots base, base2): base2 vs base per-type medians, geometric mean -0.19% [types -4.18%..+4.79%]; alloc -0.12% [-9.73%..+8.88%]
+gen 4 (slots base2, base): base2 vs base per-type medians, geometric mean -0.18% [types -6.64%..+7.33%]; alloc -0.87% [-7.65%..+10.01%]
+gen 5 (slots base, base2): base2 vs base per-type medians, geometric mean -0.40% [types -3.73%..+3.53%]; alloc +0.48% [-6.03%..+9.94%]
+gen 6 (slots base2, base): base2 vs base per-type medians, geometric mean +0.29% [types -8.04%..+7.45%]; alloc -1.16% [-10.41%..+3.68%]
+
+per request type (900 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 30 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp    alloc KB base     base2      B/A |   min ms base    base2      B/A |   med ms base    base2      B/A |             paired med [IQR] | gens
+home          same            176.4     176.3   -0.07% |        0.2960   0.3066   +3.56% |        0.5184   0.5165   -0.37% |   +1.90% [-21.77%, +29.93%] | -3.52%..+4.79%
+items         same           2801.8    2800.0   -0.06% |        2.2957   2.2731   -0.98% |        3.0879   3.0754   -0.41% |   -1.60% [-9.45%, +9.80%] | -3.73%..+1.62%
+items-data    same           1816.3    1816.1   -0.01% |        1.6953   1.6891   -0.37% |        2.2556   2.2547   -0.04% |   -0.60% [-8.76%, +7.37%] | -1.77%..+2.51%
+blog          same            271.0     269.8   -0.44% |        0.5852   0.5563   -4.95% |        0.8535   0.8566   +0.36% |   +0.29% [-13.67%, +15.82%] | -2.70%..+3.12%
+api-items     same             60.3      60.0   -0.45% |        0.1337   0.1323   -1.02% |        0.2720   0.2633   -3.18% |   -3.18% [-34.83%, +43.47%] | -5.80%..-1.41%
+api-small     same             47.7      47.6   -0.06% |        0.0637   0.0629   -1.30% |        0.1575   0.1568   -0.41% |   -1.78% [-46.63%, +84.33%] | -5.67%..+7.45%
+action        same            213.8     215.0   +0.53% |        0.4483   0.4177   -6.82% |        0.6631   0.6524   -1.62% |   -2.59% [-18.47%, +18.75%] | -5.62%..+0.19%
+action-enh    same             66.7      66.3   -0.57% |        0.1280   0.1219   -4.79% |        0.3056   0.2993   -2.07% |   -5.18% [-40.62%, +63.76%] | -6.64%..+3.53%
+redirect      same             96.2      93.0   -3.35% |        0.1343   0.1328   -1.13% |        0.3063   0.3000   -2.07% |   -0.61% [-34.53%, +50.68%] | -9.06%..+1.97%
+not-found     same            165.1     164.2   -0.53% |        0.3583   0.3570   -0.36% |        0.5514   0.5461   -0.95% |   -1.70% [-19.60%, +19.25%] | -7.57%..+7.33%
+cookies       same            192.8     192.8   +0.00% |        0.3993   0.3801   -4.82% |        0.6037   0.6016   -0.35% |   +0.27% [-17.37%, +19.96%] | -5.48%..+2.63%
+stream        same            288.0     288.4   +0.14% |        0.4877   0.5097   +4.51% |        0.7608   0.7518   -1.18% |   -0.80% [-16.36%, +16.01%] | -8.55%..+0.40%
+remote-ssr    same            205.9     206.6   +0.31% |        0.3860   0.3975   +2.99% |        0.6026   0.5963   -1.04% |   -0.97% [-17.29%, +17.49%] | -5.91%..+2.69%
+remote-query  same             90.9      92.4   +1.61% |        0.1256   0.1220   -2.84% |        0.2852   0.2782   -2.47% |   +0.04% [-35.51%, +53.71%] | -8.04%..+0.83%
+links         same            208.5     209.5   +0.46% |        0.3569   0.3818   +6.97% |        0.5793   0.5749   -0.76% |   -0.19% [-18.42%, +20.13%] | -5.72%..+3.04%
+remote-arg    same             77.1      76.4   -0.99% |        0.1572   0.1471   -6.44% |        0.3308   0.3267   -1.26% |   +0.78% [-31.01%, +41.89%] | -3.94%..+3.88%
+gen-member    same            276.0     271.5   -1.63% |        0.4692   0.4740   +1.01% |        0.6905   0.6845   -0.86% |   +0.10% [-15.64%, +15.20%] | -5.33%..+0.89%
+gen-rest      same            207.0     205.6   -0.65% |        0.3688   0.3896   +5.67% |        0.5743   0.5662   -1.41% |   -1.36% [-18.70%, +21.62%] | -2.39%..+2.70%
+gen-static    same            198.2     197.3   -0.46% |        0.3436   0.3244   -5.57% |        0.5258   0.5298   +0.76% |   -0.39% [-18.24%, +24.03%] | -1.18%..+2.86%
+== base2 vs base (geometric mean over 19 types): alloc -0.33%  min -0.96%  median -1.02%  paired-median -0.94%   per-generation medians -4.63%..+0.29%
+   alloc windows: max within-variant range 17.72% (clean windows), 29 of 1140 set aside for a major GC
+responses: 19/19 identical (CSP nonces normalised)
+wrote out/ssr-pair/base-vs-base2.json

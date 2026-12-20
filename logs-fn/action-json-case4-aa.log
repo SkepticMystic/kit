@@ -1,0 +1,17 @@
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair is_action_json_request: A=/home/user/kit-bench/mine/fn-extract/base.actions.mjs
+                                B=/home/user/kit-bench/mine/fn-extract/base.actions.mjs (A/A)
+  workload /home/user/kit-bench/mine/workloads/action-json.workload.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.324  B 0.316  => -2.42%;  alloc bytes/op A 829 B 808 => -2.55%
+gen 2 (created B, A): median µs/op A 0.314  B 0.333  => +6.11%;  alloc bytes/op A 838 B 800 => -4.49%
+gen 3 (created A, B): median µs/op A 0.346  B 0.321  => -7.13%;  alloc bytes/op A 829 B 812 => -2.03%
+gen 4 (created B, A): median µs/op A 0.310  B 0.319  => +2.96%;  alloc bytes/op A 835 B 802 => -3.91%
+
+== B vs A, per op (1 calls):
+   alloc   A 835 B 812 bytes/op  => -2.72%   (median of 20 windows of >= 16 MB per side, range A 12.37%, B 16.10%; 834.7 -> 812.0 bytes/call)
+   min     A 0.251 B 0.245 µs/op  => -2.22%
+   median  A 0.322 B 0.322 µs/op  => +0.03%   (per generation -7.13%..+6.11%)
+   paired median -0.04%  IQR [-10.12%, +10.50%]   (400 pairs)
+   return values: identical

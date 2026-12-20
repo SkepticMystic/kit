@@ -1,0 +1,36 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base vs remote-arg-revivers-once: 19 request types, 6 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:52:44.736Z
+  remote-arg-revivers-once: /home/user/wt/remote-arg-revivers-once @ 1c78829e34 (HEAD), built 2026-12-20T11:53:40.208Z
+gen 1 (slots base, remote-arg-revivers-once): remote-arg-revivers-once vs base per-type medians, geometric mean +0.09% [types -3.48%..+4.59%]; alloc +2.08% [-2.29%..+12.29%]
+gen 2 (slots remote-arg-revivers-once, base): remote-arg-revivers-once vs base per-type medians, geometric mean +0.10% [types -5.18%..+5.40%]; alloc -1.20% [-7.68%..+2.10%]
+gen 3 (slots base, remote-arg-revivers-once): remote-arg-revivers-once vs base per-type medians, geometric mean +1.41% [types -2.62%..+3.75%]; alloc +1.33% [-1.71%..+7.92%]
+gen 4 (slots remote-arg-revivers-once, base): remote-arg-revivers-once vs base per-type medians, geometric mean -3.73% [types -9.70%..+0.52%]; alloc -0.29% [-7.55%..+10.27%]
+gen 5 (slots base, remote-arg-revivers-once): remote-arg-revivers-once vs base per-type medians, geometric mean -2.27% [types -7.50%..+3.29%]; alloc +0.81% [-6.00%..+6.55%]
+gen 6 (slots remote-arg-revivers-once, base): remote-arg-revivers-once vs base per-type medians, geometric mean +1.32% [types -6.07%..+6.79%]; alloc -0.23% [-5.30%..+5.89%]
+
+per request type (900 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 30 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp    alloc KB base remote-arg-revivers-once      B/A |   min ms base remote-arg-revivers-once      B/A |   med ms base remote-arg-revivers-once      B/A |             paired med [IQR] | gens
+home          same            176.2     176.0   -0.12% |        0.3037   0.3018   -0.61% |        0.5083   0.5192   +2.15% |   +0.45% [-20.32%, +27.37%] | -3.14%..+6.79%
+items         same           2800.2    2800.5   +0.01% |        2.2628   2.3561   +4.12% |        3.0461   3.0961   +1.64% |   +2.05% [-4.89%, +10.57%] | -0.71%..+2.58%
+items-data    same           1813.6    1816.6   +0.16% |        1.5649   1.6500   +5.44% |        2.2115   2.2475   +1.63% |   +1.38% [-6.29%, +8.94%] | -1.68%..+3.09%
+blog          same            271.4     270.9   -0.18% |        0.5518   0.5611   +1.68% |        0.8602   0.8623   +0.25% |   +0.51% [-13.50%, +14.67%] | -1.76%..+3.48%
+api-items     same             59.8      60.5   +1.18% |        0.1332   0.1247   -6.37% |        0.2718   0.2743   +0.92% |   -0.74% [-31.34%, +40.71%] | -2.31%..+4.59%
+api-small     same             47.5      47.8   +0.49% |        0.0717   0.0588  -18.00% |        0.1650   0.1626   -1.46% |   -7.52% [-43.77%, +74.65%] | -6.47%..+3.05%
+action        same            205.9     213.6   +3.76% |        0.4553   0.4163   -8.55% |        0.6688   0.6629   -0.88% |   +0.21% [-16.80%, +17.84%] | -3.81%..+2.66%
+action-enh    same             66.4      66.5   +0.19% |        0.1311   0.1229   -6.25% |        0.2974   0.2948   -0.87% |   -2.81% [-35.88%, +54.91%] | -9.70%..+3.77%
+redirect      same             95.2      93.2   -2.13% |        0.1428   0.1345   -5.82% |        0.2940   0.2950   +0.34% |   +0.43% [-32.35%, +49.01%] | -7.03%..+5.49%
+not-found     same            165.4     163.5   -1.18% |        0.3465   0.3412   -1.53% |        0.5468   0.5471   +0.05% |   -0.55% [-18.70%, +20.46%] | -5.47%..+1.99%
+cookies       same            193.0     191.1   -1.01% |        0.4054   0.3843   -5.20% |        0.5922   0.5814   -1.82% |   +0.17% [-14.68%, +17.12%] | -4.97%..+3.75%
+stream        same            289.4     288.8   -0.22% |        0.5249   0.4799   -8.57% |        0.7431   0.7287   -1.93% |   -2.03% [-13.72%, +14.35%] | -4.70%..+0.67%
+remote-ssr    same            205.3     206.7   +0.69% |        0.3910   0.3716   -4.95% |        0.5876   0.5806   -1.19% |   -0.65% [-14.97%, +15.98%] | -4.57%..+0.45%
+remote-query  same             91.0      91.7   +0.84% |        0.1330   0.1231   -7.48% |        0.2764   0.2727   -1.35% |   -1.46% [-35.98%, +44.73%] | -9.17%..+3.56%
+links         same            205.8     211.7   +2.91% |        0.3908   0.3678   -5.89% |        0.5826   0.5837   +0.20% |   -0.10% [-15.61%, +17.37%] | -3.40%..+4.53%
+remote-arg    same             76.1      76.6   +0.70% |        0.1545   0.1493   -3.40% |        0.3273   0.3159   -3.50% |   -2.87% [-30.31%, +33.64%] | -7.60%..+1.80%
+gen-member    same            270.3     277.5   +2.67% |        0.4724   0.4673   -1.10% |        0.6794   0.6663   -1.93% |   -2.59% [-15.41%, +12.27%] | -4.87%..+2.24%
+gen-rest      same            208.5     208.3   -0.12% |        0.3650   0.3724   +2.01% |        0.5759   0.5773   +0.26% |   +1.41% [-15.95%, +19.64%] | -1.43%..+3.69%
+gen-static    same            201.1     198.3   -1.40% |        0.3588   0.3574   -0.37% |        0.5294   0.5378   +1.59% |   +1.39% [-15.82%, +23.02%] | -1.51%..+4.60%
+== remote-arg-revivers-once vs base (geometric mean over 19 types): alloc +0.37%  min -3.88%  median -0.32%  paired-median -0.73%   per-generation medians -3.73%..+1.41%
+   alloc windows: max within-variant range 14.34% (clean windows), 30 of 1140 set aside for a major GC
+responses: 19/19 identical (CSP nonces normalised)
+wrote out/ssr-pair/base-vs-remote-arg-revivers-once.json

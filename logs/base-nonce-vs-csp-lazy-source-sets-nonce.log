@@ -1,0 +1,36 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base-nonce vs csp-lazy-source-sets-nonce: 19 request types, 6 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base-nonce: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:54:21.433Z
+  csp-lazy-source-sets-nonce: /home/user/wt/csp-lazy-source-sets @ 06c05eec42 (HEAD), built 2026-12-20T11:54:38.906Z
+gen 1 (slots base-nonce, csp-lazy-source-sets-nonce): csp-lazy-source-sets-nonce vs base-nonce per-type medians, geometric mean -5.11% [types -9.86%..-0.62%]; alloc +0.28% [-5.57%..+9.91%]
+gen 2 (slots csp-lazy-source-sets-nonce, base-nonce): csp-lazy-source-sets-nonce vs base-nonce per-type medians, geometric mean +0.40% [types -7.89%..+4.52%]; alloc -1.62% [-7.53%..+1.39%]
+gen 3 (slots base-nonce, csp-lazy-source-sets-nonce): csp-lazy-source-sets-nonce vs base-nonce per-type medians, geometric mean +0.23% [types -1.56%..+3.57%]; alloc +1.15% [-2.29%..+7.69%]
+gen 4 (slots csp-lazy-source-sets-nonce, base-nonce): csp-lazy-source-sets-nonce vs base-nonce per-type medians, geometric mean -4.11% [types -8.23%..+1.08%]; alloc -0.29% [-9.52%..+4.37%]
+gen 5 (slots base-nonce, csp-lazy-source-sets-nonce): csp-lazy-source-sets-nonce vs base-nonce per-type medians, geometric mean +2.34% [types -0.91%..+5.92%]; alloc +0.45% [-7.88%..+7.18%]
+gen 6 (slots csp-lazy-source-sets-nonce, base-nonce): csp-lazy-source-sets-nonce vs base-nonce per-type medians, geometric mean +0.53% [types -2.29%..+6.11%]; alloc -0.61% [-6.88%..+6.83%]
+
+per request type (900 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 30 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB base-nonce csp-lazy-source-sets-nonce      B/A | min ms base-nonce csp-lazy-source-sets-nonce      B/A | med ms base-nonce csp-lazy-source-sets-nonce      B/A |             paired med [IQR] | gens
+home          same            177.6     184.8   +4.06% |        0.3250   0.3050   -6.16% |        0.5473   0.5409   -1.16% |   -2.73% [-23.24%, +25.47%] | -7.43%..+2.92%
+items         same           2802.9    2802.5   -0.02% |        2.2281   2.2547   +1.19% |        3.1568   3.1493   -0.24% |   -0.45% [-8.13%, +8.15%] | -0.65%..+0.93%
+items-data    same           1815.9    1815.1   -0.05% |        1.6984   1.7187   +1.20% |        2.2811   2.2887   +0.33% |   +0.16% [-7.09%, +7.41%] | -3.98%..+1.08%
+blog          same            271.9     268.3   -1.33% |        0.5387   0.5691   +5.65% |        0.8649   0.8494   -1.80% |   -0.70% [-14.95%, +17.06%] | -4.08%..+3.10%
+api-items     same             60.1      60.3   +0.38% |        0.1225   0.1233   +0.63% |        0.2678   0.2681   +0.13% |   -2.50% [-34.27%, +53.05%] | -6.15%..+6.11%
+api-small     same             47.5      47.6   +0.27% |        0.0577   0.0588   +2.02% |        0.1516   0.1479   -2.43% |   +2.12% [-45.49%, +78.89%] | -9.63%..+4.38%
+action        same            211.3     205.9   -2.57% |        0.4296   0.4435   +3.24% |        0.6846   0.6764   -1.19% |   +0.33% [-18.59%, +19.02%] | -7.48%..+3.57%
+action-enh    same             66.3      66.6   +0.41% |        0.1296   0.1334   +2.91% |        0.3032   0.3059   +0.86% |   +0.79% [-38.90%, +59.28%] | -3.05%..+2.26%
+redirect      same             93.1      96.3   +3.40% |        0.1351   0.1327   -1.76% |        0.2970   0.3012   +1.44% |   -0.77% [-33.02%, +59.31%] | -4.49%..+1.47%
+not-found     same            165.8     164.8   -0.57% |        0.3732   0.3576   -4.20% |        0.5730   0.5655   -1.30% |   +0.96% [-17.59%, +23.27%] | -5.94%..+3.42%
+cookies       same            194.9     191.8   -1.56% |        0.4239   0.4207   -0.75% |        0.6118   0.6161   +0.70% |   +0.81% [-14.62%, +18.92%] | -7.34%..+2.81%
+stream        same            289.8     287.9   -0.66% |        0.5124   0.5277   +2.99% |        0.7757   0.7700   -0.74% |   -0.49% [-13.53%, +14.92%] | -8.23%..+2.10%
+remote-ssr    same            206.3     205.0   -0.62% |        0.3895   0.4001   +2.70% |        0.6079   0.6010   -1.14% |   -0.48% [-17.24%, +18.32%] | -6.02%..+4.35%
+remote-query  same             91.8      90.8   -1.10% |        0.1184   0.1216   +2.68% |        0.2771   0.2753   -0.67% |   -0.64% [-39.74%, +48.40%] | -5.94%..+3.29%
+links         same            209.5     206.4   -1.47% |        0.3796   0.3731   -1.72% |        0.6085   0.6021   -1.05% |   -0.07% [-18.47%, +21.26%] | -4.27%..+5.53%
+remote-arg    same             76.4      76.4   -0.04% |        0.1517   0.1576   +3.87% |        0.3325   0.3312   -0.37% |   +0.59% [-28.55%, +43.90%] | -4.79%..+5.92%
+gen-member    same            272.3     270.7   -0.61% |        0.4811   0.4625   -3.86% |        0.7024   0.6953   -1.01% |   +0.40% [-15.05%, +15.57%] | -6.24%..+4.52%
+gen-rest      same            207.2     212.2   +2.42% |        0.3797   0.3722   -1.97% |        0.5900   0.5802   -1.66% |   -2.90% [-18.84%, +18.33%] | -5.96%..+0.84%
+gen-static    same            198.4     199.4   +0.50% |        0.3551   0.3684   +3.73% |        0.5584   0.5433   -2.69% |   -3.93% [-20.78%, +19.76%] | -9.86%..+0.32%
+== csp-lazy-source-sets-nonce vs base-nonce (geometric mean over 19 types): alloc +0.03%  min +0.60%  median -0.74%  paired-median -0.51%   per-generation medians -5.11%..+2.34%
+   alloc windows: max within-variant range 13.51% (clean windows), 28 of 1140 set aside for a major GC
+responses: 19/19 identical (CSP nonces normalised)
+wrote out/ssr-pair/base-nonce-vs-csp-lazy-source-sets-nonce.json

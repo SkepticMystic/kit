@@ -1,0 +1,88 @@
+=== base vs base2 11:56:04
+== base2 vs base (geometric mean over 19 types): alloc -0.33%  min -0.96%  median -1.02%  paired-median -0.94%   per-generation medians -4.63%..+0.29%
+   alloc windows: max within-variant range 17.72% (clean windows), 29 of 1140 set aside for a major GC
+=== base2 vs base 11:59:16
+== base vs base2 (geometric mean over 19 types): alloc -0.06%  min -1.26%  median -0.66%  paired-median -0.44%   per-generation medians -2.80%..+1.70%
+   alloc windows: max within-variant range 15.66% (clean windows), 32 of 1140 set aside for a major GC
+=== base vs action-json-check-method-first 12:02:34
+== action-json-check-method-first vs base (geometric mean over 19 types): alloc -0.66%  min -3.63%  median -1.23%  paired-median -1.33%   per-generation medians -4.33%..+0.61%
+   alloc windows: max within-variant range 16.66% (clean windows), 28 of 1140 set aside for a major GC
+=== base vs memo-param-matchers 12:05:52
+== memo-param-matchers vs base (geometric mean over 19 types): alloc -3.20%  min -11.11%  median -7.24%  paired-median -7.22%   per-generation medians -9.73%..-3.15%
+   alloc windows: max within-variant range 17.83% (clean windows), 27 of 1140 set aside for a major GC
+=== base vs resolve-route-static-id 12:09:04
+== resolve-route-static-id vs base (geometric mean over 19 types): alloc -0.29%  min -4.43%  median -1.86%  paired-median -1.79%   per-generation medians -4.34%..+3.09%
+   alloc windows: max within-variant range 13.63% (clean windows), 29 of 1140 set aside for a major GC
+=== base vs ssr-relative-prefix 12:12:21
+== ssr-relative-prefix vs base (geometric mean over 19 types): alloc -0.43%  min -2.54%  median -2.74%  paired-median -1.89%   per-generation medians -4.00%..-1.29%
+   alloc windows: max within-variant range 13.75% (clean windows), 29 of 1140 set aside for a major GC
+=== base vs remote-arg-revivers-once 12:15:32
+== remote-arg-revivers-once vs base (geometric mean over 19 types): alloc +0.37%  min -3.88%  median -0.32%  paired-median -0.73%   per-generation medians -3.73%..+1.41%
+   alloc windows: max within-variant range 14.34% (clean windows), 30 of 1140 set aside for a major GC
+=== base vs csp-lazy-nonce 12:18:46
+== csp-lazy-nonce vs base (geometric mean over 19 types): alloc +0.17%  min +0.09%  median +0.04%  paired-median +0.30%   per-generation medians -2.00%..+2.63%
+   alloc windows: max within-variant range 16.19% (clean windows), 29 of 1140 set aside for a major GC
+=== base vs csp-format-directives-once 12:22:00
+== csp-format-directives-once vs base (geometric mean over 19 types): alloc -1.51%  min -2.60%  median -0.71%  paired-median -0.04%   per-generation medians -4.53%..+4.16%
+   alloc windows: max within-variant range 15.79% (clean windows), 31 of 1140 set aside for a major GC
+=== base vs csp-lazy-source-sets 12:25:09
+== csp-lazy-source-sets vs base (geometric mean over 19 types): alloc -0.61%  min -4.35%  median -1.79%  paired-median -1.35%   per-generation medians -3.17%..+0.16%
+   alloc windows: max within-variant range 19.14% (clean windows), 29 of 1140 set aside for a major GC
+=== base-none vs base2-none 12:28:14
+== base2-none vs base-none (geometric mean over 19 types): alloc -0.18%  min -2.41%  median -3.21%  paired-median -2.62%   per-generation medians -6.90%..-0.86%
+   alloc windows: max within-variant range 16.82% (clean windows), 29 of 1140 set aside for a major GC
+=== base-none vs csp-lazy-nonce-none 12:31:19
+== csp-lazy-nonce-none vs base-none (geometric mean over 19 types): alloc +0.07%  min -6.72%  median -3.74%  paired-median -3.65%   per-generation medians -5.38%..+1.25%
+   alloc windows: max within-variant range 14.91% (clean windows), 29 of 1140 set aside for a major GC
+=== base-none vs csp-format-directives-once-none 12:34:31
+== csp-format-directives-once-none vs base-none (geometric mean over 19 types): alloc -0.29%  min -0.06%  median -0.68%  paired-median -0.76%   per-generation medians -3.71%..+1.99%
+   alloc windows: max within-variant range 16.32% (clean windows), 28 of 1140 set aside for a major GC
+=== base-none vs csp-lazy-source-sets-none 12:37:48
+== csp-lazy-source-sets-none vs base-none (geometric mean over 19 types): alloc -0.89%  min +4.31%  median -0.31%  paired-median -0.09%   per-generation medians -4.96%..+3.43%
+   alloc windows: max within-variant range 14.68% (clean windows), 31 of 1140 set aside for a major GC
+=== base-nonce vs base2-nonce 12:41:04
+== base2-nonce vs base-nonce (geometric mean over 19 types): alloc +0.03%  min -0.86%  median +0.05%  paired-median -0.41%   per-generation medians -1.59%..+1.65%
+   alloc windows: max within-variant range 14.18% (clean windows), 30 of 1140 set aside for a major GC
+=== base-nonce vs csp-lazy-nonce-nonce 12:44:18
+== csp-lazy-nonce-nonce vs base-nonce (geometric mean over 19 types): alloc -0.08%  min -1.92%  median +0.18%  paired-median +0.36%   per-generation medians -1.09%..+1.32%
+   alloc windows: max within-variant range 14.27% (clean windows), 30 of 1140 set aside for a major GC
+=== base-nonce vs csp-format-directives-once-nonce 12:47:34
+== csp-format-directives-once-nonce vs base-nonce (geometric mean over 19 types): alloc -1.14%  min -1.79%  median +0.50%  paired-median +0.61%   per-generation medians -1.19%..+2.51%
+   alloc windows: max within-variant range 16.26% (clean windows), 29 of 1140 set aside for a major GC
+=== base-nonce vs csp-lazy-source-sets-nonce 12:50:54
+== csp-lazy-source-sets-nonce vs base-nonce (geometric mean over 19 types): alloc +0.03%  min +0.60%  median -0.74%  paired-median -0.51%   per-generation medians -5.11%..+2.34%
+   alloc windows: max within-variant range 13.51% (clean windows), 28 of 1140 set aside for a major GC
+=== base-hash vs base2-hash 12:54:13
+== base2-hash vs base-hash (geometric mean over 19 types): alloc -0.30%  min -0.15%  median +0.93%  paired-median +0.75%   per-generation medians -1.76%..+3.67%
+   alloc windows: max within-variant range 16.33% (clean windows), 30 of 1140 set aside for a major GC
+=== base-hash vs csp-lazy-nonce-hash 12:57:44
+== csp-lazy-nonce-hash vs base-hash (geometric mean over 19 types): alloc -0.60%  min -2.14%  median -2.03%  paired-median -2.28%   per-generation medians -3.87%..-0.19%
+   alloc windows: max within-variant range 15.24% (clean windows), 29 of 1140 set aside for a major GC
+=== base-hash vs csp-format-directives-once-hash 13:01:16
+== csp-format-directives-once-hash vs base-hash (geometric mean over 19 types): alloc -1.06%  min -1.99%  median -0.53%  paired-median -0.79%   per-generation medians -2.34%..+3.61%
+   alloc windows: max within-variant range 17.17% (clean windows), 29 of 1140 set aside for a major GC
+=== base-hash vs csp-lazy-source-sets-hash 13:05:01
+== csp-lazy-source-sets-hash vs base-hash (geometric mean over 19 types): alloc -0.60%  min -4.03%  median -0.26%  paired-median -0.43%   per-generation medians -2.83%..+2.68%
+   alloc windows: max within-variant range 14.31% (clean windows), 28 of 1140 set aside for a major GC
+=== base-reportonly vs base2-reportonly 13:08:41
+== base2-reportonly vs base-reportonly (geometric mean over 19 types): alloc +0.28%  min -0.40%  median +0.28%  paired-median -0.06%   per-generation medians -2.81%..+4.40%
+   alloc windows: max within-variant range 14.80% (clean windows), 31 of 1140 set aside for a major GC
+=== base-reportonly vs csp-lazy-nonce-reportonly 13:12:01
+== csp-lazy-nonce-reportonly vs base-reportonly (geometric mean over 19 types): alloc -0.24%  min -0.80%  median -1.48%  paired-median -1.42%   per-generation medians -5.26%..+1.30%
+   alloc windows: max within-variant range 14.47% (clean windows), 29 of 1140 set aside for a major GC
+=== base-reportonly vs csp-format-directives-once-reportonly 13:15:22
+== csp-format-directives-once-reportonly vs base-reportonly (geometric mean over 19 types): alloc -1.46%  min +0.34%  median +0.80%  paired-median +0.52%   per-generation medians -3.48%..+2.48%
+   alloc windows: max within-variant range 19.01% (clean windows), 28 of 1140 set aside for a major GC
+=== base-reportonly vs csp-lazy-source-sets-reportonly 13:18:38
+== csp-lazy-source-sets-reportonly vs base-reportonly (geometric mean over 19 types): alloc -0.53%  min +0.21%  median +1.37%  paired-median +0.78%   per-generation medians -1.66%..+6.66%
+   alloc windows: max within-variant range 16.34% (clean windows), 28 of 1140 set aside for a major GC
+=== base-rel vs base2-rel 13:21:52
+== base2-rel vs base-rel (geometric mean over 19 types): alloc -0.05%  min -3.81%  median -2.29%  paired-median -1.88%   per-generation medians -5.13%..+1.26%
+   alloc windows: max within-variant range 15.31% (clean windows), 28 of 1140 set aside for a major GC
+=== base-rel vs ssr-relative-prefix-rel 13:25:02
+== ssr-relative-prefix-rel vs base-rel (geometric mean over 19 types): alloc +0.06%  min +0.81%  median -0.69%  paired-median -0.56%   per-generation medians -2.39%..+2.28%
+   alloc windows: max within-variant range 16.92% (clean windows), 30 of 1140 set aside for a major GC
+=== base-rel vs resolve-route-static-id-rel 13:28:19
+== resolve-route-static-id-rel vs base-rel (geometric mean over 19 types): alloc -0.82%  min -3.11%  median -1.12%  paired-median -1.07%   per-generation medians -3.18%..+0.70%
+   alloc windows: max within-variant range 15.14% (clean windows), 29 of 1140 set aside for a major GC
+ALLDONE

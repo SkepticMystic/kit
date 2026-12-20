@@ -1,0 +1,36 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base vs ssr-relative-prefix: 19 request types, 6 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:52:44.736Z
+  ssr-relative-prefix: /home/user/wt/ssr-relative-prefix @ c273cc267f (HEAD), built 2026-12-20T11:53:35.839Z
+gen 1 (slots base, ssr-relative-prefix): ssr-relative-prefix vs base per-type medians, geometric mean -4.00% [types -11.54%..-0.65%]; alloc -0.10% [-2.25%..+1.99%]
+gen 2 (slots ssr-relative-prefix, base): ssr-relative-prefix vs base per-type medians, geometric mean -1.73% [types -6.30%..+1.98%]; alloc -1.43% [-9.71%..+8.71%]
+gen 3 (slots base, ssr-relative-prefix): ssr-relative-prefix vs base per-type medians, geometric mean -2.93% [types -7.02%..+1.95%]; alloc +0.79% [-3.00%..+8.42%]
+gen 4 (slots ssr-relative-prefix, base): ssr-relative-prefix vs base per-type medians, geometric mean -1.29% [types -5.18%..+1.48%]; alloc -0.75% [-7.02%..+6.30%]
+gen 5 (slots base, ssr-relative-prefix): ssr-relative-prefix vs base per-type medians, geometric mean -3.34% [types -7.59%..+2.21%]; alloc +0.56% [-8.93%..+6.26%]
+gen 6 (slots ssr-relative-prefix, base): ssr-relative-prefix vs base per-type medians, geometric mean -2.77% [types -6.96%..-0.27%]; alloc -0.90% [-7.64%..+10.00%]
+
+per request type (900 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 30 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp    alloc KB base ssr-relative-prefix      B/A |   min ms base ssr-relative-prefix      B/A |   med ms base ssr-relative-prefix      B/A |             paired med [IQR] | gens
+home          same            180.8     176.4   -2.42% |        0.2887   0.2938   +1.80% |        0.5128   0.4975   -2.99% |   -2.84% [-22.92%, +19.98%] | -5.18%..-0.19%
+items         same           2800.6    2801.7   +0.04% |        2.2085   2.1899   -0.84% |        3.0913   3.0265   -2.10% |   -2.03% [-10.02%, +6.47%] | -3.50%..-0.38%
+items-data    same           1816.7    1817.8   +0.06% |        1.7247   1.6783   -2.69% |        2.2290   2.1807   -2.17% |   -2.03% [-8.88%, +5.83%] | -3.84%..+0.77%
+blog          same            269.1     271.4   +0.87% |        0.6034   0.5865   -2.80% |        0.8564   0.8342   -2.59% |   -2.34% [-16.50%, +11.52%] | -5.13%..-0.92%
+api-items     same             60.7      60.6   -0.06% |        0.1369   0.1214  -11.29% |        0.2754   0.2668   -3.13% |   -3.75% [-35.93%, +47.79%] | -7.59%..+1.98%
+api-small     same             47.9      48.0   +0.20% |        0.0619   0.0590   -4.68% |        0.1586   0.1540   -2.85% |   -0.44% [-48.41%, +83.11%] | -2.82%..-0.59%
+action        same            209.2     214.3   +2.43% |        0.4668   0.4420   -5.31% |        0.6656   0.6475   -2.72% |   -2.96% [-18.65%, +13.86%] | -5.44%..-0.56%
+action-enh    same             66.8      66.8   -0.03% |        0.1375   0.1299   -5.50% |        0.3061   0.2959   -3.33% |   -3.84% [-40.07%, +58.86%] | -7.20%..+0.04%
+redirect      same             95.5      93.3   -2.25% |        0.1376   0.1376   +0.04% |        0.3078   0.2943   -4.38% |   -1.43% [-37.61%, +44.62%] | -11.54%..+1.57%
+not-found     same            164.7     163.8   -0.58% |        0.3568   0.3490   -2.19% |        0.5470   0.5358   -2.05% |   -1.37% [-19.90%, +19.14%] | -4.57%..+1.23%
+cookies       same            193.7     191.0   -1.38% |        0.3974   0.3868   -2.67% |        0.5978   0.5847   -2.19% |   -0.66% [-16.74%, +15.49%] | -3.74%..+1.48%
+stream        same            290.6     287.0   -1.22% |        0.5180   0.5207   +0.52% |        0.7424   0.7370   -0.73% |   +0.10% [-13.94%, +13.97%] | -8.05%..+2.21%
+remote-ssr    same            206.5     206.3   -0.06% |        0.3933   0.3875   -1.46% |        0.5891   0.5768   -2.09% |   -1.22% [-16.45%, +14.69%] | -4.57%..+0.33%
+remote-query  same             91.4      91.8   +0.39% |        0.1348   0.1155  -14.36% |        0.2800   0.2706   -3.33% |   +0.14% [-38.84%, +57.95%] | -6.61%..-0.78%
+links         same            210.0     211.6   +0.75% |        0.3766   0.3724   -1.10% |        0.5902   0.5731   -2.90% |   -1.62% [-17.55%, +16.68%] | -5.40%..+0.44%
+remote-arg    same             76.5      75.9   -0.75% |        0.1552   0.1620   +4.38% |        0.3276   0.3193   -2.53% |   -1.86% [-31.15%, +39.66%] | -6.96%..-0.04%
+gen-member    same            273.6     273.3   -0.09% |        0.4960   0.4666   -5.93% |        0.6919   0.6666   -3.65% |   -3.28% [-16.62%, +12.96%] | -5.28%..-0.15%
+gen-rest      same            208.8     205.6   -1.51% |        0.3705   0.3789   +2.27% |        0.5805   0.5592   -3.67% |   -2.02% [-20.24%, +15.94%] | -4.73%..-0.31%
+gen-static    same            200.9     196.0   -2.47% |        0.3283   0.3474   +5.81% |        0.5412   0.5272   -2.58% |   -2.27% [-21.32%, +19.08%] | -7.12%..+1.36%
+== ssr-relative-prefix vs base (geometric mean over 19 types): alloc -0.43%  min -2.54%  median -2.74%  paired-median -1.89%   per-generation medians -4.00%..-1.29%
+   alloc windows: max within-variant range 13.75% (clean windows), 29 of 1140 set aside for a major GC
+responses: 19/19 identical (CSP nonces normalised)
+wrote out/ssr-pair/base-vs-ssr-relative-prefix.json

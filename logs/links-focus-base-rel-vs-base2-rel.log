@@ -1,0 +1,28 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base-rel vs base2-rel: 1 request types, 16 generations x 2 rounds x 20 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base-rel: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:55:38.222Z
+  base2-rel: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:55:42.696Z
+gen 1 (slots base-rel, base2-rel): base2-rel vs base-rel per-type medians, geometric mean +3.94% [types +3.94%..+3.94%]; alloc +1.97% [+1.97%..+1.97%]
+gen 2 (slots base2-rel, base-rel): base2-rel vs base-rel per-type medians, geometric mean -2.68% [types -2.68%..-2.68%]; alloc -0.43% [-0.43%..-0.43%]
+gen 3 (slots base-rel, base2-rel): base2-rel vs base-rel per-type medians, geometric mean +0.34% [types +0.34%..+0.34%]; alloc +0.24% [+0.24%..+0.24%]
+gen 4 (slots base2-rel, base-rel): base2-rel vs base-rel per-type medians, geometric mean +7.96% [types +7.96%..+7.96%]; alloc -0.48% [-0.48%..-0.48%]
+gen 5 (slots base-rel, base2-rel): base2-rel vs base-rel per-type medians, geometric mean +8.95% [types +8.95%..+8.95%]; alloc +0.96% [+0.96%..+0.96%]
+gen 6 (slots base2-rel, base-rel): base2-rel vs base-rel per-type medians, geometric mean +9.55% [types +9.55%..+9.55%]; alloc +0.23% [+0.23%..+0.23%]
+gen 7 (slots base-rel, base2-rel): base2-rel vs base-rel per-type medians, geometric mean -0.87% [types -0.87%..-0.87%]; alloc +0.17% [+0.17%..+0.17%]
+gen 8 (slots base2-rel, base-rel): base2-rel vs base-rel per-type medians, geometric mean +2.04% [types +2.04%..+2.04%]; alloc -0.54% [-0.54%..-0.54%]
+gen 9 (slots base-rel, base2-rel): base2-rel vs base-rel per-type medians, geometric mean -5.00% [types -5.00%..-5.00%]; alloc +0.55% [+0.55%..+0.55%]
+gen 10 (slots base2-rel, base-rel): base2-rel vs base-rel per-type medians, geometric mean +8.40% [types +8.40%..+8.40%]; alloc -0.40% [-0.40%..-0.40%]
+gen 11 (slots base-rel, base2-rel): base2-rel vs base-rel per-type medians, geometric mean +4.32% [types +4.32%..+4.32%]; alloc +0.23% [+0.23%..+0.23%]
+gen 12 (slots base2-rel, base-rel): base2-rel vs base-rel per-type medians, geometric mean +4.86% [types +4.86%..+4.86%]; alloc -0.24% [-0.24%..-0.24%]
+gen 13 (slots base-rel, base2-rel): base2-rel vs base-rel per-type medians, geometric mean +0.69% [types +0.69%..+0.69%]; alloc +0.51% [+0.51%..+0.51%]
+gen 14 (slots base2-rel, base-rel): base2-rel vs base-rel per-type medians, geometric mean +3.19% [types +3.19%..+3.19%]; alloc -0.32% [-0.32%..-0.32%]
+gen 15 (slots base-rel, base2-rel): base2-rel vs base-rel per-type medians, geometric mean -1.15% [types -1.15%..-1.15%]; alloc +0.47% [+0.47%..+0.47%]
+gen 16 (slots base2-rel, base-rel): base2-rel vs base-rel per-type medians, geometric mean -3.55% [types -3.55%..-3.55%]; alloc -0.30% [-0.30%..-0.30%]
+
+per request type (640 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 128 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB base-rel base2-rel      B/A | min ms base-rel base2-rel      B/A | med ms base-rel base2-rel      B/A |             paired med [IQR] | gens
+links         same            241.8     242.1   +0.14% |        0.4065   0.4208   +3.53% |        0.6992   0.7120   +1.83% |   +1.89% [-12.28%, +19.28%] | -5.00%..+9.55%
+== base2-rel vs base-rel (geometric mean over 1 types): alloc +0.14%  min +3.53%  median +1.83%  paired-median +1.89%   per-generation medians -5.00%..+9.55%
+   alloc windows: max within-variant range 11.78% (clean windows), 32 of 256 set aside for a major GC
+responses: 1/1 identical (CSP nonces normalised)
+wrote out/ssr-pair/links-base-rel-vs-base2-rel.json

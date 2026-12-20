@@ -1,0 +1,17 @@
+done csp-none aa
+done csp-none csp-lazy-nonce
+done csp-none csp-format-directives-once
+done csp-none csp-lazy-source-sets
+done csp-nonce aa
+done csp-nonce csp-lazy-nonce
+done csp-nonce csp-format-directives-once
+done csp-nonce csp-lazy-source-sets
+done csp-hash aa
+done csp-hash csp-lazy-nonce
+done csp-hash csp-format-directives-once
+done csp-hash csp-lazy-source-sets
+done csp-reportonly aa
+done csp-reportonly csp-lazy-nonce
+done csp-reportonly csp-format-directives-once
+done csp-reportonly csp-lazy-source-sets
+FNDONE

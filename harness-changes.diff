@@ -1,0 +1,141 @@
+diff --git a/apps/ssr/src/lib/stats.remote.js b/apps/ssr/src/lib/stats.remote.js
+index 6901f17e3..b2eae2da2 100644
+--- a/apps/ssr/src/lib/stats.remote.js
++++ b/apps/ssr/src/lib/stats.remote.js
+@@ -4,3 +4,7 @@ import { get_stats as load_stats } from '#lib/server/data.js';
+ export const get_stats = query(async () => {
+ 	return load_stats();
+ });
++
++export const get_item = query('unchecked', async (/** @type {{ id: string, page: number }} */ arg) => {
++	return { id: arg.id, page: arg.page, title: `Item ${arg.id}` };
++});
+diff --git a/apps/ssr/vite.config.js b/apps/ssr/vite.config.js
+index 37750aecb..d282479b2 100644
+--- a/apps/ssr/vite.config.js
++++ b/apps/ssr/vite.config.js
+@@ -23,6 +23,58 @@ const bench_adapter = {
+ // async SSR + remote functions, tracing.server (no-op tracer), CSP with nonces (mode auto),
+ // Link-header preloads, inlined small stylesheets, root-absolute paths. `version.name` is fixed so
+ // that two builds of the same source give byte-identical responses.
++const VARIANT = process.env.KIT_BENCH_CSP ?? 'default';
++const REL = process.env.KIT_BENCH_REL === '1';
++
++const enforced11 = {
++	'default-src': ['self'],
++	'script-src': ['self', 'https://www.googletagmanager.com'],
++	'style-src': ['self', 'https://fonts.googleapis.com'],
++	'img-src': ['self', 'data:', 'https:'],
++	'font-src': ['self', 'https://fonts.gstatic.com'],
++	'connect-src': ['self', 'https://*.sentry.io'],
++	'form-action': ['self'],
++	'frame-ancestors': ['self'],
++	'base-uri': ['self'],
++	'object-src': ['none'],
++	'report-to': ['csp-endpoint']
++};
++const report16 = {
++	...enforced11,
++	'media-src': ['self'],
++	'worker-src': ['self', 'blob:'],
++	'manifest-src': ['self'],
++	'frame-src': ['https://www.youtube.com'],
++	'child-src': ['self']
++};
++const stock = {
++	mode: 'auto',
++	directives: {
++		'form-action': ['self'],
++		'frame-ancestors': ['self'],
++		'base-uri': ['self'],
++		'object-src': ['none'],
++		'report-to': ['csp-endpoint']
++	},
++	reportOnly: {
++		'default-src': ['self'],
++		'script-src': ['self', 'https://www.googletagmanager.com'],
++		'style-src': ['self', 'unsafe-inline'],
++		'img-src': ['self', 'data:', 'https:'],
++		'connect-src': ['self', 'https://*.sentry.io'],
++		'report-to': ['csp-endpoint']
++	}
++};
++/** @type {Record<string, any>} */
++const CSP = {
++	default: stock,
++	none: undefined,
++	nonce: { mode: 'nonce', directives: enforced11 },
++	hash: { mode: 'hash', directives: enforced11 },
++	reportonly: { mode: 'nonce', reportOnly: report16 }
++};
++if (!(VARIANT in CSP)) throw new Error('unknown KIT_BENCH_CSP ' + VARIANT);
++
+ export default defineConfig({
+ 	logLevel: process.env.KIT_BENCH_VITE_LOG ?? 'warn',
+ 	plugins: [
+@@ -33,26 +85,9 @@ export default defineConfig({
+ 			tracing: { server: true },
+ 			version: { name: 'bench' },
+ 			output: { linkHeaderPreload: true },
+-			paths: { relative: false },
++			paths: { relative: REL },
+ 			inlineStyleThreshold: 2000,
+-			csp: {
+-				mode: 'auto',
+-				directives: {
+-					'form-action': ['self'],
+-					'frame-ancestors': ['self'],
+-					'base-uri': ['self'],
+-					'object-src': ['none'],
+-					'report-to': ['csp-endpoint']
+-				},
+-				reportOnly: {
+-					'default-src': ['self'],
+-					'script-src': ['self', 'https://www.googletagmanager.com'],
+-					'style-src': ['self', 'unsafe-inline'],
+-					'img-src': ['self', 'data:', 'https:'],
+-					'connect-src': ['self', 'https://*.sentry.io'],
+-					'report-to': ['csp-endpoint']
+-				}
+-			}
++			...(CSP[VARIANT] ? { csp: CSP[VARIANT] } : {})
+ 		})
+ 	]
+ });
+diff --git a/tools/ssr-lib.mjs b/tools/ssr-lib.mjs
+index 253d41ad6..39815cf54 100644
+--- a/tools/ssr-lib.mjs
++++ b/tools/ssr-lib.mjs
+@@ -142,6 +142,10 @@ export function make_app(work_app, kit_repo) {
+ 		recursive: true,
+ 		filter: (src) => !/(^|\/)(node_modules|\.svelte-kit|build)(\/|$)/.test(path.relative(APP_SRC, src))
+ 	});
++	if (process.env.KIT_BENCH_NO_NONCE_TPL) {
++		const tpl = path.join(work_app, 'src/app.html');
++		fs.writeFileSync(tpl, fs.readFileSync(tpl, 'utf8').replace(' nonce="%sveltekit.nonce%"', ''));
++	}
+ 	const nm = path.join(work_app, 'node_modules');
+ 	const kit_dst = path.join(nm, '@sveltejs/kit');
+ 	fs.mkdirSync(kit_dst, { recursive: true });
+diff --git a/tools/ssr-requests.mjs b/tools/ssr-requests.mjs
+index 8b036f83d..df790ecd1 100644
+--- a/tools/ssr-requests.mjs
++++ b/tools/ssr-requests.mjs
+@@ -32,6 +32,8 @@ const fetch_h = (extra = {}) => ({
+ 	...extra
+ });
+ 
++// devalue.stringify({ id: 'abc', page: 2 }), url-friendly base64
++const PAYLOAD = Buffer.from('[{"id":1,"page":2},"abc",2]').toString('base64').replaceAll('=', '').replaceAll('+', '-').replaceAll('/', '_');
+ const MEMBER = '0b7e3a9c-5d1f-4e2a-9c3b-7d8e9f0a1b2c';
+ 
+ /** kit's remote id for src/lib/stats.remote.js (hash of the path relative to the app root) — same as utils/hash.js */
+@@ -82,6 +84,8 @@ export function suite(meta = {}) {
+ 		{ name: 'stream', what: 'GET /stream — server load returns a promise that is still pending after render (streamed chunk)', make: get('/stream', doc()) },
+ 		{ name: 'remote-ssr', what: 'GET /dashboard — page awaits a remote query during async SSR (result serialized into the page)', make: get('/dashboard', doc()) },
+ 		{ name: 'remote-query', what: 'GET /_app/remote/<id>/get_stats — remote query endpoint', make: get(`/_app/remote/${remote_id}/get_stats`, fetch_h({ 'x-sveltekit-pathname': '/dashboard', 'x-sveltekit-search': '' })) },
++		{ name: 'links', what: 'GET /links — page with 20 resolve() links and 3 asset() calls (added for m-2)', make: get('/links', doc()) },
++		{ name: 'remote-arg', what: 'GET /_app/remote/<id>/get_item?payload=… — remote query with an object argument (added for m-2)', make: get(`/_app/remote/${remote_id}/get_item?payload=${PAYLOAD}`, fetch_h({ 'x-sveltekit-pathname': '/dashboard', 'x-sveltekit-search': '' })) },
+ 		{ name: 'gen-member', what: 'GET /org/acme/team-17/<uuid> — group + param layouts (3 server loads), 2 matchers, deep in the route list', make: get(`/org/acme/team-17/${MEMBER}`, doc()) },
+ 		{ name: 'gen-rest', what: 'GET /guides/a/b/c — rest param route in a group', make: get('/guides/getting-started/install/linux', doc()) },
+ 		{ name: 'gen-static', what: 'GET /admin/section-33 — static page under a group layout with a server load', make: get('/admin/section-33', doc()) }
