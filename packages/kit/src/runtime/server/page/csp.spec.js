@@ -1,4 +1,4 @@
-import { assert, expect, test, describe, beforeAll } from 'vitest';
+import { assert, expect, test, describe, beforeAll, vi } from 'vitest';
 import { Csp } from './csp.js';
 
 describe('CSPs in dev', () => {
@@ -393,6 +393,75 @@ describe('CSPs in prod', () => {
 		);
 
 		assert.ok(csp.nonce);
+	});
+
+	test('only generates a nonce when it is read', async () => {
+		const spy = vi.spyOn(crypto, 'getRandomValues');
+
+		try {
+			const csp = new Csp(
+				{
+					mode: 'hash',
+					directives: {
+						'script-src': ['self']
+					},
+					reportOnly: {}
+				},
+				{
+					prerender: false
+				}
+			);
+
+			await csp.add_script('');
+
+			assert.equal(
+				csp.csp_provider.get_header(),
+				"script-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='"
+			);
+			expect(spy).not.toHaveBeenCalled();
+
+			const nonce = csp.nonce;
+			expect(spy).toHaveBeenCalledTimes(1);
+			assert.equal(csp.nonce, nonce);
+			expect(spy).toHaveBeenCalledTimes(1);
+		} finally {
+			spy.mockRestore();
+		}
+	});
+
+	test('uses one fresh nonce per instance wherever it is needed', async () => {
+		/** @type {import('./types.js').CspConfig} */
+		const config = {
+			mode: 'nonce',
+			directives: {
+				'script-src': ['self'],
+				'style-src': ['self']
+			},
+			reportOnly: {
+				'script-src': ['self'],
+				'report-uri': ['/']
+			}
+		};
+
+		const csp = new Csp(config, { prerender: false });
+
+		await csp.add_script('');
+		await csp.add_style('');
+
+		const nonce = csp.nonce;
+		assert.match(nonce, /^[A-Za-z0-9+/]{22}==$/);
+
+		assert.equal(
+			csp.csp_provider.get_header(),
+			`script-src 'self' 'nonce-${nonce}'; style-src 'self' 'nonce-${nonce}'`
+		);
+		assert.equal(
+			csp.report_only_provider.get_header(),
+			`script-src 'self' 'nonce-${nonce}'; report-uri /`
+		);
+
+		const other = new Csp(config, { prerender: false });
+		assert.notEqual(other.nonce, nonce);
 	});
 
 	test('throws when reportOnly contains directives but no report-uri or report-to', () => {

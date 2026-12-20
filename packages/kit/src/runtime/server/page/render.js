@@ -609,7 +609,8 @@ export async function render_response({
 		head: head.build(),
 		body,
 		assets,
-		nonce: /** @type {string} */ (csp.nonce),
+		// only read the nonce (which generates it) if the template uses it
+		nonce: options.app_template_contains_nonce ? csp.nonce : '',
 		env: env.explicit_public_env
 	});
 
