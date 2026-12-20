@@ -29,7 +29,7 @@ import { s } from '../../utils/misc.js';
 import create_manifest_data from '../../core/sync/create_manifest_data/index.js';
 import { get_import_aliases, get_hash_import_keys } from '../../utils/imports.js';
 import { import_peer } from '../../utils/import.js';
-import { should_ignore, has_children } from './static_analysis/utils.js';
+import { find_page_options_in_component, has_children } from './static_analysis/utils.js';
 import { process_config, split_config, validate_config } from '../../core/config/index.js';
 import { plugin_env_vars, plugin_service_worker_env_vars } from './plugins/env-vars.js';
 import { plugin_guard } from './plugins/guard.js';
@@ -38,8 +38,6 @@ import { write_app_manifest } from '../../core/sync/write_app_manifest.js';
 import { plugin_service_worker_build } from './build/service-worker.js';
 import { plugin_adapter, plugin_compile } from './build/index.js';
 import { bullet_list } from '../../utils/format.js';
-
-const options_regex = /(export\s+const\s+(prerender|csr|ssr|trailingSlash))\s*=/s;
 
 /**
  * Resolves the CORS config for dev and preview servers.
@@ -93,36 +91,33 @@ const warned = new Set();
 /** @type {PreprocessorGroup} */
 const warning_preprocessor = {
 	name: 'sveltekit:warnings',
-	script: ({ content, filename }) => {
-		if (!filename) return;
-
-		const basename = path.basename(filename);
-		if (basename.startsWith('+page.') || basename.startsWith('+layout.')) {
-			const match = content.match(options_regex);
-			if (match && match.index !== undefined && !should_ignore(content, match.index)) {
-				const fixed = basename.replace('.svelte', '(.server).js/ts');
-				const file = path.relative(process.cwd(), filename);
-				const key = `page_option_in_component:${file}:${match[1]}`;
-
-				if (!warned.has(key)) {
-					w.page_option_in_component({ file, option: match[1], fixed });
-					warned.add(key);
-				}
-			}
-		}
-	},
+	// only a `markup` hook: with a `script` or `style` hook, Svelte creates a sourcemap for every component
 	markup: ({ content, filename }) => {
 		if (!filename) return;
 
 		const basename = path.basename(filename);
+		const is_layout = basename.startsWith('+layout.');
 
-		if (basename.startsWith('+layout.') && !has_children(content, true)) {
+		if (is_layout && !has_children(content, true)) {
 			const file = path.relative(process.cwd(), filename);
 			const key = `layout_children_missing:${file}`;
 
 			if (!warned.has(key)) {
 				w.layout_children_missing({ file });
 				warned.add(key);
+			}
+		}
+
+		if (is_layout || basename.startsWith('+page.')) {
+			for (const option of find_page_options_in_component(content)) {
+				const fixed = basename.replace('.svelte', '(.server).js/ts');
+				const file = path.relative(process.cwd(), filename);
+				const key = `page_option_in_component:${file}:${option}`;
+
+				if (!warned.has(key)) {
+					w.page_option_in_component({ file, option, fixed });
+					warned.add(key);
+				}
 			}
 		}
 	}

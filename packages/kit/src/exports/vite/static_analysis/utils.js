@@ -116,3 +116,32 @@ export function should_ignore(content, match_index) {
 		in_template_literal
 	);
 }
+
+const options_regex = /(export\s+const\s+(prerender|csr|ssr|trailingSlash))\s*=/s;
+
+// Svelte's `regex_script_tags` (as of 5.62), which finds the tags it passes to `script` preprocessors.
+// Comments and `<style>` blocks are matched without capturing groups so that tags inside them are skipped
+const script_tags_regex =
+	/<!--[^]*?-->|<style(?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*(?:\/>|>[\S\s]*?<\/style\s*>)|<script((?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*)(?:\/>|>([\S\s]*?)<\/script\s*>)/g;
+
+/**
+ * Finds page options exported from the `<script>` tags of a component, where they have no effect.
+ * Returns the matched `export const <option>` of each tag that has one, in order
+ * @param {string} content The component source
+ * @returns {string[]}
+ */
+export function find_page_options_in_component(content) {
+	/** @type {string[]} */
+	const options = [];
+
+	for (const [, , script] of content.matchAll(script_tags_regex)) {
+		if (!script) continue;
+
+		const match = script.match(options_regex);
+		if (match && match.index !== undefined && !should_ignore(script, match.index)) {
+			options.push(match[1]);
+		}
+	}
+
+	return options;
+}
