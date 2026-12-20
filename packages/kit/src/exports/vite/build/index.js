@@ -668,15 +668,17 @@ export function plugin_compile(
 
 					// the app only depends on runtime public env if it imports `$app/env/public`
 					// *and* at least one public env var is actually dynamic (non-static)
-					const uses_env_dynamic_public =
-						has_explicit_dynamic_public_env &&
-						client_chunks.some(
-							(chunk) =>
-								chunk.type === 'chunk' &&
-								chunk.modules[
-									posixify(fs.realpathSync(`${out_dir}/generated/build/env/public/client.js`))
-								]
+					let uses_env_dynamic_public = false;
+
+					if (has_explicit_dynamic_public_env) {
+						const env_public_client = posixify(
+							fs.realpathSync(`${out_dir}/generated/build/env/public/client.js`)
 						);
+
+						uses_env_dynamic_public = client_chunks.some(
+							(chunk) => chunk.type === 'chunk' && chunk.modules[env_public_client]
+						);
+					}
 
 					if (kit.output.bundleStrategy === 'split') {
 						const start_entry = posixify(
