@@ -106,6 +106,12 @@ export function sequence(...handlers) {
 						handle({
 							event: traced_event,
 							resolve: (event, options) => {
+								// a handler that passes no options adds nothing to them, so the next one can
+								// get the same options instead of a wrapper around each of them
+								if (!options && i < length - 1) {
+									return apply_handle(i + 1, event, parent_options);
+								}
+
 								/** @type {ResolveOptions['transformPageChunk']} */
 								const transformPageChunk = async ({ html, done }) => {
 									if (options?.transformPageChunk) {

@@ -184,3 +184,71 @@ test('uses first defined filterSerializedResponseHeaders option', async () => {
 
 	assert.equal(await response.text(), 'truefalse');
 });
+
+test('merges transformPageChunk options when only some handlers pass options', async () => {
+	/** @param {string} id */
+	const append = (id) =>
+		/** @type {import('@sveltejs/kit/hooks').Handle} */ (
+			({ event, resolve }) =>
+				resolve(event, {
+					transformPageChunk: ({ html, done }) => html + (done ? `-${id}-done` : `-${id}`)
+				})
+		);
+
+	/** @type {import('@sveltejs/kit/hooks').Handle} */
+	const plain = ({ event, resolve }) => resolve(event);
+
+	/** @type {import('@sveltejs/kit/hooks').Handle} */
+	const preload_only = ({ event, resolve }) => resolve(event, { preload: () => true });
+
+	/** @param {import('@sveltejs/kit/hooks').Handle[]} handlers */
+	const render = async (...handlers) => {
+		const response = await sequence(...handlers)({
+			event: dummy_event,
+			resolve: async (_event, opts = {}) => {
+				const { transformPageChunk = ({ html }) => html, preload = () => false } = opts;
+
+				let html = '';
+				html += await transformPageChunk({ html: '0', done: false });
+				html += await transformPageChunk({ html: ' 0', done: true });
+				html += ` ${preload({ path: '', type: 'js' })}`;
+
+				return new Response(html);
+			}
+		});
+
+		return response.text();
+	};
+
+	assert.equal(await render(plain, append('2')), '0-2 0-2-done false');
+	assert.equal(await render(append('1'), plain), '0-1 0-1-done false');
+	assert.equal(await render(plain, plain, append('3')), '0-3 0-3-done false');
+	assert.equal(await render(plain, append('2'), plain), '0-2 0-2-done false');
+	assert.equal(await render(append('1'), plain, append('3')), '0-3-1 0-3-done-1-done false');
+	assert.equal(await render(append('1'), append('2'), plain), '0-2-1 0-2-done-1-done false');
+	assert.equal(await render(plain, preload_only, append('3')), '0-3 0-3-done true');
+	assert.equal(await render(append('1'), plain, preload_only), '0-1 0-1-done true');
+	assert.equal(await render(plain, plain, plain), '0 0 false');
+});
+
+test('transformPageChunk results that are undefined become empty strings', async () => {
+	/** @type {import('@sveltejs/kit/hooks').Handle} */
+	const plain = ({ event, resolve }) => resolve(event);
+
+	const handler = sequence(
+		({ event, resolve }) => resolve(event, { transformPageChunk: ({ html }) => html + '-1' }),
+		plain,
+		({ event, resolve }) => resolve(event, { transformPageChunk: () => undefined }),
+		plain
+	);
+
+	const response = await handler({
+		event: dummy_event,
+		resolve: async (_event, opts = {}) => {
+			const { transformPageChunk = ({ html }) => html } = opts;
+			return new Response(await transformPageChunk({ html: '0', done: true }));
+		}
+	});
+
+	assert.equal(await response.text(), '-1');
+});
