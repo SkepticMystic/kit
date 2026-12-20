@@ -135,7 +135,7 @@ export function normalize_id(id, aliases, cwd) {
 	}
 
 	if (id.startsWith(cwd + '/')) {
-		id = path.relative(cwd, id);
+		id = id.slice(cwd.length + 1);
 	}
 
 	return posixify(id);

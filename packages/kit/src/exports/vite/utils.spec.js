@@ -66,6 +66,22 @@ test('only removes the cwd from ids inside it', () => {
 	expect(normalize_id('/app-shared/module.js', [], '/app')).toBe('/app-shared/module.js');
 });
 
+test('removes the cwd from ids the way Vite writes them', () => {
+	expect(normalize_id('/app/src/routes/+page.svelte?svelte&type=style&lang.css', [], '/app')).toBe(
+		'src/routes/+page.svelte'
+	);
+	expect(
+		normalize_id('/app/node_modules/.pnpm/a@1.0.0/node_modules/a/index.js?v=1', [], '/app')
+	).toBe('node_modules/.pnpm/a@1.0.0/node_modules/a/index.js');
+	expect(normalize_id('/app', [], '/app')).toBe('/app');
+	expect(normalize_id('/app/../outside/module.js', [], '/app')).toBe('../outside/module.js');
+	expect(normalize_id('\0virtual:module', [], '/app')).toBe('\0virtual:module');
+	// on Windows, Vite ids and the normalized cwd use forward slashes
+	expect(normalize_id('C:/app/src/module.js', [], 'C:/app')).toBe('src/module.js');
+	expect(normalize_id('C:/app-shared/module.js', [], 'C:/app')).toBe('C:/app-shared/module.js');
+	expect(normalize_id('c:/app/src/module.js', [], 'C:/app')).toBe('c:/app/src/module.js');
+});
+
 test('recognizes server-only module filenames', () => {
 	expect(server_only_module_pattern.test('dir/server.js')).toBe(true);
 	expect(server_only_module_pattern.test('dir/module.server.ts')).toBe(true);
