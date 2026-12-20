@@ -1,0 +1,36 @@
+### b64chunks-mixed  (base64-encode-chunks)  
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-chunks/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-browser.mjs; cpu 1, node v26.15.1
+  9 cases per op; return values IDENTICAL
+  1 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 3189.897  B 1201.864  => -62.32%;  alloc bytes/op A 9983240 B 3184836 => -68.10%
+gen 2 (created B, A): median µs/op A 3117.328  B 1187.411  => -61.91%;  alloc bytes/op A 9983233 B 3161712 => -68.33%
+gen 3 (created A, B): median µs/op A 3024.659  B 1135.748  => -62.45%;  alloc bytes/op A 9982130 B 3183430 => -68.11%
+gen 4 (created B, A): median µs/op A 3152.808  B 1199.150  => -61.97%;  alloc bytes/op A 9982130 B 3180937 => -68.13%
+
+== B vs A, per op (9 calls):
+   alloc   A 9983022 B 3182221 bytes/op  => -68.12%   (median of 20 windows of >= 16 MB per side, range A 0.07%, B 2.15%; 1109224.7 -> 353580.1 bytes/call)
+   min     A 2469.786 B 847.401 µs/op  => -65.69%
+   median  A 3122.942 B 1184.269 µs/op  => -62.08%   (per generation -62.45%..-61.91%)
+   paired median -62.41%  IQR [-64.44%, -60.42%]   (400 pairs)
+   return values: identical
+### b64chunks-mixed A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-browser.mjs; cpu 1, node v26.15.1
+  9 cases per op; return values IDENTICAL
+  1 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 3159.752  B 3094.922  => -2.05%;  alloc bytes/op A 9982797 B 9982976 => +0.00%
+gen 2 (created B, A): median µs/op A 3129.208  B 3044.636  => -2.70%;  alloc bytes/op A 9983376 B 9983239 => -0.00%
+gen 3 (created A, B): median µs/op A 3131.223  B 3092.330  => -1.24%;  alloc bytes/op A 9983329 B 9982790 => -0.01%
+gen 4 (created B, A): median µs/op A 3087.664  B 3078.725  => -0.29%;  alloc bytes/op A 9982790 B 9983122 => +0.00%
+
+== B vs A, per op (9 calls):
+   alloc   A 9983073 B 9983176 bytes/op  => +0.00%   (median of 20 windows of >= 16 MB per side, range A 0.06%, B 0.06%; 1109230.3 -> 1109241.8 bytes/call)
+   min     A 2569.737 B 2563.533 µs/op  => -0.24%
+   median  A 3114.486 B 3076.347 µs/op  => -1.22%   (per generation -2.70%..-0.29%)
+   paired median -1.15%  IQR [-5.13%, +3.04%]   (400 pairs)
+   return values: identical

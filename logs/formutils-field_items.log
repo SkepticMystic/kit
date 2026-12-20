@@ -1,0 +1,36 @@
+### formutils-field_items  (form-utils-hoist-regex)  WL_MODE=field_items
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair create_field_proxy: A=/home/user/wt/base/packages/kit/src/runtime/form-utils.js
+                            B=/home/user/wt/form-utils-hoist-regex/packages/kit/src/runtime/form-utils.js
+  workload /home/user/results/workloads/form-utils.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.273  B 0.277  => +1.52%;  alloc bytes/op A 1474 B 1378 => -6.50%
+gen 2 (created B, A): median µs/op A 0.270  B 0.271  => +0.62%;  alloc bytes/op A 1507 B 1366 => -9.36%
+gen 3 (created A, B): median µs/op A 0.278  B 0.271  => -2.52%;  alloc bytes/op A 1487 B 1351 => -9.11%
+gen 4 (created B, A): median µs/op A 0.268  B 0.284  => +5.92%;  alloc bytes/op A 1461 B 1383 => -5.32%
+
+== B vs A, per op (1 calls):
+   alloc   A 1479 B 1377 bytes/op  => -6.94%   (median of 20 windows of >= 16 MB per side, range A 8.92%, B 12.25%; 1479.3 -> 1376.7 bytes/call)
+   min     A 0.222 B 0.226 µs/op  => +1.70%
+   median  A 0.271 B 0.275 µs/op  => +1.29%   (per generation -2.52%..+5.92%)
+   paired median +1.42%  IQR [-7.34%, +9.76%]   (400 pairs)
+   return values: identical
+### formutils-field_items A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair create_field_proxy: A=/home/user/wt/base/packages/kit/src/runtime/form-utils.js
+                            B=/home/user/wt/base/packages/kit/src/runtime/form-utils.js (A/A)
+  workload /home/user/results/workloads/form-utils.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.396  B 0.370  => -6.74%;  alloc bytes/op A 1495 B 1496 => +0.08%
+gen 2 (created B, A): median µs/op A 0.379  B 0.377  => -0.57%;  alloc bytes/op A 1487 B 1486 => -0.04%
+gen 3 (created A, B): median µs/op A 0.393  B 0.372  => -5.34%;  alloc bytes/op A 1505 B 1481 => -1.59%
+gen 4 (created B, A): median µs/op A 0.364  B 0.395  => +8.57%;  alloc bytes/op A 1471 B 1485 => +0.96%
+
+== B vs A, per op (1 calls):
+   alloc   A 1498 B 1488 bytes/op  => -0.65%   (median of 20 windows of >= 16 MB per side, range A 9.89%, B 11.04%; 1498.0 -> 1488.3 bytes/call)
+   min     A 0.246 B 0.244 µs/op  => -1.07%
+   median  A 0.389 B 0.378 µs/op  => -2.73%   (per generation -6.74%..+8.57%)
+   paired median -2.41%  IQR [-14.02%, +15.54%]   (400 pairs)
+   return values: identical

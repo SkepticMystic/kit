@@ -1,0 +1,36 @@
+### resolve-_about  (resolve-route-static-id)  WL_ID=/about
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/resolve-route-static-id/packages/kit/src/utils/routing.js
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 3, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.305  B 0.043  => -85.89%;  alloc bytes/op A 1075 B 48 => -95.54%
+gen 2 (created B, A): median µs/op A 0.301  B 0.043  => -85.64%;  alloc bytes/op A 1069 B 15 => -98.62%
+gen 3 (created A, B): median µs/op A 0.300  B 0.043  => -85.66%;  alloc bytes/op A 1072 B 48 => -95.51%
+gen 4 (created B, A): median µs/op A 0.299  B 0.043  => -85.63%;  alloc bytes/op A 1070 B 17 => -98.44%
+
+== B vs A, per op (1 calls):
+   alloc   A 1071 B 46 bytes/op  => -95.66%   (median of 20 windows of >= 16 MB per side, range A 12.59%, B 281.90%; 1070.5 -> 46.4 bytes/call)
+   min     A 0.262 B 0.032 µs/op  => -87.82%
+   median  A 0.301 B 0.043 µs/op  => -85.70%   (per generation -85.89%..-85.63%)
+   paired median -86.08%  IQR [-87.88%, -84.64%]   (400 pairs)
+   return values: identical
+### resolve-_about A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/base/packages/kit/src/utils/routing.js (A/A)
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.298  B 0.299  => +0.37%;  alloc bytes/op A 1061 B 1079 => +1.70%
+gen 2 (created B, A): median µs/op A 0.295  B 0.300  => +1.88%;  alloc bytes/op A 1080 B 1079 => -0.02%
+gen 3 (created A, B): median µs/op A 0.294  B 0.298  => +1.64%;  alloc bytes/op A 1056 B 1061 => +0.47%
+gen 4 (created B, A): median µs/op A 0.299  B 0.302  => +0.97%;  alloc bytes/op A 1079 B 1094 => +1.35%
+
+== B vs A, per op (1 calls):
+   alloc   A 1072 B 1080 bytes/op  => +0.72%   (median of 20 windows of >= 16 MB per side, range A 12.30%, B 10.64%; 1071.9 -> 1079.6 bytes/call)
+   min     A 0.263 B 0.261 µs/op  => -0.44%
+   median  A 0.297 B 0.299 µs/op  => +0.82%   (per generation +0.37%..+1.88%)
+   paired median +0.50%  IQR [-6.62%, +7.70%]   (400 pairs)
+   return values: identical

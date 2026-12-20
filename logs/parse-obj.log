@@ -1,0 +1,36 @@
+### parse-obj  (remote-arg-revivers-once)  WL_MODE=obj
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/remote-arg-revivers-once/packages/kit/src/runtime/shared.js
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 2.065  B 1.155  => -44.08%;  alloc bytes/op A 1961 B 1448 => -26.16%
+gen 2 (created B, A): median µs/op A 1.986  B 1.209  => -39.11%;  alloc bytes/op A 1924 B 1407 => -26.86%
+gen 3 (created A, B): median µs/op A 2.197  B 1.220  => -44.45%;  alloc bytes/op A 1969 B 1345 => -31.72%
+gen 4 (created B, A): median µs/op A 2.035  B 1.213  => -40.40%;  alloc bytes/op A 1930 B 1324 => -31.37%
+
+== B vs A, per op (1 calls):
+   alloc   A 1949 B 1399 bytes/op  => -28.22%   (median of 20 windows of >= 16 MB per side, range A 12.28%, B 11.48%; 1948.6 -> 1398.7 bytes/call)
+   min     A 1.731 B 0.976 µs/op  => -43.59%
+   median  A 2.053 B 1.199 µs/op  => -41.58%   (per generation -44.45%..-39.11%)
+   paired median -41.56%  IQR [-47.14%, -36.66%]   (400 pairs)
+   return values: identical
+### parse-obj A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/base/packages/kit/src/runtime/shared.js (A/A)
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 2.529  B 2.454  => -2.98%;  alloc bytes/op A 1892 B 1895 => +0.21%
+gen 2 (created B, A): median µs/op A 2.431  B 2.500  => +2.86%;  alloc bytes/op A 1827 B 1870 => +2.34%
+gen 3 (created A, B): median µs/op A 2.499  B 2.372  => -5.10%;  alloc bytes/op A 1942 B 1966 => +1.25%
+gen 4 (created B, A): median µs/op A 2.146  B 2.200  => +2.54%;  alloc bytes/op A 1955 B 1891 => -3.25%
+
+== B vs A, per op (1 calls):
+   alloc   A 1919 B 1895 bytes/op  => -1.27%   (median of 20 windows of >= 16 MB per side, range A 16.26%, B 13.74%; 1919.4 -> 1895.0 bytes/call)
+   min     A 1.857 B 1.916 µs/op  => +3.17%
+   median  A 2.440 B 2.390 µs/op  => -2.07%   (per generation -5.10%..+2.86%)
+   paired median -1.65%  IQR [-8.90%, +7.28%]   (400 pairs)
+   return values: identical

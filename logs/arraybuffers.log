@@ -1,0 +1,15 @@
+== base
+16 B: arrayBuffers growth per call 0 B
+1024 B: arrayBuffers growth per call 3280 B
+65536 B: arrayBuffers growth per call 6499 B
+1048576 B: arrayBuffers growth per call 943718 B
+== base64-encode-buffer-view
+16 B: arrayBuffers growth per call 0 B
+1024 B: arrayBuffers growth per call 0 B
+65536 B: arrayBuffers growth per call 0 B
+1048576 B: arrayBuffers growth per call 0 B
+== base
+16 B: arrayBuffers growth per call 0 B
+1024 B: arrayBuffers growth per call 3280 B
+65536 B: arrayBuffers growth per call 13107 B
+1048576 B: arrayBuffers growth per call 1048576 B

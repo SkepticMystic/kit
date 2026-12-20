@@ -1,0 +1,36 @@
+### link-norel  (link-info-rel)  WL_MODE=norel
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair get_link_info: A=/home/user/wt/base/packages/kit/src/runtime/client/utils.js
+                       B=/home/user/wt/link-info-rel/packages/kit/src/runtime/client/utils.js
+  workload /home/user/results/workloads/link-info.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.453  B 0.420  => -7.30%;  alloc bytes/op A 728 B 640 => -12.13%
+gen 2 (created B, A): median µs/op A 0.437  B 0.416  => -4.94%;  alloc bytes/op A 755 B 624 => -17.37%
+gen 3 (created A, B): median µs/op A 0.434  B 0.409  => -5.88%;  alloc bytes/op A 738 B 644 => -12.77%
+gen 4 (created B, A): median µs/op A 0.432  B 0.407  => -5.89%;  alloc bytes/op A 753 B 644 => -14.53%
+
+== B vs A, per op (1 calls):
+   alloc   A 746 B 643 bytes/op  => -13.78%   (median of 20 windows of >= 16 MB per side, range A 13.99%, B 16.59%; 745.7 -> 642.9 bytes/call)
+   min     A 0.398 B 0.367 µs/op  => -7.70%
+   median  A 0.439 B 0.411 µs/op  => -6.45%   (per generation -7.30%..-4.94%)
+   paired median -6.79%  IQR [-14.70%, +1.24%]   (400 pairs)
+   return values: identical
+### link-norel A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair get_link_info: A=/home/user/wt/base/packages/kit/src/runtime/client/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/client/utils.js (A/A)
+  workload /home/user/results/workloads/link-info.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.497  B 0.490  => -1.46%;  alloc bytes/op A 741 B 749 => +1.18%
+gen 2 (created B, A): median µs/op A 0.493  B 0.491  => -0.53%;  alloc bytes/op A 739 B 739 => -0.01%
+gen 3 (created A, B): median µs/op A 0.489  B 0.492  => +0.52%;  alloc bytes/op A 748 B 725 => -3.09%
+gen 4 (created B, A): median µs/op A 0.486  B 0.489  => +0.66%;  alloc bytes/op A 739 B 745 => +0.87%
+
+== B vs A, per op (1 calls):
+   alloc   A 741 B 747 bytes/op  => +0.81%   (median of 20 windows of >= 16 MB per side, range A 14.48%, B 17.81%; 741.2 -> 747.2 bytes/call)
+   min     A 0.442 B 0.446 µs/op  => +0.92%
+   median  A 0.492 B 0.491 µs/op  => -0.27%   (per generation -1.46%..+0.66%)
+   paired median -0.09%  IQR [-7.00%, +8.19%]   (400 pairs)
+   return values: identical

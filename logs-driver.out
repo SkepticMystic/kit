@@ -1,0 +1,1520 @@
+### b64chunks-mixed  (base64-encode-chunks)  
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-chunks/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-browser.mjs; cpu 1, node v26.15.1
+  9 cases per op; return values IDENTICAL
+  1 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 3189.897  B 1201.864  => -62.32%;  alloc bytes/op A 9983240 B 3184836 => -68.10%
+gen 2 (created B, A): median µs/op A 3117.328  B 1187.411  => -61.91%;  alloc bytes/op A 9983233 B 3161712 => -68.33%
+gen 3 (created A, B): median µs/op A 3024.659  B 1135.748  => -62.45%;  alloc bytes/op A 9982130 B 3183430 => -68.11%
+gen 4 (created B, A): median µs/op A 3152.808  B 1199.150  => -61.97%;  alloc bytes/op A 9982130 B 3180937 => -68.13%
+
+== B vs A, per op (9 calls):
+   alloc   A 9983022 B 3182221 bytes/op  => -68.12%   (median of 20 windows of >= 16 MB per side, range A 0.07%, B 2.15%; 1109224.7 -> 353580.1 bytes/call)
+   min     A 2469.786 B 847.401 µs/op  => -65.69%
+   median  A 3122.942 B 1184.269 µs/op  => -62.08%   (per generation -62.45%..-61.91%)
+   paired median -62.41%  IQR [-64.44%, -60.42%]   (400 pairs)
+   return values: identical
+### b64chunks-mixed A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-browser.mjs; cpu 1, node v26.15.1
+  9 cases per op; return values IDENTICAL
+  1 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 3159.752  B 3094.922  => -2.05%;  alloc bytes/op A 9982797 B 9982976 => +0.00%
+gen 2 (created B, A): median µs/op A 3129.208  B 3044.636  => -2.70%;  alloc bytes/op A 9983376 B 9983239 => -0.00%
+gen 3 (created A, B): median µs/op A 3131.223  B 3092.330  => -1.24%;  alloc bytes/op A 9983329 B 9982790 => -0.01%
+gen 4 (created B, A): median µs/op A 3087.664  B 3078.725  => -0.29%;  alloc bytes/op A 9982790 B 9983122 => +0.00%
+
+== B vs A, per op (9 calls):
+   alloc   A 9983073 B 9983176 bytes/op  => +0.00%   (median of 20 windows of >= 16 MB per side, range A 0.06%, B 0.06%; 1109230.3 -> 1109241.8 bytes/call)
+   min     A 2569.737 B 2563.533 µs/op  => -0.24%
+   median  A 3114.486 B 3076.347 µs/op  => -1.22%   (per generation -2.70%..-0.29%)
+   paired median -1.15%  IQR [-5.13%, +3.04%]   (400 pairs)
+   return values: identical
+### b64chunks-56  (base64-encode-chunks)  WL_N=56
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-chunks/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-browser-small.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.549  B 0.314  => -42.89%;  alloc bytes/op A 1860 B 770 => -58.59%
+gen 2 (created B, A): median µs/op A 0.528  B 0.319  => -39.62%;  alloc bytes/op A 1869 B 787 => -57.88%
+gen 3 (created A, B): median µs/op A 0.590  B 0.311  => -47.30%;  alloc bytes/op A 1867 B 782 => -58.13%
+gen 4 (created B, A): median µs/op A 0.536  B 0.318  => -40.72%;  alloc bytes/op A 1841 B 787 => -57.24%
+
+== B vs A, per op (1 calls):
+   alloc   A 1863 B 784 bytes/op  => -57.91%   (median of 20 windows of >= 16 MB per side, range A 8.08%, B 21.00%; 1863.5 -> 784.4 bytes/call)
+   min     A 0.404 B 0.261 µs/op  => -35.44%
+   median  A 0.548 B 0.315 µs/op  => -42.49%   (per generation -47.30%..-39.62%)
+   paired median -41.10%  IQR [-48.20%, -33.60%]   (400 pairs)
+   return values: identical
+### b64chunks-56 A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-browser-small.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.488  B 0.489  => +0.24%;  alloc bytes/op A 1850 B 1856 => +0.32%
+gen 2 (created B, A): median µs/op A 0.484  B 0.503  => +3.90%;  alloc bytes/op A 1825 B 1856 => +1.71%
+gen 3 (created A, B): median µs/op A 0.536  B 0.494  => -7.80%;  alloc bytes/op A 1814 B 1832 => +0.99%
+gen 4 (created B, A): median µs/op A 0.473  B 0.487  => +3.04%;  alloc bytes/op A 1866 B 1817 => -2.65%
+
+== B vs A, per op (1 calls):
+   alloc   A 1853 B 1853 bytes/op  => -0.02%   (median of 20 windows of >= 16 MB per side, range A 8.58%, B 8.93%; 1853.0 -> 1852.7 bytes/call)
+   min     A 0.404 B 0.391 µs/op  => -3.32%
+   median  A 0.487 B 0.491 µs/op  => +0.70%   (per generation -7.80%..+3.90%)
+   paired median +1.41%  IQR [-9.07%, +11.65%]   (400 pairs)
+   return values: identical
+### b64chunks-1600  (base64-encode-chunks)  WL_N=1600
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-chunks/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-browser-small.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  128 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 14.152  B 4.841  => -65.80%;  alloc bytes/op A 54021 B 17778 => -67.09%
+gen 2 (created B, A): median µs/op A 9.094  B 4.911  => -46.00%;  alloc bytes/op A 54082 B 17898 => -66.91%
+gen 3 (created A, B): median µs/op A 14.328  B 4.910  => -65.73%;  alloc bytes/op A 54219 B 17998 => -66.81%
+gen 4 (created B, A): median µs/op A 9.606  B 5.009  => -47.86%;  alloc bytes/op A 54130 B 17825 => -67.07%
+
+== B vs A, per op (1 calls):
+   alloc   A 54106 B 17917 bytes/op  => -66.89%   (median of 20 windows of >= 16 MB per side, range A 5.08%, B 4.91%; 54106.2 -> 17916.9 bytes/call)
+   min     A 8.231 B 3.889 µs/op  => -52.74%
+   median  A 13.595 B 4.911 µs/op  => -63.88%   (per generation -65.80%..-46.00%)
+   paired median -59.40%  IQR [-66.39%, -47.63%]   (400 pairs)
+   return values: identical
+### b64chunks-1600 A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-browser-small.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  128 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 14.010  B 9.296  => -33.65%;  alloc bytes/op A 53792 B 54092 => +0.56%
+gen 2 (created B, A): median µs/op A 9.844  B 14.082  => +43.05%;  alloc bytes/op A 54455 B 53698 => -1.39%
+gen 3 (created A, B): median µs/op A 13.951  B 9.666  => -30.72%;  alloc bytes/op A 54039 B 53619 => -0.78%
+gen 4 (created B, A): median µs/op A 8.991  B 13.913  => +54.74%;  alloc bytes/op A 54485 B 53903 => -1.07%
+
+== B vs A, per op (1 calls):
+   alloc   A 54246 B 53851 bytes/op  => -0.73%   (median of 20 windows of >= 16 MB per side, range A 4.75%, B 3.09%; 54246.2 -> 53850.5 bytes/call)
+   min     A 8.092 B 8.351 µs/op  => +3.20%
+   median  A 13.229 B 13.050 µs/op  => -1.36%   (per generation -33.65%..+54.74%)
+   paired median -2.38%  IQR [-31.77%, +48.86%]   (400 pairs)
+   return values: identical
+### b64chunks-100000  (base64-encode-chunks)  WL_N=100000
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-chunks/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-browser-small.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 1068.669  B 325.142  => -69.58%;  alloc bytes/op A 3334182 B 1181804 => -64.55%
+gen 2 (created B, A): median µs/op A 1049.517  B 323.116  => -69.21%;  alloc bytes/op A 3334182 B 1053998 => -68.39%
+gen 3 (created A, B): median µs/op A 1042.488  B 309.198  => -70.34%;  alloc bytes/op A 3334072 B 1181784 => -64.55%
+gen 4 (created B, A): median µs/op A 1033.499  B 318.056  => -69.23%;  alloc bytes/op A 3335164 B 1053990 => -68.40%
+
+== B vs A, per op (1 calls):
+   alloc   A 3335163 B 1057257 bytes/op  => -68.30%   (median of 20 windows of >= 16 MB per side, range A 0.18%, B 12.76%; 3335163.3 -> 1057257.3 bytes/call)
+   min     A 918.798 B 259.165 µs/op  => -71.79%
+   median  A 1045.102 B 318.363 µs/op  => -69.54%   (per generation -70.34%..-69.21%)
+   paired median -69.47%  IQR [-71.94%, -67.14%]   (400 pairs)
+   return values: identical
+### b64chunks-100000 A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-browser-small.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 1032.043  B 1007.114  => -2.42%;  alloc bytes/op A 3335600 B 3334728 => -0.03%
+gen 2 (created B, A): median µs/op A 1037.826  B 1031.514  => -0.61%;  alloc bytes/op A 3335600 B 3335710 => +0.00%
+gen 3 (created A, B): median µs/op A 990.229  B 983.311  => -0.70%;  alloc bytes/op A 3334182 B 3334728 => +0.02%
+gen 4 (created B, A): median µs/op A 1049.657  B 1030.449  => -1.83%;  alloc bytes/op A 3334182 B 3333635 => -0.02%
+
+== B vs A, per op (1 calls):
+   alloc   A 3335600 B 3335710 bytes/op  => +0.00%   (median of 20 windows of >= 16 MB per side, range A 0.18%, B 0.24%; 3335600.1 -> 3335709.5 bytes/call)
+   min     A 815.837 B 794.180 µs/op  => -2.65%
+   median  A 1019.889 B 1010.454 µs/op  => -0.93%   (per generation -2.42%..-0.61%)
+   paired median -1.21%  IQR [-6.01%, +3.51%]   (400 pairs)
+   return values: identical
+### stringify-arg-obj  (base64-encode-chunks)  WL_MODE=obj
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair stringify_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                              B=/home/user/wt/base64-encode-chunks/packages/kit/src/runtime/shared.js
+  workload /home/user/results/workloads/stringify-arg-browser.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 3.214  B 3.086  => -3.96%;  alloc bytes/op A 5992 B 5316 => -11.27%
+gen 2 (created B, A): median µs/op A 3.198  B 3.065  => -4.17%;  alloc bytes/op A 5975 B 5320 => -10.96%
+gen 3 (created A, B): median µs/op A 3.234  B 3.050  => -5.70%;  alloc bytes/op A 5978 B 5315 => -11.09%
+gen 4 (created B, A): median µs/op A 3.215  B 3.071  => -4.48%;  alloc bytes/op A 6011 B 5327 => -11.37%
+
+== B vs A, per op (1 calls):
+   alloc   A 5988 B 5319 bytes/op  => -11.18%   (median of 20 windows of >= 16 MB per side, range A 1.62%, B 2.03%; 5988.0 -> 5318.6 bytes/call)
+   min     A 3.033 B 2.888 µs/op  => -4.79%
+   median  A 3.216 B 3.065 µs/op  => -4.69%   (per generation -5.70%..-3.96%)
+   paired median -5.08%  IQR [-7.58%, -2.49%]   (400 pairs)
+   return values: identical
+### stringify-arg-obj A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair stringify_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                              B=/home/user/wt/base/packages/kit/src/runtime/shared.js (A/A)
+  workload /home/user/results/workloads/stringify-arg-browser.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 3.190  B 3.213  => +0.72%;  alloc bytes/op A 5983 B 5943 => -0.67%
+gen 2 (created B, A): median µs/op A 3.188  B 3.220  => +1.00%;  alloc bytes/op A 5978 B 6001 => +0.39%
+gen 3 (created A, B): median µs/op A 3.225  B 3.242  => +0.52%;  alloc bytes/op A 5976 B 5978 => +0.04%
+gen 4 (created B, A): median µs/op A 3.317  B 3.322  => +0.15%;  alloc bytes/op A 5972 B 5993 => +0.35%
+
+== B vs A, per op (1 calls):
+   alloc   A 5977 B 5982 bytes/op  => +0.10%   (median of 20 windows of >= 16 MB per side, range A 1.45%, B 1.70%; 5976.6 -> 5982.3 bytes/call)
+   min     A 3.044 B 3.075 µs/op  => +1.02%
+   median  A 3.220 B 3.242 µs/op  => +0.67%   (per generation +0.15%..+1.00%)
+   paired median +0.43%  IQR [-1.81%, +2.88%]   (400 pairs)
+   return values: identical
+### stringify-arg-filter40  (base64-encode-chunks)  WL_MODE=filter
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair stringify_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                              B=/home/user/wt/base64-encode-chunks/packages/kit/src/runtime/shared.js
+  workload /home/user/results/workloads/stringify-arg-browser.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  64 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 29.285  B 23.963  => -18.18%;  alloc bytes/op A 59967 B 36266 => -39.52%
+gen 2 (created B, A): median µs/op A 28.358  B 23.491  => -17.16%;  alloc bytes/op A 59421 B 36714 => -38.21%
+gen 3 (created A, B): median µs/op A 28.659  B 23.332  => -18.59%;  alloc bytes/op A 59732 B 36468 => -38.95%
+gen 4 (created B, A): median µs/op A 29.060  B 23.610  => -18.75%;  alloc bytes/op A 59584 B 36241 => -39.18%
+
+== B vs A, per op (1 calls):
+   alloc   A 59626 B 36367 bytes/op  => -39.01%   (median of 20 windows of >= 16 MB per side, range A 3.43%, B 3.48%; 59625.8 -> 36366.9 bytes/call)
+   min     A 26.792 B 21.957 µs/op  => -18.04%
+   median  A 28.852 B 23.599 µs/op  => -18.21%   (per generation -18.75%..-17.16%)
+   paired median -18.05%  IQR [-21.85%, -14.64%]   (400 pairs)
+   return values: identical
+### stringify-arg-filter40 A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair stringify_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                              B=/home/user/wt/base/packages/kit/src/runtime/shared.js (A/A)
+  workload /home/user/results/workloads/stringify-arg-browser.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  64 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 28.984  B 29.114  => +0.45%;  alloc bytes/op A 59120 B 59218 => +0.17%
+gen 2 (created B, A): median µs/op A 28.873  B 29.102  => +0.80%;  alloc bytes/op A 59750 B 59523 => -0.38%
+gen 3 (created A, B): median µs/op A 28.644  B 28.750  => +0.37%;  alloc bytes/op A 59680 B 59422 => -0.43%
+gen 4 (created B, A): median µs/op A 28.820  B 28.957  => +0.48%;  alloc bytes/op A 59316 B 59305 => -0.02%
+
+== B vs A, per op (1 calls):
+   alloc   A 59441 B 59334 bytes/op  => -0.18%   (median of 20 windows of >= 16 MB per side, range A 3.18%, B 3.21%; 59440.6 -> 59333.6 bytes/call)
+   min     A 26.727 B 26.731 µs/op  => +0.01%
+   median  A 28.822 B 28.960 µs/op  => +0.48%   (per generation +0.37%..+0.80%)
+   paired median +0.36%  IQR [-3.08%, +3.92%]   (400 pairs)
+   return values: identical
+### b64view-identity  (base64-encode-buffer-view)  
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-buffer-view/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  10 cases per op; return values IDENTICAL
+  8 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 36.013  B 22.224  => -38.29%;  alloc bytes/op A 278889 B 264023 => -5.33%
+gen 2 (created B, A): median µs/op A 35.380  B 23.693  => -33.03%;  alloc bytes/op A 278048 B 268028 => -3.60%
+gen 3 (created A, B): median µs/op A 31.499  B 19.806  => -37.12%;  alloc bytes/op A 280982 B 264226 => -5.96%
+gen 4 (created B, A): median µs/op A 30.082  B 19.312  => -35.80%;  alloc bytes/op A 271323 B 264234 => -2.61%
+
+== B vs A, per op (10 calls):
+   alloc   A 278533 B 264303 bytes/op  => -5.11%   (median of 20 windows of >= 16 MB per side, range A 4.42%, B 2.20%; 27853.3 -> 26430.3 bytes/call)
+   min     A 24.882 B 15.255 µs/op  => -38.69%
+   median  A 33.306 B 20.833 µs/op  => -37.45%   (per generation -38.29%..-33.03%)
+   paired median -36.90%  IQR [-47.39%, -23.90%]   (400 pairs)
+   return values: identical
+### b64view-identity A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  10 cases per op; return values IDENTICAL
+  8 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 31.187  B 32.915  => +5.54%;  alloc bytes/op A 279808 B 278586 => -0.44%
+gen 2 (created B, A): median µs/op A 34.936  B 35.754  => +2.34%;  alloc bytes/op A 273271 B 280961 => +2.81%
+gen 3 (created A, B): median µs/op A 33.570  B 31.634  => -5.77%;  alloc bytes/op A 278634 B 278708 => +0.03%
+gen 4 (created B, A): median µs/op A 31.890  B 33.891  => +6.27%;  alloc bytes/op A 274893 B 280065 => +1.88%
+
+== B vs A, per op (10 calls):
+   alloc   A 277609 B 280038 bytes/op  => +0.88%   (median of 20 windows of >= 16 MB per side, range A 3.56%, B 2.45%; 27760.9 -> 28003.8 bytes/call)
+   min     A 24.837 B 24.497 µs/op  => -1.37%
+   median  A 32.796 B 33.445 µs/op  => +1.98%   (per generation -5.77%..+6.27%)
+   paired median +2.21%  IQR [-12.97%, +16.61%]   (400 pairs)
+   return values: identical
+### b64view-u16-out-of-contract  (base64-encode-buffer-view)  WL_MODE=u16
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-buffer-view/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values DIFFER (A 3ff1ec803f486496, B e57e6f7529570f66)
+  first differing case #0:
+    A: "AgM="
+    B: "AgADAA=="
+  4096 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.151  B 0.127  => -15.94%;  alloc bytes/op A 168 B 155 => -7.92%
+gen 2 (created B, A): median µs/op A 0.148  B 0.130  => -12.49%;  alloc bytes/op A 132 B 165 => +25.45%
+gen 3 (created A, B): median µs/op A 0.150  B 0.127  => -15.54%;  alloc bytes/op A 170 B 186 => +9.03%
+gen 4 (created B, A): median µs/op A 0.153  B 0.136  => -11.20%;  alloc bytes/op A 145 B 185 => +28.01%
+
+== B vs A, per op (1 calls):
+   alloc   A 160 B 175 bytes/op  => +9.24%   (median of 20 windows of >= 16 MB per side, range A 48.63%, B 68.34%; 160.3 -> 175.1 bytes/call)
+   min     A 0.128 B 0.109 µs/op  => -14.94%
+   median  A 0.150 B 0.130 µs/op  => -13.90%   (per generation -15.94%..-11.20%)
+   paired median -13.81%  IQR [-18.71%, -8.61%]   (400 pairs)
+   return values: DIFFERENT
+### b64view-u16-out-of-contract A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  8192 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.142  B 0.149  => +4.79%;  alloc bytes/op A 168 B 149 => -11.19%
+gen 2 (created B, A): median µs/op A 0.152  B 0.143  => -6.10%;  alloc bytes/op A 157 B 165 => +5.63%
+gen 3 (created A, B): median µs/op A 0.139  B 0.149  => +6.83%;  alloc bytes/op A 162 B 147 => -9.52%
+gen 4 (created B, A): median µs/op A 0.149  B 0.140  => -6.00%;  alloc bytes/op A 148 B 193 => +30.44%
+
+== B vs A, per op (1 calls):
+   alloc   A 158 B 161 bytes/op  => +1.69%   (median of 20 windows of >= 16 MB per side, range A 43.82%, B 68.32%; 158.0 -> 160.7 bytes/call)
+   min     A 0.132 B 0.132 µs/op  => -0.52%
+   median  A 0.144 B 0.144 µs/op  => -0.02%   (per generation -6.10%..+6.83%)
+   paired median -0.29%  IQR [-5.66%, +5.65%]   (400 pairs)
+   return values: identical
+### b64view-16  (base64-encode-buffer-view)  WL_N=16
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-buffer-view/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  8192 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.131  B 0.125  => -4.12%;  alloc bytes/op A 184 B 175 => -4.73%
+gen 2 (created B, A): median µs/op A 0.134  B 0.120  => -10.47%;  alloc bytes/op A 231 B 185 => -19.99%
+gen 3 (created A, B): median µs/op A 0.133  B 0.122  => -8.56%;  alloc bytes/op A 202 B 190 => -5.96%
+gen 4 (created B, A): median µs/op A 0.139  B 0.122  => -12.27%;  alloc bytes/op A 206 B 165 => -19.79%
+
+== B vs A, per op (1 calls):
+   alloc   A 204 B 181 bytes/op  => -11.17%   (median of 20 windows of >= 16 MB per side, range A 53.76%, B 60.41%; 203.8 -> 181.1 bytes/call)
+   min     A 0.125 B 0.112 µs/op  => -10.04%
+   median  A 0.133 B 0.121 µs/op  => -8.80%   (per generation -12.27%..-4.12%)
+   paired median -8.14%  IQR [-11.32%, -5.21%]   (400 pairs)
+   return values: identical
+### b64view-16 A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  4096 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.140  B 0.139  => -0.89%;  alloc bytes/op A 180 B 199 => +10.63%
+gen 2 (created B, A): median µs/op A 0.140  B 0.142  => +1.38%;  alloc bytes/op A 170 B 208 => +22.65%
+gen 3 (created A, B): median µs/op A 0.139  B 0.139  => -0.47%;  alloc bytes/op A 201 B 197 => -1.70%
+gen 4 (created B, A): median µs/op A 0.139  B 0.140  => +0.39%;  alloc bytes/op A 234 B 195 => -16.58%
+
+== B vs A, per op (1 calls):
+   alloc   A 196 B 197 bytes/op  => +0.86%   (median of 20 windows of >= 16 MB per side, range A 67.94%, B 41.03%; 195.7 -> 197.4 bytes/call)
+   min     A 0.121 B 0.121 µs/op  => +0.45%
+   median  A 0.140 B 0.140 µs/op  => -0.16%   (per generation -0.89%..+1.38%)
+   paired median -0.00%  IQR [-4.74%, +5.08%]   (400 pairs)
+   return values: identical
+### b64view-1024  (base64-encode-buffer-view)  WL_N=1024
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-buffer-view/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.304  B 0.261  => -14.34%;  alloc bytes/op A 1639 B 1527 => -6.84%
+gen 2 (created B, A): median µs/op A 0.309  B 0.258  => -16.65%;  alloc bytes/op A 1649 B 1545 => -6.28%
+gen 3 (created A, B): median µs/op A 0.302  B 0.254  => -15.80%;  alloc bytes/op A 1668 B 1552 => -6.95%
+gen 4 (created B, A): median µs/op A 0.307  B 0.262  => -14.48%;  alloc bytes/op A 1765 B 1523 => -13.73%
+
+== B vs A, per op (1 calls):
+   alloc   A 1656 B 1528 bytes/op  => -7.75%   (median of 20 windows of >= 16 MB per side, range A 11.29%, B 8.08%; 1656.0 -> 1527.7 bytes/call)
+   min     A 0.260 B 0.217 µs/op  => -16.54%
+   median  A 0.306 B 0.259 µs/op  => -15.43%   (per generation -16.65%..-14.34%)
+   paired median -15.33%  IQR [-21.39%, -9.11%]   (400 pairs)
+   return values: identical
+### b64view-1024 A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-view.mjs; cpu 2, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.343  B 0.334  => -2.44%;  alloc bytes/op A 1749 B 1721 => -1.62%
+gen 2 (created B, A): median µs/op A 0.333  B 0.347  => +3.96%;  alloc bytes/op A 1874 B 1605 => -14.35%
+gen 3 (created A, B): median µs/op A 0.265  B 0.266  => +0.43%;  alloc bytes/op A 1637 B 1587 => -3.04%
+gen 4 (created B, A): median µs/op A 0.278  B 0.282  => +1.47%;  alloc bytes/op A 1771 B 1777 => +0.31%
+
+== B vs A, per op (1 calls):
+   alloc   A 1765 B 1700 bytes/op  => -3.68%   (median of 20 windows of >= 16 MB per side, range A 17.46%, B 13.73%; 1764.6 -> 1699.7 bytes/call)
+   min     A 0.214 B 0.213 µs/op  => -0.55%
+   median  A 0.308 B 0.312 µs/op  => +1.36%   (per generation -2.44%..+3.96%)
+   paired median +1.30%  IQR [-11.49%, +15.60%]   (400 pairs)
+   return values: identical
+### b64view-65536  (base64-encode-buffer-view)  WL_N=65536
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-buffer-view/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  16 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 11.608  B 7.825  => -32.59%;  alloc bytes/op A 131405 B 132445 => +0.79%
+gen 2 (created B, A): median µs/op A 9.710  B 8.234  => -15.20%;  alloc bytes/op A 132439 B 132447 => +0.01%
+gen 3 (created A, B): median µs/op A 11.414  B 6.778  => -40.62%;  alloc bytes/op A 132106 B 132450 => +0.26%
+gen 4 (created B, A): median µs/op A 10.550  B 8.412  => -20.27%;  alloc bytes/op A 131405 B 132447 => +0.79%
+
+== B vs A, per op (1 calls):
+   alloc   A 132270 B 132447 bytes/op  => +0.13%   (median of 20 windows of >= 16 MB per side, range A 3.75%, B 4.46%; 132270.1 -> 132447.3 bytes/call)
+   min     A 7.760 B 5.158 µs/op  => -33.52%
+   median  A 11.213 B 7.851 µs/op  => -29.98%   (per generation -40.62%..-15.20%)
+   paired median -34.20%  IQR [-43.51%, -25.59%]   (400 pairs)
+   return values: identical
+### b64view-65536 A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  8 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 15.494  B 15.786  => +1.88%;  alloc bytes/op A 132106 B 132432 => +0.25%
+gen 2 (created B, A): median µs/op A 14.708  B 16.953  => +15.27%;  alloc bytes/op A 132435 B 131405 => -0.78%
+gen 3 (created A, B): median µs/op A 16.034  B 12.532  => -21.84%;  alloc bytes/op A 131405 B 132432 => +0.78%
+gen 4 (created B, A): median µs/op A 12.940  B 16.104  => +24.46%;  alloc bytes/op A 131405 B 131405 => +0.00%
+
+== B vs A, per op (1 calls):
+   alloc   A 132105 B 131919 bytes/op  => -0.14%   (median of 20 windows of >= 16 MB per side, range A 4.14%, B 4.04%; 132104.5 -> 131918.7 bytes/call)
+   min     A 7.886 B 7.873 µs/op  => -0.16%
+   median  A 14.660 B 15.228 µs/op  => +3.87%   (per generation -21.84%..+24.46%)
+   paired median +2.37%  IQR [-10.90%, +24.65%]   (400 pairs)
+   return values: identical
+### b64view-1048576  (base64-encode-buffer-view)  WL_N=1048576
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base64-encode-buffer-view/packages/kit/src/runtime/utils.js
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  4 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 328.412  B 201.169  => -38.74%;  alloc bytes/op A 9710 B 5682 => -41.49%
+gen 2 (created B, A): median µs/op A 323.730  B 200.097  => -38.19%;  alloc bytes/op A 9787 B 5872 => -40.00%
+gen 3 (created A, B): median µs/op A 330.282  B 200.892  => -39.18%;  alloc bytes/op A 9712 B 5868 => -39.58%
+gen 4 (created B, A): median µs/op A 308.426  B 195.084  => -36.75%;  alloc bytes/op A 9832 B 5741 => -41.61%
+
+== B vs A, per op (1 calls):
+   alloc   A 9738 B 5727 bytes/op  => -41.19%   (median of 20 windows of >= 16 MB per side, range A 3.46%, B 10.70%, 40 set aside (major GC); 9738.3 -> 5727.3 bytes/call)
+   min     A 262.449 B 176.040 µs/op  => -32.92%
+   median  A 323.719 B 199.111 µs/op  => -38.49%   (per generation -39.18%..-36.75%)
+   paired median -38.22%  IQR [-40.97%, -34.71%]   (400 pairs)
+   return values: identical
+### b64view-1048576 A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair base64_encode: A=/home/user/wt/base/packages/kit/src/runtime/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/utils.js (A/A)
+  workload /home/user/results/workloads/base64-view.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 329.451  B 328.180  => -0.39%;  alloc bytes/op A 9739 B 9795 => +0.58%
+gen 2 (created B, A): median µs/op A 417.090  B 423.925  => +1.64%;  alloc bytes/op A 9755 B 9852 => +0.99%
+gen 3 (created A, B): median µs/op A 396.940  B 397.516  => +0.15%;  alloc bytes/op A 9791 B 9747 => -0.45%
+gen 4 (created B, A): median µs/op A 332.606  B 339.715  => +2.14%;  alloc bytes/op A 9762 B 9670 => -0.94%
+
+== B vs A, per op (1 calls):
+   alloc   A 9760 B 9771 bytes/op  => +0.11%   (median of 20 windows of >= 16 MB per side, range A 98.23%, B 96.86%, 40 set aside (major GC); 9760.2 -> 9771.0 bytes/call)
+   min     A 263.159 B 291.316 µs/op  => +10.70%
+   median  A 380.061 B 379.322 µs/op  => -0.19%   (per generation -0.39%..+2.14%)
+   paired median +1.27%  IQR [-5.28%, +7.92%]   (400 pairs)
+   return values: identical
+### formutils-set_nested  (form-utils-hoist-regex)  WL_MODE=set_nested
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair create_field_proxy: A=/home/user/wt/base/packages/kit/src/runtime/form-utils.js
+                            B=/home/user/wt/form-utils-hoist-regex/packages/kit/src/runtime/form-utils.js
+  workload /home/user/results/workloads/form-utils.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.530  B 0.507  => -4.32%;  alloc bytes/op A 1018 B 587 => -42.32%
+gen 2 (created B, A): median µs/op A 0.520  B 0.505  => -3.00%;  alloc bytes/op A 1046 B 581 => -44.41%
+gen 3 (created A, B): median µs/op A 0.522  B 0.506  => -3.08%;  alloc bytes/op A 1058 B 586 => -44.60%
+gen 4 (created B, A): median µs/op A 0.528  B 0.511  => -3.15%;  alloc bytes/op A 1031 B 586 => -43.17%
+
+== B vs A, per op (1 calls):
+   alloc   A 1047 B 586 bytes/op  => -44.01%   (median of 20 windows of >= 16 MB per side, range A 10.78%, B 21.72%; 1047.1 -> 586.2 bytes/call)
+   min     A 0.483 B 0.473 µs/op  => -2.08%
+   median  A 0.524 B 0.507 µs/op  => -3.20%   (per generation -4.32%..-3.00%)
+   paired median -3.24%  IQR [-5.78%, -0.64%]   (400 pairs)
+   return values: identical
+### formutils-set_nested A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair create_field_proxy: A=/home/user/wt/base/packages/kit/src/runtime/form-utils.js
+                            B=/home/user/wt/base/packages/kit/src/runtime/form-utils.js (A/A)
+  workload /home/user/results/workloads/form-utils.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.521  B 0.520  => -0.17%;  alloc bytes/op A 1051 B 1057 => +0.61%
+gen 2 (created B, A): median µs/op A 0.525  B 0.528  => +0.56%;  alloc bytes/op A 1037 B 1034 => -0.20%
+gen 3 (created A, B): median µs/op A 0.522  B 0.521  => -0.13%;  alloc bytes/op A 1023 B 1045 => +2.08%
+gen 4 (created B, A): median µs/op A 0.516  B 0.526  => +1.99%;  alloc bytes/op A 1056 B 1030 => -2.41%
+
+== B vs A, per op (1 calls):
+   alloc   A 1048 B 1041 bytes/op  => -0.69%   (median of 20 windows of >= 16 MB per side, range A 10.49%, B 11.83%; 1048.3 -> 1041.0 bytes/call)
+   min     A 0.471 B 0.474 µs/op  => +0.76%
+   median  A 0.521 B 0.523 µs/op  => +0.29%   (per generation -0.17%..+1.99%)
+   paired median -0.16%  IQR [-6.81%, +7.77%]   (400 pairs)
+   return values: identical
+### formutils-convert  (form-utils-hoist-regex)  WL_MODE=convert
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair create_field_proxy: A=/home/user/wt/base/packages/kit/src/runtime/form-utils.js
+                            B=/home/user/wt/form-utils-hoist-regex/packages/kit/src/runtime/form-utils.js
+  workload /home/user/results/workloads/form-utils.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  256 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 3.402  B 3.369  => -0.97%;  alloc bytes/op A 10469 B 8662 => -17.26%
+gen 2 (created B, A): median µs/op A 3.376  B 3.424  => +1.42%;  alloc bytes/op A 10344 B 8529 => -17.55%
+gen 3 (created A, B): median µs/op A 3.367  B 3.311  => -1.67%;  alloc bytes/op A 10383 B 8569 => -17.47%
+gen 4 (created B, A): median µs/op A 3.254  B 3.325  => +2.16%;  alloc bytes/op A 10477 B 8564 => -18.26%
+
+== B vs A, per op (1 calls):
+   alloc   A 10422 B 8569 bytes/op  => -17.78%   (median of 20 windows of >= 16 MB per side, range A 4.33%, B 4.63%; 10421.8 -> 8568.6 bytes/call)
+   min     A 2.931 B 2.968 µs/op  => +1.27%
+   median  A 3.355 B 3.353 µs/op  => -0.05%   (per generation -1.67%..+2.16%)
+   paired median -0.05%  IQR [-4.25%, +4.30%]   (400 pairs)
+   return values: identical
+### formutils-convert A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair create_field_proxy: A=/home/user/wt/base/packages/kit/src/runtime/form-utils.js
+                            B=/home/user/wt/base/packages/kit/src/runtime/form-utils.js (A/A)
+  workload /home/user/results/workloads/form-utils.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  256 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 3.388  B 3.309  => -2.33%;  alloc bytes/op A 10333 B 10372 => +0.38%
+gen 2 (created B, A): median µs/op A 3.360  B 3.437  => +2.28%;  alloc bytes/op A 10370 B 10418 => +0.47%
+gen 3 (created A, B): median µs/op A 3.392  B 3.349  => -1.26%;  alloc bytes/op A 10419 B 10356 => -0.61%
+gen 4 (created B, A): median µs/op A 3.452  B 3.505  => +1.55%;  alloc bytes/op A 10303 B 10367 => +0.62%
+
+== B vs A, per op (1 calls):
+   alloc   A 10366 B 10371 bytes/op  => +0.05%   (median of 20 windows of >= 16 MB per side, range A 4.51%, B 5.11%; 10366.5 -> 10371.5 bytes/call)
+   min     A 2.977 B 2.936 µs/op  => -1.35%
+   median  A 3.392 B 3.392 µs/op  => -0.02%   (per generation -2.33%..+2.28%)
+   paired median +0.33%  IQR [-3.77%, +4.11%]   (400 pairs)
+   return values: identical
+### formutils-field_name  (form-utils-hoist-regex)  WL_MODE=field_name
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair create_field_proxy: A=/home/user/wt/base/packages/kit/src/runtime/form-utils.js
+                            B=/home/user/wt/form-utils-hoist-regex/packages/kit/src/runtime/form-utils.js
+  workload /home/user/results/workloads/form-utils.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  4096 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.098  B 0.098  => -0.15%;  alloc bytes/op A 880 B 787 => -10.57%
+gen 2 (created B, A): median µs/op A 0.097  B 0.105  => +8.01%;  alloc bytes/op A 867 B 820 => -5.48%
+gen 3 (created A, B): median µs/op A 0.100  B 0.101  => +1.51%;  alloc bytes/op A 883 B 831 => -5.91%
+gen 4 (created B, A): median µs/op A 0.097  B 0.098  => +0.37%;  alloc bytes/op A 882 B 835 => -5.34%
+
+== B vs A, per op (1 calls):
+   alloc   A 881 B 831 bytes/op  => -5.66%   (median of 20 windows of >= 16 MB per side, range A 10.71%, B 10.49%; 881.1 -> 831.2 bytes/call)
+   min     A 0.076 B 0.081 µs/op  => +6.89%
+   median  A 0.098 B 0.102 µs/op  => +4.02%   (per generation -0.15%..+8.01%)
+   paired median +1.87%  IQR [-9.27%, +13.50%]   (400 pairs)
+   return values: identical
+### formutils-field_name A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair create_field_proxy: A=/home/user/wt/base/packages/kit/src/runtime/form-utils.js
+                            B=/home/user/wt/base/packages/kit/src/runtime/form-utils.js (A/A)
+  workload /home/user/results/workloads/form-utils.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.116  B 0.095  => -18.40%;  alloc bytes/op A 896 B 893 => -0.33%
+gen 2 (created B, A): median µs/op A 0.097  B 0.095  => -2.24%;  alloc bytes/op A 885 B 885 => +0.06%
+gen 3 (created A, B): median µs/op A 0.096  B 0.110  => +14.45%;  alloc bytes/op A 894 B 869 => -2.86%
+gen 4 (created B, A): median µs/op A 0.105  B 0.096  => -8.97%;  alloc bytes/op A 890 B 893 => +0.27%
+
+== B vs A, per op (1 calls):
+   alloc   A 891 B 889 bytes/op  => -0.25%   (median of 20 windows of >= 16 MB per side, range A 12.03%, B 13.15%; 891.0 -> 888.8 bytes/call)
+   min     A 0.079 B 0.081 µs/op  => +1.69%
+   median  A 0.103 B 0.096 µs/op  => -7.11%   (per generation -18.40%..+14.45%)
+   paired median -1.37%  IQR [-16.94%, +7.25%]   (400 pairs)
+   return values: identical
+### formutils-field_items  (form-utils-hoist-regex)  WL_MODE=field_items
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair create_field_proxy: A=/home/user/wt/base/packages/kit/src/runtime/form-utils.js
+                            B=/home/user/wt/form-utils-hoist-regex/packages/kit/src/runtime/form-utils.js
+  workload /home/user/results/workloads/form-utils.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.273  B 0.277  => +1.52%;  alloc bytes/op A 1474 B 1378 => -6.50%
+gen 2 (created B, A): median µs/op A 0.270  B 0.271  => +0.62%;  alloc bytes/op A 1507 B 1366 => -9.36%
+gen 3 (created A, B): median µs/op A 0.278  B 0.271  => -2.52%;  alloc bytes/op A 1487 B 1351 => -9.11%
+gen 4 (created B, A): median µs/op A 0.268  B 0.284  => +5.92%;  alloc bytes/op A 1461 B 1383 => -5.32%
+
+== B vs A, per op (1 calls):
+   alloc   A 1479 B 1377 bytes/op  => -6.94%   (median of 20 windows of >= 16 MB per side, range A 8.92%, B 12.25%; 1479.3 -> 1376.7 bytes/call)
+   min     A 0.222 B 0.226 µs/op  => +1.70%
+   median  A 0.271 B 0.275 µs/op  => +1.29%   (per generation -2.52%..+5.92%)
+   paired median +1.42%  IQR [-7.34%, +9.76%]   (400 pairs)
+   return values: identical
+### formutils-field_items A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair create_field_proxy: A=/home/user/wt/base/packages/kit/src/runtime/form-utils.js
+                            B=/home/user/wt/base/packages/kit/src/runtime/form-utils.js (A/A)
+  workload /home/user/results/workloads/form-utils.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.396  B 0.370  => -6.74%;  alloc bytes/op A 1495 B 1496 => +0.08%
+gen 2 (created B, A): median µs/op A 0.379  B 0.377  => -0.57%;  alloc bytes/op A 1487 B 1486 => -0.04%
+gen 3 (created A, B): median µs/op A 0.393  B 0.372  => -5.34%;  alloc bytes/op A 1505 B 1481 => -1.59%
+gen 4 (created B, A): median µs/op A 0.364  B 0.395  => +8.57%;  alloc bytes/op A 1471 B 1485 => +0.96%
+
+== B vs A, per op (1 calls):
+   alloc   A 1498 B 1488 bytes/op  => -0.65%   (median of 20 windows of >= 16 MB per side, range A 9.89%, B 11.04%; 1498.0 -> 1488.3 bytes/call)
+   min     A 0.246 B 0.244 µs/op  => -1.07%
+   median  A 0.389 B 0.378 µs/op  => -2.73%   (per generation -6.74%..+8.57%)
+   paired median -2.41%  IQR [-14.02%, +15.54%]   (400 pairs)
+   return values: identical
+### diff-all  (WL_MODE=all)  
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair diff-search-params.mjs: A=/home/user/results/extract/diff-base.js
+                                B=/home/user/results/extract/diff-diff-search-params-same-query.js
+  workload /home/user/results/workloads/diff-search-params-same-query; cpu 1, node v26.15.1
+worker A failed: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/results/workloads/diff-search-params-same-query' imported from /home/user/kit-bench/tools/fn-pair.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at node:internal/modules/esm/loader:693:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+    at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/user/results/workloads/diff-search-params-same-query'
+}
+### diff-all A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair diff-search-params.mjs: A=/home/user/results/extract/diff-base.js
+                                B=/home/user/results/extract/diff-base.js (A/A)
+  workload /home/user/results/workloads/diff-search-params-same-query; cpu 1, node v26.15.1
+worker A failed: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/results/workloads/diff-search-params-same-query' imported from /home/user/kit-bench/tools/fn-pair.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at node:internal/modules/esm/loader:693:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+    at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/user/results/workloads/diff-search-params-same-query'
+}
+### diff-none  (WL_MODE=none)  
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair diff-search-params.mjs: A=/home/user/results/extract/diff-base.js
+                                B=/home/user/results/extract/diff-diff-search-params-same-query.js
+  workload /home/user/results/workloads/diff-search-params-same-query; cpu 1, node v26.15.1
+worker A failed: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/results/workloads/diff-search-params-same-query' imported from /home/user/kit-bench/tools/fn-pair.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at node:internal/modules/esm/loader:693:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+    at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/user/results/workloads/diff-search-params-same-query'
+}
+### diff-none A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair diff-search-params.mjs: A=/home/user/results/extract/diff-base.js
+                                B=/home/user/results/extract/diff-base.js (A/A)
+  workload /home/user/results/workloads/diff-search-params-same-query; cpu 1, node v26.15.1
+worker A failed: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/results/workloads/diff-search-params-same-query' imported from /home/user/kit-bench/tools/fn-pair.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at node:internal/modules/esm/loader:693:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+    at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/user/results/workloads/diff-search-params-same-query'
+}
+### diff-same  (WL_MODE=same)  
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair diff-search-params.mjs: A=/home/user/results/extract/diff-base.js
+                                B=/home/user/results/extract/diff-diff-search-params-same-query.js
+  workload /home/user/results/workloads/diff-search-params-same-query; cpu 1, node v26.15.1
+worker A failed: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/results/workloads/diff-search-params-same-query' imported from /home/user/kit-bench/tools/fn-pair.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at node:internal/modules/esm/loader:693:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+    at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/user/results/workloads/diff-search-params-same-query'
+}
+### diff-same A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair diff-search-params.mjs: A=/home/user/results/extract/diff-base.js
+                                B=/home/user/results/extract/diff-base.js (A/A)
+  workload /home/user/results/workloads/diff-search-params-same-query; cpu 1, node v26.15.1
+worker A failed: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/results/workloads/diff-search-params-same-query' imported from /home/user/kit-bench/tools/fn-pair.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at node:internal/modules/esm/loader:693:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+    at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/user/results/workloads/diff-search-params-same-query'
+}
+### diff-diff  (WL_MODE=diff)  
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair diff-search-params.mjs: A=/home/user/results/extract/diff-base.js
+                                B=/home/user/results/extract/diff-diff-search-params-same-query.js
+  workload /home/user/results/workloads/diff-search-params-same-query; cpu 1, node v26.15.1
+worker A failed: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/results/workloads/diff-search-params-same-query' imported from /home/user/kit-bench/tools/fn-pair.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at node:internal/modules/esm/loader:693:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+    at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/user/results/workloads/diff-search-params-same-query'
+}
+### diff-diff A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair diff-search-params.mjs: A=/home/user/results/extract/diff-base.js
+                                B=/home/user/results/extract/diff-base.js (A/A)
+  workload /home/user/results/workloads/diff-search-params-same-query; cpu 1, node v26.15.1
+worker A failed: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/results/workloads/diff-search-params-same-query' imported from /home/user/kit-bench/tools/fn-pair.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at node:internal/modules/esm/loader:693:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+    at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/user/results/workloads/diff-search-params-same-query'
+}
+### link-norel  (link-info-rel)  WL_MODE=norel
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair get_link_info: A=/home/user/wt/base/packages/kit/src/runtime/client/utils.js
+                       B=/home/user/wt/link-info-rel/packages/kit/src/runtime/client/utils.js
+  workload /home/user/results/workloads/link-info.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.453  B 0.420  => -7.30%;  alloc bytes/op A 728 B 640 => -12.13%
+gen 2 (created B, A): median µs/op A 0.437  B 0.416  => -4.94%;  alloc bytes/op A 755 B 624 => -17.37%
+gen 3 (created A, B): median µs/op A 0.434  B 0.409  => -5.88%;  alloc bytes/op A 738 B 644 => -12.77%
+gen 4 (created B, A): median µs/op A 0.432  B 0.407  => -5.89%;  alloc bytes/op A 753 B 644 => -14.53%
+
+== B vs A, per op (1 calls):
+   alloc   A 746 B 643 bytes/op  => -13.78%   (median of 20 windows of >= 16 MB per side, range A 13.99%, B 16.59%; 745.7 -> 642.9 bytes/call)
+   min     A 0.398 B 0.367 µs/op  => -7.70%
+   median  A 0.439 B 0.411 µs/op  => -6.45%   (per generation -7.30%..-4.94%)
+   paired median -6.79%  IQR [-14.70%, +1.24%]   (400 pairs)
+   return values: identical
+### link-norel A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair get_link_info: A=/home/user/wt/base/packages/kit/src/runtime/client/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/client/utils.js (A/A)
+  workload /home/user/results/workloads/link-info.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.497  B 0.490  => -1.46%;  alloc bytes/op A 741 B 749 => +1.18%
+gen 2 (created B, A): median µs/op A 0.493  B 0.491  => -0.53%;  alloc bytes/op A 739 B 739 => -0.01%
+gen 3 (created A, B): median µs/op A 0.489  B 0.492  => +0.52%;  alloc bytes/op A 748 B 725 => -3.09%
+gen 4 (created B, A): median µs/op A 0.486  B 0.489  => +0.66%;  alloc bytes/op A 739 B 745 => +0.87%
+
+== B vs A, per op (1 calls):
+   alloc   A 741 B 747 bytes/op  => +0.81%   (median of 20 windows of >= 16 MB per side, range A 14.48%, B 17.81%; 741.2 -> 747.2 bytes/call)
+   min     A 0.442 B 0.446 µs/op  => +0.92%
+   median  A 0.492 B 0.491 µs/op  => -0.27%   (per generation -1.46%..+0.66%)
+   paired median -0.09%  IQR [-7.00%, +8.19%]   (400 pairs)
+   return values: identical
+### link-noopener  (link-info-rel)  WL_MODE=noopener
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair get_link_info: A=/home/user/wt/base/packages/kit/src/runtime/client/utils.js
+                       B=/home/user/wt/link-info-rel/packages/kit/src/runtime/client/utils.js
+  workload /home/user/results/workloads/link-info.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.464  B 0.469  => +1.17%;  alloc bytes/op A 888 B 885 => -0.36%
+gen 2 (created B, A): median µs/op A 0.465  B 0.468  => +0.62%;  alloc bytes/op A 893 B 890 => -0.29%
+gen 3 (created A, B): median µs/op A 0.468  B 0.465  => -0.64%;  alloc bytes/op A 909 B 910 => +0.13%
+gen 4 (created B, A): median µs/op A 0.470  B 0.466  => -0.71%;  alloc bytes/op A 910 B 904 => -0.68%
+
+== B vs A, per op (1 calls):
+   alloc   A 906 B 894 bytes/op  => -1.32%   (median of 20 windows of >= 16 MB per side, range A 14.22%, B 10.87%; 905.8 -> 893.8 bytes/call)
+   min     A 0.428 B 0.429 µs/op  => +0.26%
+   median  A 0.466 B 0.468 µs/op  => +0.30%   (per generation -0.71%..+1.17%)
+   paired median +0.01%  IQR [-2.86%, +3.51%]   (400 pairs)
+   return values: identical
+### link-noopener A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair get_link_info: A=/home/user/wt/base/packages/kit/src/runtime/client/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/client/utils.js (A/A)
+  workload /home/user/results/workloads/link-info.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.465  B 0.469  => +0.83%;  alloc bytes/op A 882 B 881 => -0.15%
+gen 2 (created B, A): median µs/op A 0.470  B 0.464  => -1.26%;  alloc bytes/op A 885 B 885 => -0.04%
+gen 3 (created A, B): median µs/op A 0.455  B 0.457  => +0.36%;  alloc bytes/op A 908 B 896 => -1.30%
+gen 4 (created B, A): median µs/op A 0.464  B 0.465  => +0.27%;  alloc bytes/op A 891 B 902 => +1.27%
+
+== B vs A, per op (1 calls):
+   alloc   A 891 B 893 bytes/op  => +0.15%   (median of 20 windows of >= 16 MB per side, range A 14.10%, B 10.64%; 891.4 -> 892.7 bytes/call)
+   min     A 0.421 B 0.427 µs/op  => +1.39%
+   median  A 0.464 B 0.463 µs/op  => -0.24%   (per generation -1.26%..+0.83%)
+   paired median +0.39%  IQR [-3.28%, +2.97%]   (400 pairs)
+   return values: identical
+### link-all  (link-info-rel)  WL_MODE=all
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair get_link_info: A=/home/user/wt/base/packages/kit/src/runtime/client/utils.js
+                       B=/home/user/wt/link-info-rel/packages/kit/src/runtime/client/utils.js
+  workload /home/user/results/workloads/link-info.mjs; cpu 1, node v26.15.1
+  9 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 7.052  B 7.025  => -0.38%;  alloc bytes/op A 6564 B 6375 => -2.88%
+gen 2 (created B, A): median µs/op A 6.984  B 6.953  => -0.44%;  alloc bytes/op A 6507 B 6310 => -3.03%
+gen 3 (created A, B): median µs/op A 6.938  B 6.908  => -0.43%;  alloc bytes/op A 6605 B 6405 => -3.02%
+gen 4 (created B, A): median µs/op A 7.048  B 7.039  => -0.12%;  alloc bytes/op A 6574 B 6361 => -3.25%
+
+== B vs A, per op (9 calls):
+   alloc   A 6572 B 6372 bytes/op  => -3.05%   (median of 20 windows of >= 16 MB per side, range A 4.40%, B 3.69%; 730.2 -> 707.9 bytes/call)
+   min     A 6.533 B 6.602 µs/op  => +1.05%
+   median  A 7.003 B 6.962 µs/op  => -0.58%   (per generation -0.44%..-0.12%)
+   paired median +0.19%  IQR [-3.11%, +2.96%]   (400 pairs)
+   return values: identical
+### link-all A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair get_link_info: A=/home/user/wt/base/packages/kit/src/runtime/client/utils.js
+                       B=/home/user/wt/base/packages/kit/src/runtime/client/utils.js (A/A)
+  workload /home/user/results/workloads/link-info.mjs; cpu 1, node v26.15.1
+  9 cases per op; return values IDENTICAL
+  256 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 7.138  B 7.243  => +1.47%;  alloc bytes/op A 6627 B 6583 => -0.66%
+gen 2 (created B, A): median µs/op A 7.184  B 7.111  => -1.02%;  alloc bytes/op A 6624 B 6558 => -1.00%
+gen 3 (created A, B): median µs/op A 7.262  B 7.238  => -0.34%;  alloc bytes/op A 6528 B 6575 => +0.72%
+gen 4 (created B, A): median µs/op A 7.067  B 7.068  => +0.02%;  alloc bytes/op A 6627 B 6617 => -0.15%
+
+== B vs A, per op (9 calls):
+   alloc   A 6626 B 6602 bytes/op  => -0.36%   (median of 20 windows of >= 16 MB per side, range A 3.83%, B 4.72%; 736.2 -> 733.5 bytes/call)
+   min     A 6.547 B 6.515 µs/op  => -0.49%
+   median  A 7.140 B 7.179 µs/op  => +0.55%   (per generation -1.02%..+1.47%)
+   paired median +0.09%  IQR [-4.12%, +6.69%]   (400 pairs)
+   return values: identical
+### resolve-all  (resolve-route-static-id)  
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/resolve-route-static-id/packages/kit/src/utils/routing.js
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  20 cases per op; return values IDENTICAL
+  32 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 9.529  B 6.031  => -36.71%;  alloc bytes/op A 23378 B 11493 => -50.84%
+gen 2 (created B, A): median µs/op A 9.639  B 6.018  => -37.57%;  alloc bytes/op A 23372 B 11376 => -51.33%
+gen 3 (created A, B): median µs/op A 9.695  B 6.128  => -36.79%;  alloc bytes/op A 23273 B 11458 => -50.77%
+gen 4 (created B, A): median µs/op A 8.710  B 5.809  => -33.31%;  alloc bytes/op A 23319 B 11460 => -50.86%
+
+== B vs A, per op (20 calls):
+   alloc   A 23334 B 11455 bytes/op  => -50.91%   (median of 20 windows of >= 16 MB per side, range A 3.29%, B 3.98%; 1166.7 -> 572.7 bytes/call)
+   min     A 7.831 B 4.892 µs/op  => -37.53%
+   median  A 9.434 B 6.002 µs/op  => -36.37%   (per generation -37.57%..-33.31%)
+   paired median -36.63%  IQR [-43.60%, -26.55%]   (400 pairs)
+   return values: identical
+### resolve-all A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/base/packages/kit/src/utils/routing.js (A/A)
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  20 cases per op; return values IDENTICAL
+  32 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 9.040  B 8.750  => -3.20%;  alloc bytes/op A 23390 B 23318 => -0.31%
+gen 2 (created B, A): median µs/op A 9.261  B 9.584  => +3.48%;  alloc bytes/op A 23390 B 23262 => -0.55%
+gen 3 (created A, B): median µs/op A 9.698  B 9.514  => -1.90%;  alloc bytes/op A 23302 B 23270 => -0.14%
+gen 4 (created B, A): median µs/op A 8.746  B 9.286  => +6.18%;  alloc bytes/op A 23399 B 23305 => -0.40%
+
+== B vs A, per op (20 calls):
+   alloc   A 23389 B 23271 bytes/op  => -0.50%   (median of 20 windows of >= 16 MB per side, range A 2.73%, B 2.30%; 1169.4 -> 1163.5 bytes/call)
+   min     A 7.752 B 7.796 µs/op  => +0.56%
+   median  A 9.168 B 9.357 µs/op  => +2.06%   (per generation -3.20%..+6.18%)
+   paired median +0.34%  IQR [-11.29%, +14.20%]   (400 pairs)
+   return values: identical
+### resolve-_about  (resolve-route-static-id)  WL_ID=/about
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/resolve-route-static-id/packages/kit/src/utils/routing.js
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 3, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.305  B 0.043  => -85.89%;  alloc bytes/op A 1075 B 48 => -95.54%
+gen 2 (created B, A): median µs/op A 0.301  B 0.043  => -85.64%;  alloc bytes/op A 1069 B 15 => -98.62%
+gen 3 (created A, B): median µs/op A 0.300  B 0.043  => -85.66%;  alloc bytes/op A 1072 B 48 => -95.51%
+gen 4 (created B, A): median µs/op A 0.299  B 0.043  => -85.63%;  alloc bytes/op A 1070 B 17 => -98.44%
+
+== B vs A, per op (1 calls):
+   alloc   A 1071 B 46 bytes/op  => -95.66%   (median of 20 windows of >= 16 MB per side, range A 12.59%, B 281.90%; 1070.5 -> 46.4 bytes/call)
+   min     A 0.262 B 0.032 µs/op  => -87.82%
+   median  A 0.301 B 0.043 µs/op  => -85.70%   (per generation -85.89%..-85.63%)
+   paired median -86.08%  IQR [-87.88%, -84.64%]   (400 pairs)
+   return values: identical
+### resolve-_about A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/base/packages/kit/src/utils/routing.js (A/A)
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.298  B 0.299  => +0.37%;  alloc bytes/op A 1061 B 1079 => +1.70%
+gen 2 (created B, A): median µs/op A 0.295  B 0.300  => +1.88%;  alloc bytes/op A 1080 B 1079 => -0.02%
+gen 3 (created A, B): median µs/op A 0.294  B 0.298  => +1.64%;  alloc bytes/op A 1056 B 1061 => +0.47%
+gen 4 (created B, A): median µs/op A 0.299  B 0.302  => +0.97%;  alloc bytes/op A 1079 B 1094 => +1.35%
+
+== B vs A, per op (1 calls):
+   alloc   A 1072 B 1080 bytes/op  => +0.72%   (median of 20 windows of >= 16 MB per side, range A 12.30%, B 10.64%; 1071.9 -> 1079.6 bytes/call)
+   min     A 0.263 B 0.261 µs/op  => -0.44%
+   median  A 0.297 B 0.299 µs/op  => +0.82%   (per generation +0.37%..+1.88%)
+   paired median +0.50%  IQR [-6.62%, +7.70%]   (400 pairs)
+   return values: identical
+### resolve-_settings_profile  (resolve-route-static-id)  WL_ID=/settings/profile
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/resolve-route-static-id/packages/kit/src/utils/routing.js
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.493  B 0.047  => -90.39%;  alloc bytes/op A 1315 B 50 => -96.17%
+gen 2 (created B, A): median µs/op A 0.480  B 0.047  => -90.15%;  alloc bytes/op A 1309 B 19 => -98.53%
+gen 3 (created A, B): median µs/op A 0.512  B 0.048  => -90.68%;  alloc bytes/op A 1309 B 11 => -99.19%
+gen 4 (created B, A): median µs/op A 0.466  B 0.046  => -90.11%;  alloc bytes/op A 1316 B 23 => -98.25%
+
+== B vs A, per op (1 calls):
+   alloc   A 1313 B 37 bytes/op  => -97.20%   (median of 20 windows of >= 16 MB per side, range A 9.16%, B 259.61%; 1313.0 -> 36.7 bytes/call)
+   min     A 0.419 B 0.036 µs/op  => -91.35%
+   median  A 0.488 B 0.047 µs/op  => -90.33%   (per generation -90.68%..-90.11%)
+   paired median -90.85%  IQR [-91.95%, -89.65%]   (400 pairs)
+   return values: identical
+### resolve-_settings_profile A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/base/packages/kit/src/utils/routing.js (A/A)
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.460  B 0.459  => -0.17%;  alloc bytes/op A 1286 B 1322 => +2.81%
+gen 2 (created B, A): median µs/op A 0.463  B 0.461  => -0.34%;  alloc bytes/op A 1300 B 1316 => +1.25%
+gen 3 (created A, B): median µs/op A 0.459  B 0.460  => +0.26%;  alloc bytes/op A 1320 B 1275 => -3.39%
+gen 4 (created B, A): median µs/op A 0.458  B 0.458  => +0.08%;  alloc bytes/op A 1292 B 1313 => +1.58%
+
+== B vs A, per op (1 calls):
+   alloc   A 1297 B 1312 bytes/op  => +1.12%   (median of 20 windows of >= 16 MB per side, range A 10.81%, B 10.40%; 1297.4 -> 1311.9 bytes/call)
+   min     A 0.425 B 0.424 µs/op  => -0.22%
+   median  A 0.460 B 0.460 µs/op  => +0.08%   (per generation -0.34%..+0.26%)
+   paired median -0.28%  IQR [-1.80%, +1.77%]   (400 pairs)
+   return values: identical
+### resolve-__app__admin  (resolve-route-static-id)  WL_ID=/(app)/admin
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/resolve-route-static-id/packages/kit/src/utils/routing.js
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.358  B 0.088  => -75.27%;  alloc bytes/op A 1189 B 63 => -94.72%
+gen 2 (created B, A): median µs/op A 0.358  B 0.090  => -74.81%;  alloc bytes/op A 1196 B 58 => -95.17%
+gen 3 (created A, B): median µs/op A 0.360  B 0.087  => -75.82%;  alloc bytes/op A 1206 B 74 => -93.83%
+gen 4 (created B, A): median µs/op A 0.359  B 0.089  => -75.11%;  alloc bytes/op A 1198 B 45 => -96.22%
+
+== B vs A, per op (1 calls):
+   alloc   A 1195 B 59 bytes/op  => -95.04%   (median of 20 windows of >= 16 MB per side, range A 8.54%, B 243.73%; 1194.6 -> 59.2 bytes/call)
+   min     A 0.329 B 0.074 µs/op  => -77.63%
+   median  A 0.359 B 0.089 µs/op  => -75.26%   (per generation -75.82%..-74.81%)
+   paired median -76.49%  IQR [-78.08%, -74.25%]   (400 pairs)
+   return values: identical
+### resolve-__app__admin A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/base/packages/kit/src/utils/routing.js (A/A)
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.362  B 0.363  => +0.34%;  alloc bytes/op A 1201 B 1176 => -2.10%
+gen 2 (created B, A): median µs/op A 0.371  B 0.370  => -0.25%;  alloc bytes/op A 1198 B 1211 => +1.09%
+gen 3 (created A, B): median µs/op A 0.361  B 0.362  => +0.23%;  alloc bytes/op A 1206 B 1205 => -0.07%
+gen 4 (created B, A): median µs/op A 0.370  B 0.370  => -0.09%;  alloc bytes/op A 1195 B 1205 => +0.90%
+
+== B vs A, per op (1 calls):
+   alloc   A 1201 B 1205 bytes/op  => +0.31%   (median of 20 windows of >= 16 MB per side, range A 10.54%, B 7.93%; 1201.0 -> 1204.7 bytes/call)
+   min     A 0.333 B 0.332 µs/op  => -0.17%
+   median  A 0.365 B 0.365 µs/op  => -0.01%   (per generation -0.25%..+0.34%)
+   paired median -0.13%  IQR [-3.78%, +4.05%]   (400 pairs)
+   return values: identical
+### resolve-__app__settings_billing  (resolve-route-static-id)  WL_ID=/(app)/settings/billing
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/resolve-route-static-id/packages/kit/src/utils/routing.js
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.530  B 0.092  => -82.65%;  alloc bytes/op A 1405 B 74 => -94.71%
+gen 2 (created B, A): median µs/op A 0.530  B 0.094  => -82.35%;  alloc bytes/op A 1396 B 43 => -96.95%
+gen 3 (created A, B): median µs/op A 0.526  B 0.092  => -82.56%;  alloc bytes/op A 1391 B 57 => -95.93%
+gen 4 (created B, A): median µs/op A 0.543  B 0.095  => -82.58%;  alloc bytes/op A 1414 B 53 => -96.26%
+
+== B vs A, per op (1 calls):
+   alloc   A 1406 B 56 bytes/op  => -96.05%   (median of 20 windows of >= 16 MB per side, range A 8.01%, B 157.41%; 1406.2 -> 55.5 bytes/call)
+   min     A 0.476 B 0.078 µs/op  => -83.63%
+   median  A 0.532 B 0.093 µs/op  => -82.58%   (per generation -82.65%..-82.35%)
+   paired median -82.81%  IQR [-83.88%, -81.44%]   (400 pairs)
+   return values: identical
+### resolve-__app__settings_billing A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/base/packages/kit/src/utils/routing.js (A/A)
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.555  B 0.565  => +1.88%;  alloc bytes/op A 1363 B 1389 => +1.92%
+gen 2 (created B, A): median µs/op A 0.553  B 0.550  => -0.42%;  alloc bytes/op A 1408 B 1393 => -1.05%
+gen 3 (created A, B): median µs/op A 0.561  B 0.566  => +0.77%;  alloc bytes/op A 1379 B 1355 => -1.73%
+gen 4 (created B, A): median µs/op A 0.546  B 0.548  => +0.51%;  alloc bytes/op A 1396 B 1366 => -2.16%
+
+== B vs A, per op (1 calls):
+   alloc   A 1401 B 1376 bytes/op  => -1.82%   (median of 20 windows of >= 16 MB per side, range A 8.87%, B 9.14%; 1401.4 -> 1375.9 bytes/call)
+   min     A 0.482 B 0.479 µs/op  => -0.60%
+   median  A 0.553 B 0.557 µs/op  => +0.72%   (per generation -0.42%..+1.88%)
+   paired median +0.50%  IQR [-9.06%, +10.37%]   (400 pairs)
+   return values: identical
+### resolve-_blog__slug_  (resolve-route-static-id)  WL_ID=/blog/[slug]
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/resolve-route-static-id/packages/kit/src/utils/routing.js
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.674  B 0.704  => +4.53%;  alloc bytes/op A 1605 B 1609 => +0.20%
+gen 2 (created B, A): median µs/op A 0.633  B 0.686  => +8.27%;  alloc bytes/op A 1582 B 1599 => +1.06%
+gen 3 (created A, B): median µs/op A 0.673  B 0.696  => +3.37%;  alloc bytes/op A 1596 B 1591 => -0.27%
+gen 4 (created B, A): median µs/op A 0.645  B 0.704  => +9.18%;  alloc bytes/op A 1599 B 1600 => +0.09%
+
+== B vs A, per op (1 calls):
+   alloc   A 1602 B 1599 bytes/op  => -0.16%   (median of 20 windows of >= 16 MB per side, range A 7.94%, B 8.51%; 1601.9 -> 1599.3 bytes/call)
+   min     A 0.582 B 0.608 µs/op  => +4.50%
+   median  A 0.659 B 0.700 µs/op  => +6.26%   (per generation +3.37%..+9.18%)
+   paired median +5.90%  IQR [-7.05%, +19.72%]   (400 pairs)
+   return values: identical
+### resolve-_blog__slug_ A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair resolve_route: A=/home/user/wt/base/packages/kit/src/utils/routing.js
+                       B=/home/user/wt/base/packages/kit/src/utils/routing.js (A/A)
+  workload /home/user/results/workloads/routing-resolve.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.668  B 0.671  => +0.42%;  alloc bytes/op A 1601 B 1604 => +0.20%
+gen 2 (created B, A): median µs/op A 0.688  B 0.690  => +0.34%;  alloc bytes/op A 1598 B 1565 => -2.07%
+gen 3 (created A, B): median µs/op A 0.675  B 0.670  => -0.74%;  alloc bytes/op A 1562 B 1577 => +0.93%
+gen 4 (created B, A): median µs/op A 0.667  B 0.657  => -1.40%;  alloc bytes/op A 1579 B 1596 => +1.07%
+
+== B vs A, per op (1 calls):
+   alloc   A 1587 B 1588 bytes/op  => +0.07%   (median of 20 windows of >= 16 MB per side, range A 9.11%, B 6.03%; 1587.1 -> 1588.2 bytes/call)
+   min     A 0.587 B 0.585 µs/op  => -0.33%
+   median  A 0.673 B 0.672 µs/op  => -0.11%   (per generation -1.40%..+0.42%)
+   paired median -0.43%  IQR [-6.63%, +6.89%]   (400 pairs)
+   return values: identical
+### decode-all  (decode-pathname-no-percent)  
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair decode_pathname: A=/home/user/wt/base/packages/kit/src/utils/url.js
+                         B=/home/user/wt/decode-pathname-no-percent/packages/kit/src/utils/url.js
+  workload /home/user/results/workloads/decode-pathname.mjs; cpu 1, node v26.15.1
+  12 cases per op; return values IDENTICAL
+  256 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 6.403  B 5.778  => -9.77%;  alloc bytes/op A 3037 B 2268 => -25.32%
+gen 2 (created B, A): median µs/op A 6.238  B 5.855  => -6.13%;  alloc bytes/op A 3029 B 2271 => -25.04%
+gen 3 (created A, B): median µs/op A 6.431  B 5.702  => -11.33%;  alloc bytes/op A 3016 B 2245 => -25.57%
+gen 4 (created B, A): median µs/op A 6.437  B 5.723  => -11.10%;  alloc bytes/op A 3034 B 2281 => -24.81%
+
+== B vs A, per op (12 calls):
+   alloc   A 3032 B 2271 bytes/op  => -25.07%   (median of 20 windows of >= 16 MB per side, range A 5.60%, B 8.71%; 252.6 -> 189.3 bytes/call)
+   min     A 5.723 B 5.057 µs/op  => -11.65%
+   median  A 6.408 B 5.741 µs/op  => -10.41%   (per generation -11.33%..-6.13%)
+   paired median -10.34%  IQR [-15.68%, -5.28%]   (400 pairs)
+   return values: identical
+### decode-all A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair decode_pathname: A=/home/user/wt/base/packages/kit/src/utils/url.js
+                         B=/home/user/wt/base/packages/kit/src/utils/url.js (A/A)
+  workload /home/user/results/workloads/decode-pathname.mjs; cpu 1, node v26.15.1
+  12 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 6.383  B 6.326  => -0.89%;  alloc bytes/op A 3016 B 2987 => -0.96%
+gen 2 (created B, A): median µs/op A 6.404  B 6.418  => +0.23%;  alloc bytes/op A 3051 B 3017 => -1.12%
+gen 3 (created A, B): median µs/op A 6.160  B 6.018  => -2.30%;  alloc bytes/op A 3022 B 3040 => +0.59%
+gen 4 (created B, A): median µs/op A 6.328  B 6.418  => +1.43%;  alloc bytes/op A 3052 B 3032 => -0.68%
+
+== B vs A, per op (12 calls):
+   alloc   A 3035 B 3024 bytes/op  => -0.36%   (median of 20 windows of >= 16 MB per side, range A 6.40%, B 7.74%; 252.9 -> 252.0 bytes/call)
+   min     A 5.812 B 5.792 µs/op  => -0.35%
+   median  A 6.336 B 6.335 µs/op  => -0.02%   (per generation -2.30%..+1.43%)
+   paired median -0.35%  IQR [-2.79%, +2.36%]   (400 pairs)
+   return values: identical
+### decode-static  (decode-pathname-no-percent)  WL_MODE=static
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair decode_pathname: A=/home/user/wt/base/packages/kit/src/utils/url.js
+                         B=/home/user/wt/decode-pathname-no-percent/packages/kit/src/utils/url.js
+  workload /home/user/results/workloads/decode-pathname.mjs; cpu 1, node v26.15.1
+  3 cases per op; return values IDENTICAL
+  4096 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.537  B 0.055  => -89.74%;  alloc bytes/op A 487 B 6 => -98.83%
+gen 2 (created B, A): median µs/op A 0.534  B 0.055  => -89.77%;  alloc bytes/op A 506 B 16 => -96.84%
+gen 3 (created A, B): median µs/op A 0.538  B 0.063  => -88.35%;  alloc bytes/op A 510 B 12 => -97.57%
+gen 4 (created B, A): median µs/op A 0.543  B 0.062  => -88.57%;  alloc bytes/op A 488 B 22 => -95.49%
+
+== B vs A, per op (3 calls):
+   alloc   A 497 B 15 bytes/op  => -96.88%   (median of 20 windows of >= 16 MB per side, range A 24.16%, B 324.73%; 165.6 -> 5.2 bytes/call)
+   min     A 0.511 B 0.044 µs/op  => -91.46%
+   median  A 0.538 B 0.056 µs/op  => -89.55%   (per generation -89.77%..-88.35%)
+   paired median -89.54%  IQR [-90.19%, -88.48%]   (400 pairs)
+   return values: identical
+### decode-static A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair decode_pathname: A=/home/user/wt/base/packages/kit/src/utils/url.js
+                         B=/home/user/wt/base/packages/kit/src/utils/url.js (A/A)
+  workload /home/user/results/workloads/decode-pathname.mjs; cpu 1, node v26.15.1
+  3 cases per op; return values IDENTICAL
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.554  B 0.541  => -2.49%;  alloc bytes/op A 510 B 489 => -4.22%
+gen 2 (created B, A): median µs/op A 0.547  B 0.568  => +3.71%;  alloc bytes/op A 482 B 496 => +2.88%
+gen 3 (created A, B): median µs/op A 0.540  B 0.540  => -0.02%;  alloc bytes/op A 496 B 508 => +2.35%
+gen 4 (created B, A): median µs/op A 0.546  B 0.578  => +5.74%;  alloc bytes/op A 503 B 510 => +1.48%
+
+== B vs A, per op (3 calls):
+   alloc   A 502 B 509 bytes/op  => +1.28%   (median of 20 windows of >= 16 MB per side, range A 25.42%, B 25.90%; 167.5 -> 169.6 bytes/call)
+   min     A 0.512 B 0.506 µs/op  => -1.19%
+   median  A 0.547 B 0.554 µs/op  => +1.16%   (per generation -2.49%..+5.74%)
+   paired median +0.63%  IQR [-3.46%, +6.29%]   (400 pairs)
+   return values: identical
+### decode-escaped  (decode-pathname-no-percent)  WL_ID=/caf%C3%A9/a%20b
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair decode_pathname: A=/home/user/wt/base/packages/kit/src/utils/url.js
+                         B=/home/user/wt/decode-pathname-no-percent/packages/kit/src/utils/url.js
+  workload /home/user/results/workloads/decode-pathname.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  4096 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.265  B 0.273  => +2.91%;  alloc bytes/op A 234 B 236 => +0.59%
+gen 2 (created B, A): median µs/op A 0.267  B 0.273  => +2.20%;  alloc bytes/op A 224 B 232 => +3.58%
+gen 3 (created A, B): median µs/op A 0.269  B 0.273  => +1.67%;  alloc bytes/op A 224 B 211 => -5.90%
+gen 4 (created B, A): median µs/op A 0.275  B 0.280  => +1.81%;  alloc bytes/op A 198 B 230 => +16.05%
+
+== B vs A, per op (1 calls):
+   alloc   A 224 B 231 bytes/op  => +3.07%   (median of 20 windows of >= 16 MB per side, range A 55.70%, B 60.53%; 224.0 -> 230.8 bytes/call)
+   min     A 0.245 B 0.248 µs/op  => +1.29%
+   median  A 0.268 B 0.274 µs/op  => +1.95%   (per generation +1.67%..+2.91%)
+   paired median +2.66%  IQR [-1.17%, +6.12%]   (400 pairs)
+   return values: identical
+### decode-escaped A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair decode_pathname: A=/home/user/wt/base/packages/kit/src/utils/url.js
+                         B=/home/user/wt/base/packages/kit/src/utils/url.js (A/A)
+  workload /home/user/results/workloads/decode-pathname.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  4096 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.267  B 0.268  => +0.50%;  alloc bytes/op A 204 B 228 => +12.05%
+gen 2 (created B, A): median µs/op A 0.267  B 0.268  => +0.44%;  alloc bytes/op A 224 B 209 => -6.53%
+gen 3 (created A, B): median µs/op A 0.267  B 0.267  => -0.11%;  alloc bytes/op A 216 B 225 => +3.82%
+gen 4 (created B, A): median µs/op A 0.270  B 0.271  => +0.08%;  alloc bytes/op A 214 B 219 => +2.39%
+
+== B vs A, per op (1 calls):
+   alloc   A 215 B 225 bytes/op  => +4.26%   (median of 20 windows of >= 16 MB per side, range A 56.02%, B 53.66%; 215.4 -> 224.6 bytes/call)
+   min     A 0.241 B 0.241 µs/op  => +0.11%
+   median  A 0.267 B 0.268 µs/op  => +0.28%   (per generation -0.11%..+0.50%)
+   paired median -0.11%  IQR [-2.86%, +3.16%]   (400 pairs)
+   return values: identical
+### getrequest-check  (node-request-headers-object)  WL_MODE=check
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair getRequest: A=/home/user/wt/base/packages/kit/src/exports/node/index.js
+                    B=/home/user/wt/node-request-headers-object/packages/kit/src/exports/node/index.js
+  workload /home/user/results/workloads/get-request.mjs; cpu 2, node v26.15.1
+  6 cases per op; return values IDENTICAL
+  32 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 47.666  B 43.117  => -9.54%;  alloc bytes/op A 82396 B 53009 => -35.66%
+gen 2 (created B, A): median µs/op A 45.004  B 41.588  => -7.59%;  alloc bytes/op A 82583 B 52401 => -36.55%
+gen 3 (created A, B): median µs/op A 45.443  B 41.058  => -9.65%;  alloc bytes/op A 82782 B 52205 => -36.94%
+gen 4 (created B, A): median µs/op A 48.579  B 49.524  => +1.95%;  alloc bytes/op A 82566 B 52750 => -36.11%
+
+== B vs A, per op (6 calls):
+   alloc   A 82574 B 52469 bytes/op  => -36.46%   (median of 20 windows of >= 16 MB per side, range A 59.61%, B 65.54%; 13762.4 -> 8744.8 bytes/call)
+   min     A -200.488 B -227.465 µs/op  => +13.46%
+   median  A 46.337 B 42.683 µs/op  => -7.89%   (per generation -9.65%..+1.95%)
+   paired median -7.47%  IQR [-14.88%, +0.74%]   (400 pairs)
+   return values: identical
+### getrequest-check A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair getRequest: A=/home/user/wt/base/packages/kit/src/exports/node/index.js
+                    B=/home/user/wt/base/packages/kit/src/exports/node/index.js (A/A)
+  workload /home/user/results/workloads/get-request.mjs; cpu 1, node v26.15.1
+  6 cases per op; return values IDENTICAL
+  32 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 45.077  B 44.849  => -0.51%;  alloc bytes/op A 82168 B 82210 => +0.05%
+gen 2 (created B, A): median µs/op A 45.264  B 44.952  => -0.69%;  alloc bytes/op A 82167 B 81826 => -0.41%
+gen 3 (created A, B): median µs/op A 45.457  B 44.696  => -1.68%;  alloc bytes/op A 82182 B 82722 => +0.66%
+gen 4 (created B, A): median µs/op A 45.684  B 46.109  => +0.93%;  alloc bytes/op A 82581 B 82109 => -0.57%
+
+== B vs A, per op (6 calls):
+   alloc   A 82175 B 82159 bytes/op  => -0.02%   (median of 20 windows of >= 16 MB per side, range A 57.86%, B 59.90%; 13695.9 -> 13693.2 bytes/call)
+   min     A -217.100 B -204.786 µs/op  => -5.67%
+   median  A 45.400 B 45.100 µs/op  => -0.66%   (per generation -1.68%..+0.93%)
+   paired median -0.98%  IQR [-7.03%, +6.84%]   (400 pairs)
+   return values: identical
+### getrequest-chrome  (node-request-headers-object)  WL_MODE=chrome
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair getRequest: A=/home/user/wt/base/packages/kit/src/exports/node/index.js
+                    B=/home/user/wt/node-request-headers-object/packages/kit/src/exports/node/index.js
+  workload /home/user/results/workloads/get-request.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  256 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 9.776  B 8.091  => -17.23%;  alloc bytes/op A 19222 B 8125 => -57.73%
+gen 2 (created B, A): median µs/op A 9.175  B 7.814  => -14.83%;  alloc bytes/op A 19353 B 8225 => -57.50%
+gen 3 (created A, B): median µs/op A 9.456  B 7.847  => -17.01%;  alloc bytes/op A 19110 B 8085 => -57.69%
+gen 4 (created B, A): median µs/op A 9.381  B 7.970  => -15.05%;  alloc bytes/op A 19316 B 8182 => -57.64%
+
+== B vs A, per op (1 calls):
+   alloc   A 19269 B 8138 bytes/op  => -57.76%   (median of 20 windows of >= 16 MB per side, range A 59.90%, B 5.97%; 19268.6 -> 8138.3 bytes/call)
+   min     A -10.669 B -21.526 µs/op  => +101.77%
+   median  A 9.455 B 7.938 µs/op  => -16.05%   (per generation -17.23%..-14.83%)
+   paired median -15.87%  IQR [-19.61%, -11.14%]   (400 pairs)
+   return values: identical
+### getrequest-chrome A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair getRequest: A=/home/user/wt/base/packages/kit/src/exports/node/index.js
+                    B=/home/user/wt/base/packages/kit/src/exports/node/index.js (A/A)
+  workload /home/user/results/workloads/get-request.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  128 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 9.600  B 9.590  => -0.10%;  alloc bytes/op A 19157 B 19231 => +0.39%
+gen 2 (created B, A): median µs/op A 9.444  B 9.784  => +3.60%;  alloc bytes/op A 19167 B 19124 => -0.23%
+gen 3 (created A, B): median µs/op A 9.504  B 9.238  => -2.80%;  alloc bytes/op A 19168 B 19195 => +0.14%
+gen 4 (created B, A): median µs/op A 9.418  B 9.405  => -0.14%;  alloc bytes/op A 19137 B 19196 => +0.31%
+
+== B vs A, per op (1 calls):
+   alloc   A 19164 B 19167 bytes/op  => +0.01%   (median of 20 windows of >= 16 MB per side, range A 2.31%, B 3.60%; 19163.8 -> 19166.6 bytes/call)
+   min     A -38.576 B -22.682 µs/op  => -41.20%
+   median  A 9.496 B 9.545 µs/op  => +0.52%   (per generation -2.80%..+3.60%)
+   paired median -0.23%  IQR [-6.64%, +6.63%]   (400 pairs)
+   return values: identical
+### getrequest-fetch  (node-request-headers-object)  WL_MODE=fetch
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair getRequest: A=/home/user/wt/base/packages/kit/src/exports/node/index.js
+                    B=/home/user/wt/node-request-headers-object/packages/kit/src/exports/node/index.js
+  workload /home/user/results/workloads/get-request.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  256 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 5.790  B 5.277  => -8.86%;  alloc bytes/op A 10391 B 5958 => -42.66%
+gen 2 (created B, A): median µs/op A 6.542  B 6.058  => -7.40%;  alloc bytes/op A 10376 B 6021 => -41.97%
+gen 3 (created A, B): median µs/op A 6.994  B 6.114  => -12.59%;  alloc bytes/op A 10382 B 6030 => -41.92%
+gen 4 (created B, A): median µs/op A 6.387  B 5.738  => -10.17%;  alloc bytes/op A 10317 B 5960 => -42.23%
+
+== B vs A, per op (1 calls):
+   alloc   A 10377 B 5992 bytes/op  => -42.26%   (median of 20 windows of >= 16 MB per side, range A 4.44%, B 3.99%; 10377.5 -> 5992.1 bytes/call)
+   min     A -47.780 B -47.311 µs/op  => -0.98%
+   median  A 6.375 B 5.768 µs/op  => -9.53%   (per generation -12.59%..-7.40%)
+   paired median -9.64%  IQR [-18.95%, -1.86%]   (400 pairs)
+   return values: identical
+### getrequest-fetch A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair getRequest: A=/home/user/wt/base/packages/kit/src/exports/node/index.js
+                    B=/home/user/wt/base/packages/kit/src/exports/node/index.js (A/A)
+  workload /home/user/results/workloads/get-request.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  256 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 6.155  B 6.610  => +7.40%;  alloc bytes/op A 10368 B 10336 => -0.31%
+gen 2 (created B, A): median µs/op A 6.410  B 6.411  => +0.02%;  alloc bytes/op A 10273 B 10412 => +1.35%
+gen 3 (created A, B): median µs/op A 6.624  B 6.292  => -5.02%;  alloc bytes/op A 10324 B 10416 => +0.90%
+gen 4 (created B, A): median µs/op A 6.436  B 6.570  => +2.08%;  alloc bytes/op A 10348 B 10334 => -0.14%
+
+== B vs A, per op (1 calls):
+   alloc   A 10349 B 10337 bytes/op  => -0.11%   (median of 20 windows of >= 16 MB per side, range A 5.05%, B 5.44%; 10348.8 -> 10337.2 bytes/call)
+   min     A -34.576 B -42.689 µs/op  => +23.46%
+   median  A 6.394 B 6.468 µs/op  => +1.16%   (per generation -5.02%..+7.40%)
+   paired median +1.08%  IQR [-8.36%, +10.13%]   (400 pairs)
+   return values: identical
+### collect-remote  (collect-remote-data-early-return)  
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair collect_remote_data: A=/home/user/wt/base/packages/kit/src/runtime/server/remote-functions.js
+                             B=/home/user/wt/collect-remote-data-early-return/packages/kit/src/runtime/server/remote-functions.js
+  workload /home/user/results/workloads/collect-remote.mjs; cpu 1, node v26.15.1
+(node:4860) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  1 cases per op (async: awaited); return values IDENTICAL
+(node:4860) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  2048 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.312  B 0.177  => -43.20%;  alloc bytes/op A 1940 B 1140 => -41.25%
+(node:4860) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4860) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+gen 2 (created B, A): median µs/op A 0.314  B 0.194  => -38.38%;  alloc bytes/op A 1924 B 1135 => -41.00%
+(node:4860) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4860) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+gen 3 (created A, B): median µs/op A 0.311  B 0.154  => -50.56%;  alloc bytes/op A 1976 B 1134 => -42.64%
+(node:4860) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4860) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+gen 4 (created B, A): median µs/op A 0.300  B 0.168  => -44.13%;  alloc bytes/op A 1949 B 1144 => -41.33%
+
+== B vs A, per op (1 calls):
+   alloc   A 1945 B 1137 bytes/op  => -41.53%   (median of 20 windows of >= 16 MB per side, range A 12.17%, B 11.69%; 1945.0 -> 1137.3 bytes/call)
+   min     A 0.245 B 0.123 µs/op  => -49.94%
+   median  A 0.309 B 0.176 µs/op  => -43.05%   (per generation -50.56%..-38.38%)
+   paired median -47.08%  IQR [-53.59%, -37.19%]   (400 pairs)
+   return values: identical
+### collect-remote A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair collect_remote_data: A=/home/user/wt/base/packages/kit/src/runtime/server/remote-functions.js
+                             B=/home/user/wt/base/packages/kit/src/runtime/server/remote-functions.js (A/A)
+  workload /home/user/results/workloads/collect-remote.mjs; cpu 1, node v26.15.1
+(node:4905) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  1 cases per op (async: awaited); return values IDENTICAL
+(node:4905) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 0.377  B 0.391  => +3.83%;  alloc bytes/op A 1969 B 1942 => -1.39%
+(node:4905) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4905) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+gen 2 (created B, A): median µs/op A 0.367  B 0.450  => +22.65%;  alloc bytes/op A 1946 B 1958 => +0.62%
+(node:4905) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4905) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+gen 3 (created A, B): median µs/op A 0.361  B 0.330  => -8.59%;  alloc bytes/op A 1964 B 1944 => -1.02%
+(node:4905) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4905) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+gen 4 (created B, A): median µs/op A 0.333  B 0.361  => +8.31%;  alloc bytes/op A 1945 B 1952 => +0.36%
+
+== B vs A, per op (1 calls):
+   alloc   A 1955 B 1948 bytes/op  => -0.37%   (median of 20 windows of >= 16 MB per side, range A 11.19%, B 8.65%; 1955.2 -> 1948.0 bytes/call)
+   min     A 0.266 B 0.258 µs/op  => -2.84%
+   median  A 0.359 B 0.373 µs/op  => +4.09%   (per generation -8.59%..+22.65%)
+   paired median +3.25%  IQR [-12.39%, +22.10%]   (400 pairs)
+   return values: identical
+### parse-all  (remote-arg-revivers-once)  WL_MODE=all
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/remote-arg-revivers-once/packages/kit/src/runtime/shared.js
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  8 cases per op; return values IDENTICAL
+  128 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 16.891  B 12.089  => -28.43%;  alloc bytes/op A 16684 B 13786 => -17.37%
+gen 2 (created B, A): median µs/op A 16.477  B 11.817  => -28.28%;  alloc bytes/op A 17493 B 13747 => -21.41%
+gen 3 (created A, B): median µs/op A 17.639  B 12.190  => -30.89%;  alloc bytes/op A 16833 B 14494 => -13.90%
+gen 4 (created B, A): median µs/op A 17.026  B 12.025  => -29.37%;  alloc bytes/op A 16962 B 14307 => -15.65%
+
+== B vs A, per op (8 calls):
+   alloc   A 16976 B 14171 bytes/op  => -16.52%   (median of 20 windows of >= 16 MB per side, range A 6.95%, B 6.39%; 2122.0 -> 1771.4 bytes/call)
+   min     A 15.358 B 10.484 µs/op  => -31.73%
+   median  A 16.966 B 12.019 µs/op  => -29.16%   (per generation -30.89%..-28.28%)
+   paired median -29.40%  IQR [-35.26%, -24.63%]   (400 pairs)
+   return values: identical
+### parse-all A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/base/packages/kit/src/runtime/shared.js (A/A)
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  8 cases per op; return values IDENTICAL
+  64 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 17.882  B 17.869  => -0.07%;  alloc bytes/op A 16644 B 16922 => +1.67%
+gen 2 (created B, A): median µs/op A 17.138  B 17.266  => +0.75%;  alloc bytes/op A 16787 B 16985 => +1.18%
+gen 3 (created A, B): median µs/op A 17.370  B 17.262  => -0.62%;  alloc bytes/op A 16912 B 16966 => +0.32%
+gen 4 (created B, A): median µs/op A 16.906  B 17.258  => +2.08%;  alloc bytes/op A 17050 B 16892 => -0.93%
+
+== B vs A, per op (8 calls):
+   alloc   A 16928 B 16954 bytes/op  => +0.15%   (median of 20 windows of >= 16 MB per side, range A 4.42%, B 3.18%; 2116.0 -> 2119.2 bytes/call)
+   min     A 15.698 B 15.236 µs/op  => -2.94%
+   median  A 17.400 B 17.384 µs/op  => -0.09%   (per generation -0.62%..+2.08%)
+   paired median +0.22%  IQR [-7.06%, +6.47%]   (400 pairs)
+   return values: identical
+### parse-obj  (remote-arg-revivers-once)  WL_MODE=obj
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/remote-arg-revivers-once/packages/kit/src/runtime/shared.js
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 2.065  B 1.155  => -44.08%;  alloc bytes/op A 1961 B 1448 => -26.16%
+gen 2 (created B, A): median µs/op A 1.986  B 1.209  => -39.11%;  alloc bytes/op A 1924 B 1407 => -26.86%
+gen 3 (created A, B): median µs/op A 2.197  B 1.220  => -44.45%;  alloc bytes/op A 1969 B 1345 => -31.72%
+gen 4 (created B, A): median µs/op A 2.035  B 1.213  => -40.40%;  alloc bytes/op A 1930 B 1324 => -31.37%
+
+== B vs A, per op (1 calls):
+   alloc   A 1949 B 1399 bytes/op  => -28.22%   (median of 20 windows of >= 16 MB per side, range A 12.28%, B 11.48%; 1948.6 -> 1398.7 bytes/call)
+   min     A 1.731 B 0.976 µs/op  => -43.59%
+   median  A 2.053 B 1.199 µs/op  => -41.58%   (per generation -44.45%..-39.11%)
+   paired median -41.56%  IQR [-47.14%, -36.66%]   (400 pairs)
+   return values: identical
+### parse-obj A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/base/packages/kit/src/runtime/shared.js (A/A)
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 2.529  B 2.454  => -2.98%;  alloc bytes/op A 1892 B 1895 => +0.21%
+gen 2 (created B, A): median µs/op A 2.431  B 2.500  => +2.86%;  alloc bytes/op A 1827 B 1870 => +2.34%
+gen 3 (created A, B): median µs/op A 2.499  B 2.372  => -5.10%;  alloc bytes/op A 1942 B 1966 => +1.25%
+gen 4 (created B, A): median µs/op A 2.146  B 2.200  => +2.54%;  alloc bytes/op A 1955 B 1891 => -3.25%
+
+== B vs A, per op (1 calls):
+   alloc   A 1919 B 1895 bytes/op  => -1.27%   (median of 20 windows of >= 16 MB per side, range A 16.26%, B 13.74%; 1919.4 -> 1895.0 bytes/call)
+   min     A 1.857 B 1.916 µs/op  => +3.17%
+   median  A 2.440 B 2.390 µs/op  => -2.07%   (per generation -5.10%..+2.86%)
+   paired median -1.65%  IQR [-8.90%, +7.28%]   (400 pairs)
+   return values: identical
+### parse-str  (remote-arg-revivers-once)  WL_MODE=str
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/remote-arg-revivers-once/packages/kit/src/runtime/shared.js
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 1.418  B 0.679  => -52.12%;  alloc bytes/op A 1307 B 787 => -39.77%
+gen 2 (created B, A): median µs/op A 1.361  B 0.663  => -51.26%;  alloc bytes/op A 1269 B 819 => -35.43%
+gen 3 (created A, B): median µs/op A 1.456  B 0.690  => -52.59%;  alloc bytes/op A 1268 B 795 => -37.27%
+gen 4 (created B, A): median µs/op A 1.392  B 0.682  => -50.97%;  alloc bytes/op A 1292 B 794 => -38.55%
+
+== B vs A, per op (1 calls):
+   alloc   A 1275 B 795 bytes/op  => -37.70%   (median of 20 windows of >= 16 MB per side, range A 9.73%, B 9.68%; 1275.5 -> 794.7 bytes/call)
+   min     A 1.230 B 0.553 µs/op  => -55.06%
+   median  A 1.399 B 0.678 µs/op  => -51.53%   (per generation -52.59%..-50.97%)
+   paired median -52.06%  IQR [-56.10%, -46.38%]   (400 pairs)
+   return values: identical
+### parse-str A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/base/packages/kit/src/runtime/shared.js (A/A)
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  512 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 1.388  B 1.381  => -0.50%;  alloc bytes/op A 1296 B 1275 => -1.61%
+gen 2 (created B, A): median µs/op A 1.339  B 1.374  => +2.65%;  alloc bytes/op A 1295 B 1261 => -2.58%
+gen 3 (created A, B): median µs/op A 1.415  B 1.386  => -2.03%;  alloc bytes/op A 1278 B 1291 => +0.99%
+gen 4 (created B, A): median µs/op A 1.311  B 1.345  => +2.58%;  alloc bytes/op A 1282 B 1275 => -0.54%
+
+== B vs A, per op (1 calls):
+   alloc   A 1288 B 1279 bytes/op  => -0.68%   (median of 20 windows of >= 16 MB per side, range A 7.82%, B 13.65%; 1288.1 -> 1279.4 bytes/call)
+   min     A 1.192 B 1.202 µs/op  => +0.85%
+   median  A 1.357 B 1.368 µs/op  => +0.81%   (per generation -2.03%..+2.65%)
+   paired median +1.48%  IQR [-5.80%, +8.54%]   (400 pairs)
+   return values: identical
+### parse-set  (remote-arg-revivers-once)  WL_MODE=set
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/remote-arg-revivers-once/packages/kit/src/runtime/shared.js
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  256 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 3.521  B 2.445  => -30.57%;  alloc bytes/op A 3480 B 3034 => -12.83%
+gen 2 (created B, A): median µs/op A 3.354  B 2.524  => -24.76%;  alloc bytes/op A 3521 B 3069 => -12.86%
+gen 3 (created A, B): median µs/op A 3.637  B 2.610  => -28.24%;  alloc bytes/op A 3539 B 2995 => -15.37%
+gen 4 (created B, A): median µs/op A 3.357  B 2.452  => -26.97%;  alloc bytes/op A 3688 B 3029 => -17.86%
+
+== B vs A, per op (1 calls):
+   alloc   A 3538 B 3031 bytes/op  => -14.34%   (median of 20 windows of >= 16 MB per side, range A 11.45%, B 8.42%; 3538.4 -> 3031.2 bytes/call)
+   min     A 2.955 B 2.145 µs/op  => -27.41%
+   median  A 3.423 B 2.489 µs/op  => -27.28%   (per generation -30.57%..-24.76%)
+   paired median -27.23%  IQR [-33.12%, -20.61%]   (400 pairs)
+   return values: identical
+### parse-set A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/base/packages/kit/src/runtime/shared.js (A/A)
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  256 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 3.665  B 3.607  => -1.58%;  alloc bytes/op A 3540 B 3563 => +0.63%
+gen 2 (created B, A): median µs/op A 3.819  B 3.791  => -0.75%;  alloc bytes/op A 3516 B 3562 => +1.32%
+gen 3 (created A, B): median µs/op A 3.819  B 3.656  => -4.28%;  alloc bytes/op A 3547 B 3552 => +0.15%
+gen 4 (created B, A): median µs/op A 3.490  B 3.515  => +0.70%;  alloc bytes/op A 3561 B 3414 => -4.12%
+
+== B vs A, per op (1 calls):
+   alloc   A 3543 B 3547 bytes/op  => +0.10%   (median of 20 windows of >= 16 MB per side, range A 7.84%, B 10.75%; 3543.5 -> 3546.9 bytes/call)
+   min     A 3.097 B 3.156 µs/op  => +1.89%
+   median  A 3.667 B 3.629 µs/op  => -1.04%   (per generation -4.28%..+0.70%)
+   paired median -0.57%  IQR [-8.55%, +5.58%]   (400 pairs)
+   return values: identical
+### parse-custom  (remote-arg-revivers-once)  WL_MODE=custom
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/remote-arg-revivers-once/packages/kit/src/runtime/shared.js
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  1024 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 2.107  B 1.248  => -40.76%;  alloc bytes/op A 1990 B 1527 => -23.28%
+gen 2 (created B, A): median µs/op A 2.052  B 1.218  => -40.66%;  alloc bytes/op A 2045 B 1599 => -21.80%
+gen 3 (created A, B): median µs/op A 2.151  B 1.268  => -41.07%;  alloc bytes/op A 2074 B 1511 => -27.15%
+gen 4 (created B, A): median µs/op A 2.073  B 1.229  => -40.75%;  alloc bytes/op A 2068 B 1496 => -27.65%
+
+== B vs A, per op (1 calls):
+   alloc   A 2048 B 1532 bytes/op  => -25.19%   (median of 20 windows of >= 16 MB per side, range A 12.02%, B 11.94%; 2048.3 -> 1532.4 bytes/call)
+   min     A 1.908 B 1.096 µs/op  => -42.57%
+   median  A 2.086 B 1.238 µs/op  => -40.66%   (per generation -41.07%..-40.66%)
+   paired median -41.49%  IQR [-43.64%, -38.52%]   (400 pairs)
+   return values: identical
+### parse-custom A/A
+[fn-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+fn-pair parse_remote_arg: A=/home/user/wt/base/packages/kit/src/runtime/shared.js
+                          B=/home/user/wt/base/packages/kit/src/runtime/shared.js (A/A)
+  workload /home/user/results/workloads/parse-remote-arg.mjs; cpu 1, node v26.15.1
+  1 cases per op; return values IDENTICAL
+  256 ops per timed batch (~2 ms, calibrated on A), 4 generations x 5 rounds x 20 pairs
+gen 1 (created A, B): median µs/op A 2.621  B 2.435  => -7.09%;  alloc bytes/op A 2067 B 2049 => -0.88%
+gen 2 (created B, A): median µs/op A 2.450  B 2.588  => +5.66%;  alloc bytes/op A 2055 B 2025 => -1.44%
+gen 3 (created A, B): median µs/op A 2.336  B 2.124  => -9.08%;  alloc bytes/op A 1988 B 2064 => +3.83%
+gen 4 (created B, A): median µs/op A 2.294  B 2.475  => +7.90%;  alloc bytes/op A 2029 B 2040 => +0.51%
+
+== B vs A, per op (1 calls):
+   alloc   A 2027 B 2049 bytes/op  => +1.07%   (median of 20 windows of >= 16 MB per side, range A 9.37%, B 5.97%; 2027.3 -> 2048.9 bytes/call)
+   min     A 1.839 B 1.854 µs/op  => +0.81%
+   median  A 2.434 B 2.428 µs/op  => -0.23%   (per generation -9.08%..+7.90%)
+   paired median -1.31%  IQR [-9.97%, +11.15%]   (400 pairs)
+   return values: identical
+ALLDONE
