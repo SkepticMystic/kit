@@ -41,9 +41,13 @@ function generate_cookie_key(domain, path, name) {
  */
 export function get_cookies(request, url) {
 	const header = request.headers.get('cookie') ?? '';
-	const initial_cookies = /** @type {Record<string, string>} */ (
-		parseCookie(header, { decode: (value) => value })
-	);
+
+	/**
+	 * The request cookies as sent, for `event.fetch` to forward. Parsed on first use,
+	 * since most requests never make a credentialed `event.fetch` call
+	 * @type {Record<string, string> | undefined}
+	 */
+	let initial_cookies;
 
 	/** @type {ReturnType<typeof parseCookie> | undefined} */
 	let default_cookies;
@@ -195,7 +199,9 @@ export function get_cookies(request, url) {
 		/** @type {Record<string, string>} */
 		const combined_cookies = {
 			// cookies sent by the user agent have lowest precedence
-			...initial_cookies
+			...(initial_cookies ??= /** @type {Record<string, string>} */ (
+				parse_header({ decode: (value) => value })
+			))
 		};
 
 		// cookies previous set during this event with cookies.set have higher precedence
