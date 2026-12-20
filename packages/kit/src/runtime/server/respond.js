@@ -83,7 +83,10 @@ const page_methods = new Set(['GET', 'HEAD', 'POST']);
 
 const allowed_page_methods = new Set(['GET', 'HEAD', 'OPTIONS']);
 
-export const respond = propagate_context(internal_respond);
+// `init_tracing` only runs when tracing is enabled, otherwise the wrapper always calls straight through
+export const respond = __SVELTEKIT_SERVER_TRACING_ENABLED__
+	? propagate_context(internal_respond)
+	: internal_respond;
 
 /**
  * @param {Request} request
