@@ -1,0 +1,10 @@
+import { rows } from './m1-table.mjs';
+const T = ['home', 'api-items', 'api-small', 'not-found', 'gen-member'];
+const f = (x) => (x >= 0 ? '+' : '') + x.toFixed(0);
+const g = (x) => (x >= 0 ? '+' : '') + x.toFixed(1);
+const line = (n, name, inv) => { const { out } = rows(n, inv); console.log(name.padEnd(14) + T.map((t) => (f(out[t].alloc_b) + ' ' + g(out[t].med) + '%').padStart(15)).join('')); };
+console.log('tracing OFF, 12 gens, alloc B Δ / mutator-median Δ%   cols: ' + T.join(' | '));
+line('rr-aa-nt', 'A/A run1'); line('rr3-aa-nt', 'A/A run2', false);
+for (const v of ['telemetry']) line(`rr-${v}_nt`, v);
+for (const v of ['propagate', 'cookie', 'reserved', 'nodetype', 'prefix', 'skiprr']) line(`rr-${v}_nt`, v);
+line('rr-sequence_nt', 'sequence'); line('rr-merged_nt', 'merged'); line('rr-skiprr_nt-vs-prefix', 'skiprr/prefix');

@@ -1,0 +1,13 @@
+diff --git a/apps/ssr/vite.config.js b/apps/ssr/vite.config.js
+index 37750aecb..4b022edf2 100644
+--- a/apps/ssr/vite.config.js
++++ b/apps/ssr/vite.config.js
+@@ -30,7 +30,7 @@ export default defineConfig({
+ 			adapter: bench_adapter,
+ 			compilerOptions: { experimental: { async: true } },
+ 			experimental: { remoteFunctions: true },
+-			tracing: { server: true },
++			tracing: { server: process.env.KIT_BENCH_TRACING !== 'off' },
+ 			version: { name: 'bench' },
+ 			output: { linkHeaderPreload: true },
+ 			paths: { relative: false },

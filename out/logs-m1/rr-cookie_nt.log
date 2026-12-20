@@ -1,0 +1,28 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base_nt vs cookie_nt: 5 request types, 12 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base_nt: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:54:56.722Z
+  cookie_nt: /home/user/wt/lazy-fetch-cookie-parse @ e61b8849dc (HEAD), built 2026-12-20T11:55:14.592Z
+gen 1 (slots base_nt, cookie_nt): cookie_nt vs base_nt per-type medians, geometric mean -0.69% [types -4.43%..+1.93%]; alloc -0.10% [-1.39%..+1.07%]
+gen 2 (slots cookie_nt, base_nt): cookie_nt vs base_nt per-type medians, geometric mean -2.42% [types -11.16%..+2.46%]; alloc -0.46% [-2.13%..+1.04%]
+gen 3 (slots base_nt, cookie_nt): cookie_nt vs base_nt per-type medians, geometric mean +0.32% [types -3.12%..+2.18%]; alloc +0.60% [-2.32%..+7.42%]
+gen 4 (slots cookie_nt, base_nt): cookie_nt vs base_nt per-type medians, geometric mean +0.40% [types -1.81%..+3.30%]; alloc -1.06% [-2.03%..-0.36%]
+gen 5 (slots base_nt, cookie_nt): cookie_nt vs base_nt per-type medians, geometric mean -2.59% [types -5.58%..+1.07%]; alloc -2.15% [-8.71%..-0.10%]
+gen 6 (slots cookie_nt, base_nt): cookie_nt vs base_nt per-type medians, geometric mean -1.97% [types -3.02%..-0.60%]; alloc -0.81% [-2.98%..+0.24%]
+gen 7 (slots base_nt, cookie_nt): cookie_nt vs base_nt per-type medians, geometric mean -3.38% [types -11.15%..+1.73%]; alloc -0.90% [-2.37%..+0.28%]
+gen 8 (slots cookie_nt, base_nt): cookie_nt vs base_nt per-type medians, geometric mean +1.66% [types +0.74%..+3.64%]; alloc -1.33% [-2.13%..-0.47%]
+gen 9 (slots base_nt, cookie_nt): cookie_nt vs base_nt per-type medians, geometric mean -2.95% [types -8.12%..+0.12%]; alloc -0.36% [-1.73%..+0.66%]
+gen 10 (slots cookie_nt, base_nt): cookie_nt vs base_nt per-type medians, geometric mean -0.36% [types -3.47%..+3.26%]; alloc -1.04% [-3.19%..+1.40%]
+gen 11 (slots base_nt, cookie_nt): cookie_nt vs base_nt per-type medians, geometric mean +0.06% [types -2.59%..+3.31%]; alloc -0.14% [-0.63%..+0.28%]
+gen 12 (slots cookie_nt, base_nt): cookie_nt vs base_nt per-type medians, geometric mean +0.32% [types -2.99%..+3.55%]; alloc -0.13% [-2.06%..+2.16%]
+
+per request type (1800 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 60 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB base_nt cookie_nt      B/A | min ms base_nt cookie_nt      B/A | med ms base_nt cookie_nt      B/A |             paired med [IQR] | gens
+home          same            171.6     170.8   -0.48% |        0.2167   0.2166   -0.05% |        0.3609   0.3623   +0.39% |   -0.33% [-25.19%, +27.49%] | -4.26%..+3.55%
+api-items     same             52.0      51.1   -1.70% |        0.0966   0.0933   -3.49% |        0.1754   0.1713   -2.30% |   -1.32% [-30.04%, +35.62%] | -8.12%..+3.64%
+api-small     same             38.4      37.9   -1.30% |        0.0380   0.0370   -2.56% |        0.0828   0.0791   -4.53% |   -4.29% [-39.52%, +53.49%] | -11.16%..+3.31%
+not-found     same            152.4     152.1   -0.21% |        0.2396   0.2356   -1.66% |        0.3879   0.3880   +0.01% |   -0.52% [-19.56%, +24.18%] | -3.29%..+1.73%
+gen-member    same            260.0     259.9   -0.07% |        0.3388   0.3370   -0.51% |        0.5190   0.5205   +0.30% |   +0.35% [-18.15%, +23.65%] | -5.58%..+3.26%
+== cookie_nt vs base_nt (geometric mean over 5 types): alloc -0.75%  min -1.66%  median -1.24%  paired-median -1.24%   per-generation medians -3.38%..+1.66%
+   alloc windows: max within-variant range 11.89% (clean windows), 9 of 600 set aside for a major GC
+responses: 5/5 identical (CSP nonces normalised)
+wrote out/ssr-pair/rr-cookie_nt.json

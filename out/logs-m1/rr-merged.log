@@ -1,0 +1,28 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base vs merged: 5 request types, 12 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:51:29.151Z
+  merged: /home/user/wt/merged-tel-seq @ c84d165d97 (HEAD), built 2026-12-20T11:52:05.962Z
+gen 1 (slots base, merged): merged vs base per-type medians, geometric mean +9.85% [types +2.72%..+20.75%]; alloc +0.21% [-0.34%..+0.68%]
+gen 2 (slots merged, base): merged vs base per-type medians, geometric mean +8.23% [types +4.73%..+13.49%]; alloc -0.18% [-1.49%..+0.60%]
+gen 3 (slots base, merged): merged vs base per-type medians, geometric mean +6.28% [types -1.78%..+13.01%]; alloc -0.13% [-2.22%..+0.70%]
+gen 4 (slots merged, base): merged vs base per-type medians, geometric mean +7.74% [types -2.53%..+12.15%]; alloc +0.25% [-0.60%..+1.00%]
+gen 5 (slots base, merged): merged vs base per-type medians, geometric mean +6.74% [types -0.36%..+15.87%]; alloc +0.30% [-1.51%..+1.31%]
+gen 6 (slots merged, base): merged vs base per-type medians, geometric mean +7.04% [types +0.79%..+14.29%]; alloc -1.57% [-6.66%..+0.54%]
+gen 7 (slots base, merged): merged vs base per-type medians, geometric mean +7.34% [types +0.34%..+12.34%]; alloc -1.18% [-8.01%..+1.50%]
+gen 8 (slots merged, base): merged vs base per-type medians, geometric mean +5.46% [types +0.65%..+12.28%]; alloc -0.05% [-0.72%..+0.59%]
+gen 9 (slots base, merged): merged vs base per-type medians, geometric mean +6.62% [types -0.39%..+14.08%]; alloc -0.45% [-5.26%..+2.28%]
+gen 10 (slots merged, base): merged vs base per-type medians, geometric mean +9.34% [types +4.78%..+12.77%]; alloc +0.37% [-1.02%..+0.98%]
+gen 11 (slots base, merged): merged vs base per-type medians, geometric mean +5.82% [types +2.22%..+9.65%]; alloc -1.23% [-3.09%..+1.18%]
+gen 12 (slots merged, base): merged vs base per-type medians, geometric mean +4.46% [types -0.23%..+8.50%]; alloc +0.32% [-1.17%..+1.88%]
+
+per request type (1800 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 60 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp    alloc KB base    merged      B/A |   min ms base   merged      B/A |   med ms base   merged      B/A |             paired med [IQR] | gens
+home          same            182.7     184.1   +0.77% |        0.1852   0.2051  +10.77% |        0.3288   0.3710  +12.80% |  +11.67% [-15.58%, +52.63%] | +5.91%..+20.75%
+api-items     same             63.7      63.4   -0.48% |        0.0957   0.0985   +2.95% |        0.1680   0.1730   +2.94% |   +4.83% [-25.84%, +47.08%] | -0.39%..+8.06%
+api-small     same             49.1      49.0   -0.14% |        0.0394   0.0414   +4.85% |        0.0820   0.0856   +4.31% |   +4.93% [-34.34%, +65.78%] | -2.53%..+15.87%
+not-found     same            161.4     162.5   +0.72% |        0.2109   0.2349  +11.39% |        0.3422   0.3767  +10.07% |   +9.54% [-12.35%, +41.94%] | +4.71%..+13.01%
+gen-member    same            298.8     288.1   -3.58% |        0.3125   0.3266   +4.52% |        0.4597   0.4923   +7.10% |   +7.48% [-10.35%, +31.85%] | -1.78%..+11.71%
+== merged vs base (geometric mean over 5 types): alloc -0.56%  min +6.84%  median +7.38%  paired-median +7.66%   per-generation medians +4.46%..+9.85%
+   alloc windows: max within-variant range 14.82% (clean windows), 23 of 600 set aside for a major GC
+responses: 5/5 identical (CSP nonces normalised)
+wrote out/ssr-pair/rr-merged.json

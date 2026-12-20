@@ -1,0 +1,34 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair prefix_nt vs skiprr_nt: 17 request types, 6 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  prefix_nt: /home/user/wt/prerender-fix @ 54864280a7 (HEAD), built 2026-12-20T11:54:47.889Z
+  skiprr_nt: /home/user/wt/skip-default-reroute @ fbfdf7d3ea (HEAD), built 2026-12-20T11:55:02.951Z
+gen 1 (slots prefix_nt, skiprr_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -7.00% [types -15.41%..-2.09%]; alloc -0.13% [-4.22%..+8.41%]
+gen 2 (slots skiprr_nt, prefix_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -0.53% [types -5.40%..+3.42%]; alloc +0.12% [-3.82%..+3.52%]
+gen 3 (slots prefix_nt, skiprr_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -1.56% [types -5.29%..+3.44%]; alloc -1.40% [-7.44%..+5.47%]
+gen 4 (slots skiprr_nt, prefix_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean +0.75% [types -5.79%..+4.87%]; alloc -0.15% [-4.22%..+5.53%]
+gen 5 (slots prefix_nt, skiprr_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -6.71% [types -11.63%..-2.08%]; alloc -1.55% [-7.14%..+3.86%]
+gen 6 (slots skiprr_nt, prefix_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean +3.25% [types -2.86%..+7.46%]; alloc +0.72% [-1.20%..+2.46%]
+
+per request type (900 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 30 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB prefix_nt skiprr_nt      B/A | min ms prefix_nt skiprr_nt      B/A | med ms prefix_nt skiprr_nt      B/A |             paired med [IQR] | gens
+home          same            162.5     161.2   -0.75% |        0.2337   0.2344   +0.29% |        0.3871   0.3769   -2.65% |   -1.92% [-23.62%, +22.53%] | -8.60%..+7.30%
+items         same           2692.6    2684.8   -0.29% |        1.9639   1.8851   -4.01% |        2.5184   2.4546   -2.53% |   -2.18% [-10.24%, +5.43%] | -5.27%..-1.53%
+items-data    same           1813.9    1815.2   +0.07% |        1.4469   1.4294   -1.21% |        1.8180   1.7573   -3.34% |   -2.49% [-8.83%, +4.59%] | -4.76%..-0.48%
+blog          same            244.7     243.5   -0.47% |        0.4215   0.4178   -0.87% |        0.6640   0.6517   -1.86% |   -1.82% [-15.68%, +15.64%] | -7.48%..+2.97%
+api-items     same             49.4      49.4   -0.13% |        0.1007   0.0970   -3.72% |        0.1832   0.1817   -0.79% |   -0.54% [-33.70%, +44.06%] | -5.43%..+4.78%
+api-small     same             37.0      36.8   -0.43% |        0.0398   0.0381   -4.27% |        0.0841   0.0810   -3.72% |   -6.59% [-43.66%, +66.63%] | -15.41%..+6.33%
+action        same            199.1     200.1   +0.52% |        0.3250   0.3137   -3.47% |        0.5120   0.5054   -1.31% |   -1.66% [-20.70%, +20.94%] | -9.57%..+5.97%
+action-enh    same             54.9      54.7   -0.36% |        0.0892   0.0930   +4.27% |        0.2130   0.2104   -1.22% |   -1.48% [-42.58%, +66.75%] | -7.16%..+4.15%
+redirect      same             78.2      78.3   +0.12% |        0.0960   0.0940   -2.05% |        0.2046   0.2048   +0.10% |   +1.43% [-38.18%, +57.31%] | -5.96%..+3.40%
+not-found     same            148.8     148.9   +0.07% |        0.2545   0.2541   -0.16% |        0.4133   0.4103   -0.73% |   -1.33% [-21.15%, +19.98%] | -6.55%..+7.46%
+cookies       same            177.1     175.2   -1.09% |        0.3001   0.3041   +1.34% |        0.4755   0.4649   -2.22% |   -0.98% [-20.75%, +22.30%] | -10.63%..+5.46%
+stream        same            270.5     270.1   -0.14% |        0.3826   0.3879   +1.40% |        0.6088   0.5987   -1.67% |   -1.74% [-14.75%, +14.35%] | -6.20%..+3.05%
+remote-ssr    same            196.0     198.0   +0.99% |        0.2973   0.2976   +0.11% |        0.4774   0.4696   -1.64% |   -0.80% [-21.21%, +19.58%] | -6.62%..+4.98%
+remote-query  same             78.4      78.3   -0.20% |        0.0930   0.0924   -0.63% |        0.2062   0.2029   -1.61% |   -3.82% [-38.27%, +57.67%] | -10.53%..+4.87%
+gen-member    same            257.5     257.9   +0.15% |        0.3485   0.3469   -0.44% |        0.5488   0.5370   -2.15% |   -2.10% [-17.36%, +18.89%] | -7.60%..+2.53%
+gen-rest      same            190.9     189.4   -0.80% |        0.2889   0.2831   -1.99% |        0.4542   0.4496   -1.02% |   -1.87% [-22.34%, +24.22%] | -9.87%..+3.04%
+gen-static    same            181.4     181.1   -0.16% |        0.2563   0.2594   +1.23% |        0.4334   0.4211   -2.84% |   -2.21% [-23.03%, +25.17%] | -8.03%..-0.08%
+== skiprr_nt vs prefix_nt (geometric mean over 17 types): alloc -0.17%  min -0.86%  median -1.84%  paired-median -1.90%   per-generation medians -7.00%..+3.25%
+   alloc windows: max within-variant range 20.39% (clean windows), 23 of 1020 set aside for a major GC
+responses: 17/17 identical (CSP nonces normalised)
+wrote out/ssr-pair/skiprr_nt-vs-prefix.json

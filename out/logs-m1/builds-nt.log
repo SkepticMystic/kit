@@ -1,0 +1,22 @@
+[build-ssr] reserved_nt: building /home/user/kit-bench/out/ssr-work/reserved_nt/app with kit from /home/user/wt/reserved-params-only-with-query/packages/kit
+[build-ssr] reserved_nt: /home/user/kit-bench/out/ssr-builds/reserved_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+[build-ssr] prefix_nt: building /home/user/kit-bench/out/ssr-work/prefix_nt/app with kit from /home/user/wt/prerender-fix/packages/kit
+[build-ssr] prefix_nt: /home/user/kit-bench/out/ssr-builds/prefix_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+[build-ssr] nodetype_nt: building /home/user/kit-bench/out/ssr-work/nodetype_nt/app with kit from /home/user/wt/node-type-lastindexof/packages/kit
+[build-ssr] nodetype_nt: /home/user/kit-bench/out/ssr-builds/nodetype_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+[build-ssr] sequence_nt: building /home/user/kit-bench/out/ssr-work/sequence_nt/app with kit from /home/user/wt/sequence-skip-noop-transform/packages/kit
+[build-ssr] sequence_nt: /home/user/kit-bench/out/ssr-builds/sequence_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+[build-ssr] base_nt: building /home/user/kit-bench/out/ssr-work/base_nt/app with kit from /home/user/wt/base/packages/kit
+[build-ssr] base_nt: /home/user/kit-bench/out/ssr-builds/base_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+[build-ssr] merged_nt: building /home/user/kit-bench/out/ssr-work/merged_nt/app with kit from /home/user/wt/merged-tel-seq/packages/kit
+[build-ssr] merged_nt: /home/user/kit-bench/out/ssr-builds/merged_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+[build-ssr] skiprr_nt: building /home/user/kit-bench/out/ssr-work/skiprr_nt/app with kit from /home/user/wt/skip-default-reroute/packages/kit
+[build-ssr] skiprr_nt: /home/user/kit-bench/out/ssr-builds/skiprr_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+[build-ssr] telemetry_nt: building /home/user/kit-bench/out/ssr-work/telemetry_nt/app with kit from /home/user/wt/telemetry-skip-span-when-off/packages/kit
+[build-ssr] telemetry_nt: /home/user/kit-bench/out/ssr-builds/telemetry_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+[build-ssr] base2_nt: building /home/user/kit-bench/out/ssr-work/base2_nt/app with kit from /home/user/wt/base/packages/kit
+[build-ssr] base2_nt: /home/user/kit-bench/out/ssr-builds/base2_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+[build-ssr] propagate_nt: building /home/user/kit-bench/out/ssr-work/propagate_nt/app with kit from /home/user/wt/propagate-context-only-with-tracing/packages/kit
+[build-ssr] propagate_nt: /home/user/kit-bench/out/ssr-builds/propagate_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+[build-ssr] cookie_nt: building /home/user/kit-bench/out/ssr-work/cookie_nt/app with kit from /home/user/wt/lazy-fetch-cookie-parse/packages/kit
+[build-ssr] cookie_nt: /home/user/kit-bench/out/ssr-builds/cookie_nt  (3s, 368 js files, kit runtime bundled: true, externals: @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)

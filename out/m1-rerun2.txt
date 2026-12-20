@@ -1,0 +1,30 @@
+rr2-aa-on (variant vs base)
+   home             458   +0.25% mut-med  +0.29 paired  +1.52 same
+   api-items         10   +0.01% mut-med  -0.96 paired  -0.83 same
+   api-small        -23   -0.05% mut-med  -0.71 paired  -0.12 same
+   not-found        103   +0.06% mut-med  -0.36 paired  -0.46 same
+   gen-member       866   +0.29% mut-med  +0.58 paired  +0.66 same
+rr2-sequence (variant vs base)
+   home            1872   +1.00% mut-med +10.09 paired +10.05 same
+   api-items       -978   -1.49% mut-med  +2.52 paired  +2.69 same
+   api-small       -363   -0.72% mut-med  +2.82 paired  -1.21 same
+   not-found       -244   -0.15% mut-med  +9.54 paired  +8.51 same
+   gen-member        88   +0.03% mut-med  +4.72 paired  +5.56 same
+rr2-merged (variant vs base)
+   home            2097   +1.13% mut-med +10.19 paired +10.77 same
+   api-items      -1107   -1.68% mut-med  +3.39 paired  +5.71 same
+   api-small       -297   -0.59% mut-med  +4.06 paired  +1.82 same
+   not-found        979   +0.59% mut-med  +7.51 paired  +9.06 same
+   gen-member    -13846   -4.55% mut-med  +5.14 paired  +6.23 same
+rr2-sequence_nt (variant vs base)
+   home           -1588   -0.90% mut-med  +2.88 paired  +2.08 same
+   api-items       -150   -0.28% mut-med  -2.81 paired  -1.64 same
+   api-small         -3   -0.01% mut-med  -3.19 paired  -3.20 same
+   not-found        -52   -0.03% mut-med  +2.10 paired  +2.38 same
+   gen-member      -420   -0.16% mut-med  +0.22 paired  -0.13 same
+rr2-merged_nt (variant vs base)
+   home           -4287   -2.44% mut-med  +2.50 paired  +1.49 same
+   api-items      -3168   -5.97% mut-med  -2.05 paired  -2.27 same
+   api-small      -2695   -6.86% mut-med  -3.57 paired  -3.98 same
+   not-found      -3512   -2.25% mut-med  +2.31 paired  +1.99 same
+   gen-member     -6908   -2.59% mut-med  +1.07 paired  +1.16 same

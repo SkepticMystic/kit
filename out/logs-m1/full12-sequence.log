@@ -1,0 +1,40 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base vs sequence: 17 request types, 12 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:51:29.151Z
+  sequence: /home/user/wt/sequence-skip-noop-transform @ 64154ae35e (HEAD), built 2026-12-20T11:51:55.671Z
+gen 1 (slots base, sequence): sequence vs base per-type medians, geometric mean +0.40% [types -3.38%..+9.07%]; alloc -1.13% [-10.83%..+6.31%]
+gen 2 (slots sequence, base): sequence vs base per-type medians, geometric mean +2.91% [types -2.56%..+7.51%]; alloc -0.70% [-2.10%..+1.90%]
+gen 3 (slots base, sequence): sequence vs base per-type medians, geometric mean +3.03% [types -2.52%..+10.34%]; alloc +1.66% [-4.90%..+10.26%]
+gen 4 (slots sequence, base): sequence vs base per-type medians, geometric mean +0.11% [types -4.56%..+3.18%]; alloc -0.84% [-6.46%..+9.55%]
+gen 5 (slots base, sequence): sequence vs base per-type medians, geometric mean +0.57% [types -5.76%..+5.22%]; alloc +0.08% [-9.50%..+6.88%]
+gen 6 (slots sequence, base): sequence vs base per-type medians, geometric mean +1.49% [types -3.15%..+8.11%]; alloc -0.89% [-3.09%..+2.74%]
+gen 7 (slots base, sequence): sequence vs base per-type medians, geometric mean -5.48% [types -10.18%..-0.44%]; alloc -1.45% [-7.92%..+3.96%]
+gen 8 (slots sequence, base): sequence vs base per-type medians, geometric mean +1.64% [types -0.62%..+5.17%]; alloc -0.46% [-7.90%..+5.03%]
+gen 9 (slots base, sequence): sequence vs base per-type medians, geometric mean -0.86% [types -4.56%..+1.09%]; alloc +0.18% [-8.29%..+6.66%]
+gen 10 (slots sequence, base): sequence vs base per-type medians, geometric mean +0.38% [types -12.04%..+7.09%]; alloc -0.44% [-8.74%..+8.82%]
+gen 11 (slots base, sequence): sequence vs base per-type medians, geometric mean +1.83% [types -2.48%..+5.89%]; alloc +0.39% [-6.29%..+7.46%]
+gen 12 (slots sequence, base): sequence vs base per-type medians, geometric mean +1.00% [types -4.42%..+5.15%]; alloc -0.15% [-5.64%..+5.12%]
+
+per request type (1800 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 60 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp    alloc KB base  sequence      B/A |   min ms base sequence      B/A |   med ms base sequence      B/A |             paired med [IQR] | gens
+home          same            173.0     171.2   -1.04% |        0.2240   0.2214   -1.12% |        0.3787   0.3805   +0.48% |   +1.12% [-20.16%, +31.48%] | -6.31%..+5.22%
+items         same           2800.5    2795.8   -0.17% |        1.9326   1.9354   +0.14% |        2.4479   2.4663   +0.75% |   +0.37% [-7.96%, +9.21%] | -3.15%..+6.13%
+items-data    same           1815.0    1814.4   -0.03% |        1.4510   1.4348   -1.11% |        1.7829   1.7968   +0.78% |   +1.14% [-7.12%, +9.66%] | -4.56%..+6.31%
+blog          same            270.1     266.6   -1.27% |        0.4147   0.3903   -5.88% |        0.6319   0.6359   +0.63% |   +1.10% [-14.53%, +17.38%] | -4.60%..+7.51%
+api-items     same             60.2      60.4   +0.24% |        0.1045   0.1035   -0.94% |        0.1946   0.1964   +0.94% |   +1.95% [-28.69%, +42.67%] | -10.18%..+7.36%
+api-small     same             48.1      47.9   -0.32% |        0.0474   0.0472   -0.39% |        0.1020   0.1032   +1.20% |   +2.96% [-39.60%, +69.60%] | -9.08%..+9.07%
+action        same            212.4     212.0   -0.18% |        0.3112   0.3227   +3.72% |        0.4988   0.5045   +1.14% |   +0.71% [-18.12%, +25.36%] | -7.16%..+7.09%
+action-enh    same             66.8      66.6   -0.33% |        0.0933   0.0941   +0.87% |        0.2049   0.2077   +1.39% |   +3.71% [-36.59%, +62.67%] | -7.68%..+10.34%
+redirect      same             91.5      92.3   +0.90% |        0.1056   0.1063   +0.66% |        0.2129   0.2090   -1.81% |   -0.41% [-34.04%, +49.37%] | -8.67%..+4.21%
+not-found     same            159.7     158.8   -0.56% |        0.2504   0.2409   -3.77% |        0.3980   0.3983   +0.10% |   +0.63% [-18.66%, +22.86%] | -4.88%..+5.49%
+cookies       same            191.2     189.6   -0.82% |        0.2878   0.2936   +2.04% |        0.4551   0.4546   -0.09% |   +0.33% [-16.56%, +21.73%] | -5.25%..+3.81%
+stream        same            285.8     285.4   -0.14% |        0.3860   0.3921   +1.56% |        0.5917   0.5858   -1.01% |   -0.42% [-16.87%, +16.89%] | -12.04%..+6.42%
+remote-ssr    same            204.2     204.3   +0.02% |        0.2924   0.2863   -2.10% |        0.4591   0.4562   -0.63% |   -0.39% [-17.94%, +21.51%] | -6.58%..+8.11%
+remote-query  same             90.2      91.2   +1.10% |        0.1013   0.0970   -4.27% |        0.2006   0.2020   +0.71% |   -0.18% [-34.13%, +51.53%] | -4.65%..+5.15%
+gen-member    same            275.3     274.1   -0.44% |        0.3557   0.3420   -3.86% |        0.5270   0.5220   -0.94% |   -0.66% [-17.92%, +19.58%] | -2.52%..+1.84%
+gen-rest      same            205.8     203.1   -1.33% |        0.2835   0.2732   -3.63% |        0.4346   0.4348   +0.05% |   -0.03% [-16.90%, +21.65%] | -4.69%..+3.18%
+gen-static    same            195.7     194.7   -0.51% |        0.2521   0.2561   +1.60% |        0.4031   0.4045   +0.34% |   +0.27% [-19.12%, +24.54%] | -3.38%..+4.66%
+== sequence vs base (geometric mean over 17 types): alloc -0.29%  min -1.00%  median +0.23%  paired-median +0.71%   per-generation medians -5.48%..+3.03%
+   alloc windows: max within-variant range 16.83% (clean windows), 53 of 2040 set aside for a major GC
+responses: 17/17 identical (CSP nonces normalised)
+wrote out/ssr-pair/full12-sequence.json

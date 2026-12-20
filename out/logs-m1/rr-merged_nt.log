@@ -1,0 +1,28 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base_nt vs merged_nt: 5 request types, 12 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base_nt: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:54:56.722Z
+  merged_nt: /home/user/wt/merged-tel-seq @ c84d165d97 (HEAD), built 2026-12-20T11:54:59.696Z
+gen 1 (slots base_nt, merged_nt): merged_nt vs base_nt per-type medians, geometric mean +1.94% [types -2.80%..+11.12%]; alloc -3.06% [-5.39%..-1.46%]
+gen 2 (slots merged_nt, base_nt): merged_nt vs base_nt per-type medians, geometric mean +1.31% [types -2.20%..+3.71%]; alloc -4.58% [-9.54%..-1.88%]
+gen 3 (slots base_nt, merged_nt): merged_nt vs base_nt per-type medians, geometric mean +2.62% [types -2.17%..+7.77%]; alloc -3.41% [-6.61%..-1.42%]
+gen 4 (slots merged_nt, base_nt): merged_nt vs base_nt per-type medians, geometric mean -3.71% [types -10.10%..+2.39%]; alloc -4.58% [-7.74%..-1.83%]
+gen 5 (slots base_nt, merged_nt): merged_nt vs base_nt per-type medians, geometric mean +4.10% [types +1.71%..+6.31%]; alloc -5.45% [-9.22%..-1.93%]
+gen 6 (slots merged_nt, base_nt): merged_nt vs base_nt per-type medians, geometric mean +1.78% [types -2.40%..+5.82%]; alloc -4.15% [-8.34%..-0.97%]
+gen 7 (slots base_nt, merged_nt): merged_nt vs base_nt per-type medians, geometric mean +1.26% [types -3.63%..+3.38%]; alloc -4.65% [-8.73%..-2.35%]
+gen 8 (slots merged_nt, base_nt): merged_nt vs base_nt per-type medians, geometric mean -4.60% [types -10.57%..-0.34%]; alloc -4.36% [-7.99%..-1.55%]
+gen 9 (slots base_nt, merged_nt): merged_nt vs base_nt per-type medians, geometric mean +5.63% [types +1.18%..+8.02%]; alloc -4.25% [-6.87%..-2.08%]
+gen 10 (slots merged_nt, base_nt): merged_nt vs base_nt per-type medians, geometric mean +2.75% [types +1.54%..+4.08%]; alloc -4.31% [-8.94%..-1.94%]
+gen 11 (slots base_nt, merged_nt): merged_nt vs base_nt per-type medians, geometric mean +2.46% [types +0.29%..+5.78%]; alloc -3.91% [-6.46%..-2.01%]
+gen 12 (slots merged_nt, base_nt): merged_nt vs base_nt per-type medians, geometric mean -2.49% [types -9.13%..+3.81%]; alloc -4.02% [-8.68%..-0.21%]
+
+per request type (1800 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 60 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB base_nt merged_nt      B/A | min ms base_nt merged_nt      B/A | med ms base_nt merged_nt      B/A |             paired med [IQR] | gens
+home          same            171.7     167.4   -2.47% |        0.2123   0.2235   +5.26% |        0.3336   0.3462   +3.79% |   +3.74% [-21.09%, +35.79%] | -2.94%..+8.02%
+api-items     same             51.8      48.7   -5.97% |        0.0908   0.0937   +3.16% |        0.1652   0.1617   -2.16% |   -1.35% [-31.68%, +42.22%] | -9.80%..+6.31%
+api-small     same             38.3      35.4   -7.77% |        0.0364   0.0363   -0.30% |        0.0802   0.0810   +0.98% |   -1.95% [-41.67%, +71.32%] | -10.57%..+11.12%
+not-found     same            152.4     148.3   -2.67% |        0.2345   0.2357   +0.51% |        0.3481   0.3620   +3.97% |   +2.91% [-15.41%, +27.43%] | -1.90%..+7.98%
+gen-member    same            260.4     254.3   -2.35% |        0.3299   0.3268   -0.93% |        0.4726   0.4780   +1.14% |   +1.27% [-17.00%, +19.96%] | -0.34%..+4.18%
+== merged_nt vs base_nt (geometric mean over 5 types): alloc -4.27%  min +1.51%  median +1.52%  paired-median +0.90%   per-generation medians -4.60%..+5.63%
+   alloc windows: max within-variant range 12.67% (clean windows), 5 of 600 set aside for a major GC
+responses: 5/5 identical (CSP nonces normalised)
+wrote out/ssr-pair/rr-merged_nt.json

@@ -1,0 +1,22 @@
+✔ done
+[build-ssr] base: /home/user/kit-bench/out/ssr-builds/base  (3s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+✔ done
+[build-ssr] base2: /home/user/kit-bench/out/ssr-builds/base2  (4s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+✔ done
+[build-ssr] telemetry: /home/user/kit-bench/out/ssr-builds/telemetry  (4s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+✔ done
+[build-ssr] propagate: /home/user/kit-bench/out/ssr-builds/propagate  (4s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+✔ done
+[build-ssr] cookie: /home/user/kit-bench/out/ssr-builds/cookie  (4s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+✔ done
+[build-ssr] reserved: /home/user/kit-bench/out/ssr-builds/reserved  (3s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+✔ done
+[build-ssr] nodetype: /home/user/kit-bench/out/ssr-builds/nodetype  (3s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+✔ done
+[build-ssr] sequence: /home/user/kit-bench/out/ssr-builds/sequence  (4s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+✔ done
+[build-ssr] prefix: /home/user/kit-bench/out/ssr-builds/prefix  (3s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+✔ done
+[build-ssr] skiprr: /home/user/kit-bench/out/ssr-builds/skiprr  (3s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)
+✔ done
+[build-ssr] merged: /home/user/kit-bench/out/ssr-builds/merged  (3s, 368 js files, kit runtime bundled: true, externals: @opentelemetry/api, @sveltejs/kit, @sveltejs/kit/hooks, @sveltejs/kit/internal, @sveltejs/kit/internal/server, @sveltejs/kit/params, cookie, devalue)

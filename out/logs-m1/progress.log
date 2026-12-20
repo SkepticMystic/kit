@@ -1,0 +1,24 @@
+done aa-2 11:57:36
+done aa-nt-1 11:59:57
+done aa-nt-2 12:02:14
+done telemetry-vs-base 12:04:27
+done propagate-vs-base 12:06:54
+done cookie-vs-base 12:09:24
+done reserved-vs-base 12:11:55
+done nodetype-vs-base 12:14:17
+done sequence-vs-base 12:16:42
+done prefix-vs-base 12:19:08
+done skiprr-vs-base 12:21:38
+done merged-vs-base 12:24:09
+done skiprr-vs-prefix 12:26:42
+done telemetry_nt-vs-base 12:29:09
+done propagate_nt-vs-base 12:31:31
+done cookie_nt-vs-base 12:34:05
+done reserved_nt-vs-base 12:36:19
+done nodetype_nt-vs-base 12:38:40
+done sequence_nt-vs-base 12:40:58
+done prefix_nt-vs-base 12:43:06
+done skiprr_nt-vs-base 12:45:31
+done merged_nt-vs-base 12:47:57
+done skiprr_nt-vs-prefix 12:50:22
+ALLDONE

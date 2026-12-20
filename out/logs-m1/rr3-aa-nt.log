@@ -1,0 +1,28 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base2_nt vs base_nt: 5 request types, 12 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base2_nt: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:55:08.938Z
+  base_nt: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:54:56.722Z
+gen 1 (slots base2_nt, base_nt): base_nt vs base2_nt per-type medians, geometric mean +1.23% [types -1.38%..+4.19%]; alloc -0.79% [-2.63%..+0.48%]
+gen 2 (slots base_nt, base2_nt): base_nt vs base2_nt per-type medians, geometric mean +1.05% [types +0.14%..+1.96%]; alloc +0.34% [-0.03%..+0.86%]
+gen 3 (slots base2_nt, base_nt): base_nt vs base2_nt per-type medians, geometric mean -2.70% [types -5.37%..-0.73%]; alloc -0.04% [-1.32%..+0.53%]
+gen 4 (slots base_nt, base2_nt): base_nt vs base2_nt per-type medians, geometric mean -5.93% [types -18.77%..+0.81%]; alloc +0.22% [-1.56%..+2.34%]
+gen 5 (slots base2_nt, base_nt): base_nt vs base2_nt per-type medians, geometric mean +5.93% [types +1.07%..+9.88%]; alloc -0.40% [-2.79%..+1.33%]
+gen 6 (slots base_nt, base2_nt): base_nt vs base2_nt per-type medians, geometric mean -1.09% [types -3.94%..+2.00%]; alloc -1.44% [-6.31%..+1.90%]
+gen 7 (slots base2_nt, base_nt): base_nt vs base2_nt per-type medians, geometric mean -2.48% [types -11.31%..+2.97%]; alloc +0.11% [-0.28%..+0.82%]
+gen 8 (slots base_nt, base2_nt): base_nt vs base2_nt per-type medians, geometric mean -4.87% [types -9.28%..+1.31%]; alloc -0.16% [-1.63%..+0.47%]
+gen 9 (slots base2_nt, base_nt): base_nt vs base2_nt per-type medians, geometric mean -0.18% [types -2.10%..+3.39%]; alloc -0.20% [-0.64%..+0.13%]
+gen 10 (slots base_nt, base2_nt): base_nt vs base2_nt per-type medians, geometric mean +0.79% [types -1.85%..+2.93%]; alloc -1.58% [-6.92%..+0.10%]
+gen 11 (slots base2_nt, base_nt): base_nt vs base2_nt per-type medians, geometric mean -1.54% [types -3.53%..+0.30%]; alloc +1.75% [-0.14%..+8.59%]
+gen 12 (slots base_nt, base2_nt): base_nt vs base2_nt per-type medians, geometric mean -0.43% [types -2.91%..+1.04%]; alloc +0.09% [-0.65%..+1.11%]
+
+per request type (1800 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 60 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB base2_nt   base_nt      B/A | min ms base2_nt  base_nt      B/A | med ms base2_nt  base_nt      B/A |             paired med [IQR] | gens
+home          same            171.7     171.6   -0.01% |        0.2102   0.2097   -0.27% |        0.3574   0.3545   -0.81% |   -0.99% [-21.62%, +26.91%] | -9.28%..+5.80%
+api-items     same             52.0      51.9   -0.23% |        0.0951   0.0963   +1.27% |        0.1725   0.1710   -0.91% |   +0.08% [-30.36%, +41.25%] | -10.63%..+9.88%
+api-small     same             38.5      38.4   -0.36% |        0.0398   0.0396   -0.53% |        0.0850   0.0830   -2.38% |   -4.12% [-41.39%, +65.25%] | -18.77%..+3.39%
+not-found     same            152.0     152.3   +0.22% |        0.2283   0.2257   -1.13% |        0.3733   0.3707   -0.69% |   -0.15% [-19.85%, +23.38%] | -6.12%..+7.33%
+gen-member    same            259.5     260.2   +0.29% |        0.3277   0.3329   +1.60% |        0.5145   0.5108   -0.74% |   -0.50% [-15.87%, +16.64%] | -8.07%..+5.76%
+== base_nt vs base2_nt (geometric mean over 5 types): alloc -0.02%  min +0.18%  median -1.11%  paired-median -1.15%   per-generation medians -5.93%..+5.93%
+   alloc windows: max within-variant range 13.41% (clean windows), 17 of 600 set aside for a major GC
+responses: 5/5 identical (CSP nonces normalised)
+wrote out/ssr-pair/rr3-aa-nt.json

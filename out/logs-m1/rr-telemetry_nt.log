@@ -1,0 +1,28 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair base_nt vs telemetry_nt: 5 request types, 12 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  base_nt: /home/user/wt/base @ f9d091c463 (HEAD), built 2026-12-20T11:54:56.722Z
+  telemetry_nt: /home/user/wt/telemetry-skip-span-when-off @ 1d41fb980e (HEAD), built 2026-12-20T11:55:05.940Z
+gen 1 (slots base_nt, telemetry_nt): telemetry_nt vs base_nt per-type medians, geometric mean -8.98% [types -13.45%..-4.86%]; alloc -4.48% [-8.77%..-2.06%]
+gen 2 (slots telemetry_nt, base_nt): telemetry_nt vs base_nt per-type medians, geometric mean -1.76% [types -5.19%..+0.71%]; alloc -3.45% [-6.02%..-1.79%]
+gen 3 (slots base_nt, telemetry_nt): telemetry_nt vs base_nt per-type medians, geometric mean -2.26% [types -4.94%..+1.81%]; alloc -4.38% [-8.08%..-1.90%]
+gen 4 (slots telemetry_nt, base_nt): telemetry_nt vs base_nt per-type medians, geometric mean -1.92% [types -4.74%..+5.13%]; alloc -3.39% [-4.88%..-1.77%]
+gen 5 (slots base_nt, telemetry_nt): telemetry_nt vs base_nt per-type medians, geometric mean +3.85% [types +0.69%..+7.49%]; alloc -3.36% [-7.01%..-1.32%]
+gen 6 (slots telemetry_nt, base_nt): telemetry_nt vs base_nt per-type medians, geometric mean -5.85% [types -10.23%..-2.36%]; alloc -2.72% [-4.81%..-0.96%]
+gen 7 (slots base_nt, telemetry_nt): telemetry_nt vs base_nt per-type medians, geometric mean -4.95% [types -11.81%..+0.11%]; alloc -3.61% [-4.41%..-1.60%]
+gen 8 (slots telemetry_nt, base_nt): telemetry_nt vs base_nt per-type medians, geometric mean -4.58% [types -7.16%..+2.69%]; alloc -3.49% [-6.33%..-0.81%]
+gen 9 (slots base_nt, telemetry_nt): telemetry_nt vs base_nt per-type medians, geometric mean -1.24% [types -2.71%..+1.03%]; alloc -2.93% [-7.46%..-1.02%]
+gen 10 (slots telemetry_nt, base_nt): telemetry_nt vs base_nt per-type medians, geometric mean -2.82% [types -7.03%..-0.58%]; alloc -2.96% [-5.72%..+0.52%]
+gen 11 (slots base_nt, telemetry_nt): telemetry_nt vs base_nt per-type medians, geometric mean -4.82% [types -9.73%..-2.28%]; alloc -3.57% [-5.30%..-2.17%]
+gen 12 (slots telemetry_nt, base_nt): telemetry_nt vs base_nt per-type medians, geometric mean -2.45% [types -4.64%..+4.52%]; alloc -5.12% [-10.28%..-1.67%]
+
+per request type (1800 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 60 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB base_nt telemetry_nt      B/A | min ms base_nt telemetry_nt      B/A | med ms base_nt telemetry_nt      B/A |             paired med [IQR] | gens
+home          same            171.6     168.6   -1.77% |        0.2596   0.2376   -8.47% |        0.4174   0.4035   -3.32% |   -3.61% [-26.97%, +27.03%] | -11.49%..+7.49%
+api-items     same             51.9      49.3   -4.93% |        0.1063   0.1051   -1.16% |        0.1984   0.1962   -1.09% |   -1.36% [-33.05%, +46.91%] | -4.86%..+4.52%
+api-small     same             38.5      36.1   -6.07% |        0.0441   0.0429   -2.77% |        0.0945   0.0921   -2.55% |   -4.78% [-43.21%, +65.08%] | -13.45%..+5.47%
+not-found     same            152.5     147.7   -3.18% |        0.2912   0.2564  -11.93% |        0.4399   0.4209   -4.31% |   -4.91% [-25.18%, +19.87%] | -11.81%..+3.56%
+gen-member    same            260.1     254.0   -2.32% |        0.3927   0.3837   -2.30% |        0.5953   0.5647   -5.16% |   -4.68% [-22.81%, +14.35%] | -9.72%..+2.17%
+== telemetry_nt vs base_nt (geometric mean over 5 types): alloc -3.67%  min -5.42%  median -3.30%  paired-median -3.88%   per-generation medians -8.98%..+3.85%
+   alloc windows: max within-variant range 12.85% (clean windows), 7 of 600 set aside for a major GC
+responses: 5/5 identical (CSP nonces normalised)
+wrote out/ssr-pair/rr-telemetry_nt.json

@@ -1,0 +1,28 @@
+[ssr-pair.mjs] waiting for /home/user/kit-bench/.bench.lock ...
+ssr-pair prefix_nt vs skiprr_nt: 5 request types, 12 generations x 5 rounds x 30 pairs, warmup 200/type, one worker (isolate) per variant, cpu 1, node v26.15.1
+  prefix_nt: /home/user/wt/prerender-fix @ 54864280a7 (HEAD), built 2026-12-20T11:54:47.889Z
+  skiprr_nt: /home/user/wt/skip-default-reroute @ fbfdf7d3ea (HEAD), built 2026-12-20T11:55:02.951Z
+gen 1 (slots prefix_nt, skiprr_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -2.79% [types -5.52%..+3.48%]; alloc -1.01% [-2.73%..-0.26%]
+gen 2 (slots skiprr_nt, prefix_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -5.71% [types -10.69%..+4.29%]; alloc -1.06% [-2.11%..-0.69%]
+gen 3 (slots prefix_nt, skiprr_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -0.21% [types -1.67%..+1.07%]; alloc -0.54% [-2.48%..+0.72%]
+gen 4 (slots skiprr_nt, prefix_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -0.15% [types -1.88%..+1.56%]; alloc +0.69% [-0.96%..+2.61%]
+gen 5 (slots prefix_nt, skiprr_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -3.44% [types -5.28%..-0.42%]; alloc -0.94% [-2.12%..+0.48%]
+gen 6 (slots skiprr_nt, prefix_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -5.87% [types -8.79%..-3.08%]; alloc -0.92% [-2.46%..+0.07%]
+gen 7 (slots prefix_nt, skiprr_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean +0.42% [types -2.80%..+2.80%]; alloc -0.63% [-2.13%..+0.85%]
+gen 8 (slots skiprr_nt, prefix_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean +1.04% [types -0.89%..+3.51%]; alloc -0.40% [-1.22%..+0.73%]
+gen 9 (slots prefix_nt, skiprr_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -5.76% [types -7.76%..-2.53%]; alloc -0.93% [-2.88%..+0.67%]
+gen 10 (slots skiprr_nt, prefix_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean +0.14% [types -2.40%..+3.62%]; alloc -0.03% [-1.07%..+1.11%]
+gen 11 (slots prefix_nt, skiprr_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean +1.28% [types -0.97%..+2.98%]; alloc -0.79% [-4.32%..+1.89%]
+gen 12 (slots skiprr_nt, prefix_nt): skiprr_nt vs prefix_nt per-type medians, geometric mean -3.90% [types -7.67%..+1.01%]; alloc -1.71% [-3.57%..-0.49%]
+
+per request type (1800 paired requests each; ms = mutator time, GC pauses excluded; alloc = median of 60 windows of >=16 MB per variant, major-GC windows set aside; gens = range of the per-generation median ratios)
+type          resp   alloc KB prefix_nt skiprr_nt      B/A | min ms prefix_nt skiprr_nt      B/A | med ms prefix_nt skiprr_nt      B/A |             paired med [IQR] | gens
+home          same            171.0     170.5   -0.28% |        0.2087   0.1952   -6.45% |        0.3289   0.3200   -2.70% |   -3.37% [-24.01%, +24.55%] | -8.79%..+0.67%
+api-items     same             51.9      51.2   -1.40% |        0.0974   0.0954   -2.04% |        0.1574   0.1557   -1.10% |   -2.00% [-29.39%, +35.94%] | -7.76%..+4.29%
+api-small     same             38.5      38.0   -1.48% |        0.0411   0.0392   -4.64% |        0.0746   0.0743   -0.37% |   -0.23% [-38.95%, +57.42%] | -6.16%..+3.62%
+not-found     same            152.8     152.0   -0.51% |        0.2296   0.2163   -5.78% |        0.3442   0.3347   -2.76% |   -3.76% [-21.90%, +17.79%] | -10.69%..+1.20%
+gen-member    same            259.9     259.6   -0.12% |        0.3344   0.3152   -5.75% |        0.4615   0.4470   -3.14% |   -2.32% [-19.17%, +14.70%] | -7.00%..+2.98%
+== skiprr_nt vs prefix_nt (geometric mean over 5 types): alloc -0.76%  min -4.94%  median -2.02%  paired-median -2.34%   per-generation medians -5.87%..+1.28%
+   alloc windows: max within-variant range 14.31% (clean windows), 9 of 600 set aside for a major GC
+responses: 5/5 identical (CSP nonces normalised)
+wrote out/ssr-pair/rr-skiprr_nt-vs-prefix.json
