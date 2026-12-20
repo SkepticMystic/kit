@@ -1,20 +1,16 @@
 import { expect, test } from 'vitest';
 import path from 'node:path';
-import { should_ignore, has_children } from './utils.js';
-
-// We need to test the warning_preprocessor functionality
-// Since it's not exported, we'll recreate the relevant parts for testing
-const options_regex = /(export\s+const\s+(prerender|csr|ssr|trailingSlash))\s*=/s;
+import { find_page_options_in_component, has_children } from './utils.js';
 
 /**
+ * Whether the warning preprocessor warns about a page option in this `<script>` content
  * @param {string} content
  * @param {string} filename
  */
 function should_warn_for_content(content, filename) {
 	const basename = path.basename(filename);
 	if (basename.startsWith('+page.') || basename.startsWith('+layout.')) {
-		const match = content.match(options_regex);
-		return match && match.index !== undefined && !should_ignore(content, match.index);
+		return find_page_options_in_component(`<script>${content}</script>`).length > 0;
 	}
 	return false;
 }
@@ -145,6 +141,37 @@ test.each([
 ])('warning behavior: %s', (_description, content, filename, should_warn) => {
 	const result = should_warn_for_content(content, filename);
 	expect(result).toBe(should_warn);
+});
+
+test.each([
+	['no script', '<p>export const ssr = false;</p>', []],
+	['instance script', '<script>\n\texport const ssr = false;\n</script>', ['export const ssr']],
+	[
+		'module and instance script, in order',
+		'<script module>export const prerender = true;</script>\n<script lang="ts">export const csr = false;</script>',
+		['export const prerender', 'export const csr']
+	],
+	[
+		'script attributes',
+		'<script context="module" lang=\'ts\' data-x=y>export const trailingSlash = "always";</script>',
+		['export const trailingSlash']
+	],
+	['script inside an HTML comment', '<!-- <script>export const ssr = false;</script> -->', []],
+	[
+		'script inside a style block',
+		'<style>/* <script>export const ssr = false;</script> */</style>',
+		[]
+	],
+	['self-closing script', '<script src="x.js" />export const ssr = false;', []],
+	['empty script', '<script></script><p>export const ssr = false;</p>', []],
+	[
+		'closing tag with whitespace',
+		'<script>export const ssr = false;</script >',
+		['export const ssr']
+	],
+	['option in a script comment', '<script>// export const ssr = false;</script>', []]
+])('page options in component: %s', (_description, content, expected) => {
+	expect(find_page_options_in_component(content)).toEqual(expected);
 });
 
 test.each([
