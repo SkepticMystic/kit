@@ -24,6 +24,7 @@ import { count_non_ssi_comments, is_prerendering } from '../utils.js';
 import { hash_bytes } from './hash_bytes.js';
 import { handle_error_and_jsonify } from '../errors.js';
 import * as env from '<sveltekit:generated>/env/config.js';
+import { get_public_env_payload } from '../env_module.js';
 import { collect_remote_data } from '../remote-functions.js';
 // @ts-ignore
 import Root from '../../components/root.svelte';
@@ -396,7 +397,7 @@ export async function render_response({
 		}
 
 		if (client.uses_env_dynamic_public) {
-			properties.push(`env: ${load_env_eagerly ? 'null' : devalue.uneval(env.rendered_env)}`);
+			properties.push(`env: ${load_env_eagerly ? 'null' : get_public_env_payload()}`);
 		}
 
 		if (chunks) {
