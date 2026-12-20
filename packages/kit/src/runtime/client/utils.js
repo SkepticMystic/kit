@@ -145,7 +145,7 @@ export function get_link_info(a, base, uses_hash_router) {
 		!url ||
 		!!target ||
 		is_external_url(url, base, uses_hash_router) ||
-		(a.getAttribute('rel') || '').split(/\s+/).includes('external');
+		!!a.getAttribute('rel')?.split(/\s+/).includes('external');
 
 	const download = url?.origin === origin && a.hasAttribute('download');
 
