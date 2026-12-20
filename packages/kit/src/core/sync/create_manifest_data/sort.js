@@ -63,9 +63,23 @@ export function sort_routes(routes) {
 		return parts;
 	}
 
+	/** @type {Map<string, ReturnType<typeof get_parts>[]>} */
+	const segments_cache = new Map();
+
+	/** @param {string} id */
+	function get_segments(id) {
+		let segments = segments_cache.get(id);
+		if (!segments) {
+			segments = split_route_id(id).map(get_parts);
+			segments_cache.set(id, segments);
+		}
+
+		return segments;
+	}
+
 	return routes.sort((route_a, route_b) => {
-		const segments_a = split_route_id(route_a.id).map(get_parts);
-		const segments_b = split_route_id(route_b.id).map(get_parts);
+		const segments_a = get_segments(route_a.id);
+		const segments_b = get_segments(route_b.id);
 
 		for (let i = 0; i < Math.max(segments_a.length, segments_b.length); i += 1) {
 			const segment_a = segments_a[i] ?? [EMPTY];
