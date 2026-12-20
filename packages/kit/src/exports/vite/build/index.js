@@ -108,7 +108,7 @@ export function plugin_compile(
 		config: {
 			// avoids overwriting the base setting that's also set by Vitest
 			order: 'pre',
-			handler(config) {
+			async handler(config) {
 				let kit_global;
 				let sourcemapIgnoreList;
 
@@ -136,6 +136,7 @@ export function plugin_compile(
 
 				manifest_data = create_manifest_data(kit, root);
 				set_manifest_data(manifest_data);
+				await sync.init_typescript();
 				sync.all(kit, root, manifest_data);
 
 				// add entry points for every endpoint...

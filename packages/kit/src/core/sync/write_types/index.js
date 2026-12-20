@@ -4,7 +4,7 @@ import MagicString from 'magic-string';
 import { walk, resolve_entry } from '../../../utils/filesystem.js';
 import { compact } from '../../../utils/array.js';
 import { posixify } from '../../../utils/os.js';
-import { ts } from '../typescript/index.js';
+import { assert_typescript_initialized, ts } from '../typescript/index.js';
 import { write_if_changed, property_key } from '../utils.js';
 import { is_page_route } from '../create_manifest_data/index.js';
 const remove_relative_parent_traversals = (/** @type {string} */ path) =>
@@ -56,6 +56,7 @@ function remove_empty_directories(dir, root = dir) {
  * @param {string} root The project root directory
  */
 export function write_all_types(config, manifest_data, root) {
+	assert_typescript_initialized();
 	if (!ts) return;
 
 	const types_dir = `${config.outDir}/types`;
@@ -173,6 +174,7 @@ export function write_all_types(config, manifest_data, root) {
  * @param {string} root The project root directory
  */
 export function write_types(config, manifest_data, file, root) {
+	assert_typescript_initialized();
 	if (!ts) return;
 
 	if (!path.basename(file).startsWith('+')) {

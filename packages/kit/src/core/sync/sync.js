@@ -14,6 +14,8 @@ import { load_explicit_env } from '../env.js';
 import { write_env } from './write_env.js';
 import { write_app_manifest } from './write_app_manifest.js';
 
+export { init_typescript } from './typescript/index.js';
+
 /**
  * Update SvelteKit's generated files
  * @param {ValidatedConfig} config

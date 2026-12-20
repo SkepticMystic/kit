@@ -2,10 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chdir } from 'node:process';
 import { extract_svelte_config, load_vite_config } from '../packages/kit/src/core/config/index.js';
-import { all as syncAll } from '../packages/kit/src/core/sync/sync.js';
+import { all as syncAll, init_typescript } from '../packages/kit/src/core/sync/sync.js';
 import create_manifest_data from '../packages/kit/src/core/sync/create_manifest_data/index.js';
 
 // This isn't strictly necessary, but it eliminates some annoying warnings in CI
+
+await init_typescript();
 
 for (const directories of [
 	'packages/kit/test/apps',

@@ -76,6 +76,7 @@ export async function dev(
 		return fetch(info, init);
 	};
 
+	await sync.init_typescript();
 	write_tsconfig(svelte_config, root);
 
 	/** @type {ManifestData} */
