@@ -315,8 +315,8 @@ class CspReportOnlyProvider extends BaseProvider {
 }
 
 export class Csp {
-	/** @readonly */
-	nonce = generate_nonce();
+	/** @type {string | undefined} */
+	#nonce;
 
 	/** @type {CspProvider} */
 	csp_provider;
@@ -335,6 +335,14 @@ export class Csp {
 		this.#use_hashes = mode === 'hash' || (mode === 'auto' && prerender);
 		this.csp_provider = new CspProvider(this.#use_hashes, directives);
 		this.report_only_provider = new CspReportOnlyProvider(this.#use_hashes, reportOnly);
+	}
+
+	/**
+	 * Generated on first read, so that pages that don't use a nonce don't pay for one.
+	 * Each `Csp` (one per response) gets its own, and every read returns the same value.
+	 */
+	get nonce() {
+		return (this.#nonce ??= generate_nonce());
 	}
 
 	/**
