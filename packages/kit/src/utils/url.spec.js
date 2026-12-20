@@ -1,6 +1,7 @@
 import { assert, describe, expect } from 'vitest';
 import {
 	resolve,
+	decode_pathname,
 	normalize_path,
 	relative_pathname,
 	make_trackable,
@@ -138,6 +139,25 @@ describe('matches_external_allowlist_entry', (test) => {
 			false
 		);
 		assert.equal(matches_external_allowlist_entry('https://evil.com', 'https://google.de'), false);
+	});
+});
+
+describe('decode_pathname', (test) => {
+	test('decodes everything but %25', () => {
+		assert.equal(decode_pathname('/caf%C3%A9/a%20b'), '/café/a b');
+		assert.equal(decode_pathname('/100%25/%2525'), '/100%25/%2525');
+		assert.equal(decode_pathname('/a%2Fb%3F'), '/a%2Fb%3F');
+	});
+
+	test('returns pathnames without a % as they are', () => {
+		for (const pathname of ['/', '/a/b/', '/café', '/a b', '/\ud800', '']) {
+			assert.equal(decode_pathname(pathname), pathname);
+		}
+	});
+
+	test('throws on malformed escapes', () => {
+		expect(() => decode_pathname('/%E0%A4%A')).toThrow(URIError);
+		expect(() => decode_pathname('/%')).toThrow(URIError);
 	});
 });
 

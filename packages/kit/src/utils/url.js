@@ -90,6 +90,9 @@ export function normalize_path(path, trailing_slash) {
  * @param {string} pathname
  */
 export function decode_pathname(pathname) {
+	// `decodeURI` only changes (or throws on) `%` escapes, so without a `%` there is nothing to do
+	if (!pathname.includes('%')) return pathname;
+
 	return pathname.split('%25').map(decodeURI).join('%25');
 }
 
