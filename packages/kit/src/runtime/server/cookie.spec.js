@@ -310,6 +310,19 @@ describe('cookies in prod', () => {
 		assert.equal(header, 'a=f%C3%BC; b=foo+bar; c=f%C3%B6; d=öf; e=f%C3%A4; f=foo+bar');
 	});
 
+	test('serialized cookie header uses the cookies the request arrived with', () => {
+		const url = new URL('https://example.com');
+		const request = new Request(url, { headers: { cookie: 'a=f%C3%BC; b=foo+bar' } });
+		const { get_cookie_header, set_trailing_slash } = get_cookies(request, url);
+		set_trailing_slash('ignore');
+
+		// changes to the request headers after the event was created are not forwarded
+		request.headers.set('cookie', 'x=y');
+
+		assert.equal(get_cookie_header(url, null), 'a=f%C3%BC; b=foo+bar');
+		assert.equal(get_cookie_header(url, 'c=d'), 'a=f%C3%BC; b=foo+bar; c=d');
+	});
+
 	test('get all cookies from header and set calls', () => {
 		const { cookies } = cookies_setup();
 		expect(cookies.getAll()).toEqual([{ name: 'a', value: 'b' }]);
