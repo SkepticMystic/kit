@@ -41,6 +41,12 @@ export function resolve(id, params) {
 	return prefix_path(resolved);
 }
 
+// a page resolves many links against the same path, so the
+// prefix is kept for the last path it was computed for
+/** @type {string | undefined} */
+let last_after_base;
+let last_prefix = '';
+
 /** @param {string} resolved */
 function prefix_path(resolved) {
 	if (relative) {
@@ -48,10 +54,14 @@ function prefix_path(resolved) {
 
 		if (store && !store.state.prerendering?.fallback) {
 			const after_base = store.event.url.pathname.slice(base.length);
-			const segments = after_base.split('/').slice(2);
-			const prefix = segments.map(() => '..').join('/') || '.';
 
-			return prefix + resolved;
+			if (after_base !== last_after_base) {
+				const segments = after_base.split('/').slice(2);
+				last_prefix = segments.map(() => '..').join('/') || '.';
+				last_after_base = after_base;
+			}
+
+			return last_prefix + resolved;
 		}
 	}
 
