@@ -64,20 +64,23 @@ class BaseProvider {
 	/** @type {import('types').CspDirectives} */
 	#directives;
 
-	/** @type {Set<import('types').Csp.Source>} */
-	#script_src = new Set();
+	// the sources added for this response, each set created on first add
+	// as most pages add nothing to most directives
 
-	/** @type {Set<import('types').Csp.Source>} */
-	#script_src_elem = new Set();
+	/** @type {Set<import('types').Csp.Source> | undefined} */
+	#script_src;
 
-	/** @type {Set<import('types').Csp.Source>} */
-	#style_src = new Set();
+	/** @type {Set<import('types').Csp.Source> | undefined} */
+	#script_src_elem;
 
-	/** @type {Set<import('types').Csp.Source>} */
-	#style_src_attr = new Set();
+	/** @type {Set<import('types').Csp.Source> | undefined} */
+	#style_src;
 
-	/** @type {Set<import('types').Csp.Source>} */
-	#style_src_elem = new Set();
+	/** @type {Set<import('types').Csp.Source> | undefined} */
+	#style_src_attr;
+
+	/** @type {Set<import('types').Csp.Source> | undefined} */
+	#style_src_elem;
 
 	/** @type {boolean} */
 	script_needs_nonce;
@@ -171,11 +174,11 @@ class BaseProvider {
 	/** @param {CspSource} source */
 	add_script(source) {
 		if (this.#script_src_needs_csp) {
-			this.#script_src.add(source);
+			(this.#script_src ??= new Set()).add(source);
 		}
 
 		if (this.#script_src_elem_needs_csp) {
-			this.#script_src_elem.add(source);
+			(this.#script_src_elem ??= new Set()).add(source);
 		}
 	}
 
@@ -184,14 +187,16 @@ class BaseProvider {
 		if (!this.style_needs_csp) return;
 
 		if (this.#style_src_needs_csp) {
-			this.#style_src.add(source);
+			(this.#style_src ??= new Set()).add(source);
 		}
 
 		if (this.#style_src_attr_needs_csp) {
-			this.#style_src_attr.add(source);
+			(this.#style_src_attr ??= new Set()).add(source);
 		}
 
 		if (this.#style_src_elem_needs_csp) {
+			const style_src_elem = (this.#style_src_elem ??= new Set());
+
 			// this is the sha256 hash for the string "/* empty */"
 			// adding it so that svelte does not break csp
 			// see https://github.com/sveltejs/svelte/pull/7800
@@ -201,13 +206,13 @@ class BaseProvider {
 			if (
 				d['style-src-elem'] &&
 				!d['style-src-elem'].includes(sha256_empty_comment_hash) &&
-				!this.#style_src_elem.has(sha256_empty_comment_hash)
+				!style_src_elem.has(sha256_empty_comment_hash)
 			) {
-				this.#style_src_elem.add(sha256_empty_comment_hash);
+				style_src_elem.add(sha256_empty_comment_hash);
 			}
 
 			if (source !== sha256_empty_comment_hash) {
-				this.#style_src_elem.add(source);
+				style_src_elem.add(source);
 			}
 		}
 	}
@@ -227,11 +232,11 @@ class BaseProvider {
 		/**
 		 * @template {'style-src' | 'style-src-attr' | 'style-src-elem' | 'script-src' | 'script-src-elem'} K
 		 * @param {K} key
-		 * @param {Set<import('types').Csp.Source>} sources
+		 * @param {Set<import('types').Csp.Source> | undefined} sources
 		 * @param {import('types').CspDirectives[K]} [base]
 		 */
 		const merge_sources = (key, sources, base) => {
-			if (sources.size > 0) {
+			if (sources && sources.size > 0) {
 				directives[key] = /** @type {import('types').CspDirectives[K]} */ ([
 					...(base || []),
 					...sources
@@ -305,9 +310,9 @@ class CspReportOnlyProvider extends BaseProvider {
 		// if there are any directives, we need a report-uri or report-to (or both)
 		// else it's just an expensive noop.
 		if (
-			Object.values(directives).some((v) => !!v) &&
 			!directives['report-to']?.length &&
-			!directives['report-uri']?.length
+			!directives['report-uri']?.length &&
+			Object.values(directives).some((v) => !!v)
 		) {
 			e.csp_report_only_missing_report();
 		}
