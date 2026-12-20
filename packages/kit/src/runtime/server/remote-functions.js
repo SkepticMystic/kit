@@ -394,6 +394,8 @@ async function handle_remote_call_internal(event, state, id) {
  * @param {RequestState} state
  */
 export async function collect_remote_data(data, event, state) {
+	if (!state.remote.explicit && !state.remote.implicit) return data;
+
 	/**
 	 *
 	 * @param {unknown} error
