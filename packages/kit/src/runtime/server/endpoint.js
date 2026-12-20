@@ -39,7 +39,7 @@ export async function render_endpoint(event, state, mod) {
 		});
 	}
 
-	if (state.prerendering && !state.prerendering.inside_reroute && !prerender) {
+	if (state.prerendering && !state.inside_reroute && !prerender) {
 		if (state.depth > 0) {
 			// if request came from a prerendered page, bail
 			e.prerender_endpoint_not_prerenderable({ id: /** @type {string} */ (event.route.id) });
@@ -71,7 +71,7 @@ export async function render_endpoint(event, state, mod) {
 			e.endpoint_invalid_response({ path: event.url.pathname });
 		}
 
-		if (state.prerendering && (!state.prerendering.inside_reroute || prerender)) {
+		if (state.prerendering && (!state.inside_reroute || prerender)) {
 			// The returned Response might have immutable Headers
 			// so we should clone them before trying to mutate them.
 			// We also need to clone the response body since it may be read twice during prerendering
@@ -82,7 +82,7 @@ export async function render_endpoint(event, state, mod) {
 			});
 			cloned.headers.set('x-sveltekit-prerender', String(prerender));
 
-			if (state.prerendering.inside_reroute && prerender) {
+			if (state.inside_reroute && prerender) {
 				// Without this, the route wouldn't be recorded as prerendered,
 				// because there's nothing after reroute that would do that.
 				cloned.headers.set(

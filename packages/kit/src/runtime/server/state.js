@@ -37,6 +37,7 @@ export function create_request_state(options) {
 		emulator: options.emulator,
 		prerendering: options.prerendering,
 		prerender_default: undefined,
+		inside_reroute: false,
 		error: false,
 		depth: 0,
 		rerouted_url: null,
