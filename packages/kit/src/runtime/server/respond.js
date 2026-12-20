@@ -175,9 +175,12 @@ export async function internal_respond(request, state) {
 		}
 	}
 
-	for (const key of url.searchParams.keys()) {
-		if (key.startsWith('x-sveltekit-')) {
-			return text(`Cannot use reserved query parameter "${key}"`, { status: 400 });
+	// skip creating `url.searchParams` and an iterator when there is no query string
+	if (url.search) {
+		for (const key of url.searchParams.keys()) {
+			if (key.startsWith('x-sveltekit-')) {
+				return text(`Cannot use reserved query parameter "${key}"`, { status: 400 });
+			}
 		}
 	}
 
