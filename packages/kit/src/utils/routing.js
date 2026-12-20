@@ -322,6 +322,12 @@ export const segment_pattern = new RegExp(
 	'g'
 );
 
+// `[` starts a param or an escape sequence, `?` and `#` a query or hash, and `//` is an empty segment
+const non_static_route_id = /[[?#]|\/\//;
+
+// a whole `/(group)` segment, which `get_route_segments` leaves out
+const group_segment = /\/\([^/)]+\)(?=\/|$)/g;
+
 /**
  * Populate a route ID with params to resolve a pathname.
  * @example
@@ -340,6 +346,12 @@ export const segment_pattern = new RegExp(
  */
 export function resolve_route(id, params) {
 	// Only the route portion should undergo group removal, parameter replacement and escape decoding.
+	// With no params, escape sequences, query, hash or empty segments, only groups need removing.
+	// An ID with params comes with `params`, so the check below stays off its path
+	if (!params && id[0] === '/' && !non_static_route_id.test(id)) {
+		return id.includes('(') ? id.replace(group_segment, '') || '/' : id;
+	}
+
 	const [route, suffix = ''] = id.split(/([?#].*)/s);
 
 	const segments = get_route_segments(route);

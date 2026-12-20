@@ -586,6 +586,35 @@ describe('resolve_route', () => {
 	});
 
 	test.each([
+		['/', '/'],
+		['/about', '/about'],
+		['/settings/profile/', '/settings/profile/'],
+		['/a.b/c-d_e~', '/a.b/c-d_e~'],
+		['/a%2Fb%25', '/a%2Fb%25'],
+		['/møte', '/møte'],
+		['/foo)', '/foo)'],
+		['/a]b', '/a]b'],
+		['/(app)', '/'],
+		['/(app)/', '/'],
+		['/(app)/admin', '/admin'],
+		['/(app)/settings/billing/', '/settings/billing/'],
+		['/(a)/(b)/x/(c)', '/x'],
+		['/((a)/x', '/x'],
+		['/(a))', '/(a))'],
+		['/(a)b', '/(a)b'],
+		['/b(a)', '/b(a)'],
+		['/()', '/()'],
+		['/a//b', '/a/b'],
+		['//x', '/x'],
+		['/a/b//', '/a/b/'],
+		['/x?y=/(a)', '/x?y=/(a)'],
+		['/(app)/x#top', '/x#top']
+	])('resolvePath resolves the route without params %j to %j', (id, expected) => {
+		assert.equal(resolve_route(id), expected);
+		assert.equal(resolve_route(id, {}), expected);
+	});
+
+	test.each([
 		{ id: '/blog/[one]/[two]', params: { one: 'one' }, code: 'route_param_missing', name: 'two' },
 		{ id: '/blog/[page-slug]', params: {}, code: 'route_param_missing', name: 'page-slug' },
 		{
