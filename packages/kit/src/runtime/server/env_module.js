@@ -11,13 +11,18 @@ let etag;
 let headers;
 
 /**
+ * The public env serialized with `devalue`, for `/_app/env.js` and the pages. It is computed once,
+ * as the env is set before the first request and doesn't change
+ */
+export function get_public_env_payload() {
+	return (payload ??= devalue.uneval(rendered_env));
+}
+
+/**
  * @param {Request} request
  * @returns {Response}
  */
 export function get_public_env(request) {
-	const env = rendered_env;
-
-	payload ??= devalue.uneval(env);
 	etag ??= `W/${Date.now()}`;
 	headers ??= new Headers({
 		'content-type': 'application/javascript; charset=utf-8',
@@ -28,5 +33,5 @@ export function get_public_env(request) {
 		return new Response(undefined, { status: 304, headers });
 	}
 
-	return new Response(`export const env=${payload}`, { headers });
+	return new Response(`export const env=${get_public_env_payload()}`, { headers });
 }
