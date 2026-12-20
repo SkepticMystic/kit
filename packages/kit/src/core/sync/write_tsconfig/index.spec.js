@@ -4,6 +4,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { afterEach, expect, test, vi } from 'vitest';
 import { process_config, validate_config } from '../../config/index.js';
+import { ts } from '../typescript/index.js';
 import { write_tsconfig } from './index.js';
 
 /** @type {string[]} */
@@ -120,4 +121,43 @@ test('reports tsconfig parse errors with their location and no stack trace', () 
 
 	expect(error).toBeKitError('tsconfig_parse_failed');
 	expect(error.stack).toBe(`${error.message}\n    at tsconfig.json:3:2`);
+});
+
+/**
+ * @param {boolean} service_worker
+ */
+function write_app_with_service_worker(service_worker) {
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'svelte-kit-tsconfig-'));
+	dirs.push(root);
+	vi.spyOn(process, 'cwd').mockReturnValue(root);
+
+	fs.writeFileSync(
+		path.join(root, 'tsconfig.json'),
+		JSON.stringify({ extends: '$app/tsconfig', include: ['src'] })
+	);
+	fs.mkdirSync(path.join(root, 'src'));
+	fs.writeFileSync(path.join(root, 'src/app.ts'), '');
+	if (service_worker) fs.writeFileSync(path.join(root, 'src/service-worker.ts'), '');
+
+	const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+	const read_directory = vi.spyOn(ts.sys, 'readDirectory');
+	write_tsconfig(process_config(validate_config({}), root), root);
+
+	return { warn, read_directory };
+}
+
+test('warns if the service worker is not excluded', () => {
+	const { warn } = write_app_with_service_worker(true);
+
+	expect(warn).toHaveBeenCalledOnce();
+	expect(warn).toContainKitDiagnostic('tsconfig_invalid', {
+		contains: ['"src/service-worker" should be added to the "exclude" array']
+	});
+});
+
+test('does not list the included files if there is no service worker', () => {
+	const { warn, read_directory } = write_app_with_service_worker(false);
+
+	expect(read_directory).not.toHaveBeenCalled();
+	expect(warn).not.toHaveBeenCalled();
 });
