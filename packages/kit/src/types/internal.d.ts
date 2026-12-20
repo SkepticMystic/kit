@@ -253,8 +253,6 @@ export interface PrerenderOptions {
 	remote_responses: Map<string, Promise<any>>;
 	/** Route IDs whose resolution module has been emitted, shared across the whole prerender run so that each only generates once */
 	resolved_route_ids: Set<string>;
-	/** True for the duration of a call to the `reroute` hook */
-	inside_reroute?: boolean;
 }
 
 export type RecursiveRequired<T> = {
@@ -739,6 +737,11 @@ export interface RequestState {
 	 * prerender option is inherited by the endpoint, unless overridden.
 	 */
 	prerender_default?: PrerenderOption;
+	/**
+	 * True while prerendering for the duration of this request's `reroute` hook, and for the
+	 * requests it makes with `event.fetch` (they copy it when forking the state)
+	 */
+	inside_reroute: boolean;
 	/**
 	 * True if we're currently attempting to render an error page.
 	 */

@@ -47,3 +47,11 @@ test('links to missing fragments fail the build by default', { timeout }, () => 
 	});
 	assert.match(output, /To suppress or handle this error, implement `handleMissingId`/);
 });
+
+test('prerendered pages cannot fetch non-prerenderable endpoints concurrently', { timeout }, () => {
+	const output = build('prerender-endpoint-concurrent-fetch');
+
+	expect(output).toContainKitDiagnostic('prerender_endpoint_not_prerenderable', {
+		contains: ['/a']
+	});
+});

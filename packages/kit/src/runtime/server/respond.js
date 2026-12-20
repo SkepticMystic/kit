@@ -254,11 +254,13 @@ export async function internal_respond(request, state) {
 
 	// `reroute` hooks receive pathnames, so they must not run for route-ID resolution requests
 	if (!remote_id && !is_route_id_resolution_request) {
-		const prerendering_reroute_state = state.prerendering?.inside_reroute;
+		// the flag is on this request's state rather than on `state.prerendering`, which all the
+		// subrequests of a prerendered page share, so concurrent subrequests can't leave it set
+		const inside_reroute = state.inside_reroute;
 		try {
 			// For the duration or a reroute, disable the prerendering state as reroute could call API endpoints
 			// which would end up in the wrong logic path if not disabled.
-			if (state.prerendering) state.prerendering.inside_reroute = true;
+			if (state.prerendering) state.inside_reroute = true;
 
 			// reroute could alter the given URL, so we pass a copy
 			resolved_path =
@@ -277,7 +279,7 @@ export async function internal_respond(request, state) {
 				status: 500
 			});
 		} finally {
-			if (state.prerendering) state.prerendering.inside_reroute = prerendering_reroute_state;
+			state.inside_reroute = inside_reroute;
 		}
 	}
 
@@ -473,7 +475,7 @@ export async function internal_respond(request, state) {
 	async function handle() {
 		set_trailing_slash(trailing_slash);
 
-		if (state.prerendering && !state.prerendering.fallback && !state.prerendering.inside_reroute) {
+		if (state.prerendering && !state.prerendering.fallback && !state.inside_reroute) {
 			disable_search(url);
 		}
 
