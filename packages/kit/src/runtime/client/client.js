@@ -1344,6 +1344,9 @@ function create_data_node(node, previous) {
 function diff_search_params(old_url, new_url) {
 	if (!old_url) return new Set(new_url.searchParams.keys());
 
+	// the same query string has the same params
+	if (old_url.search === new_url.search) return new Set();
+
 	const changed = new Set([...old_url.searchParams.keys(), ...new_url.searchParams.keys()]);
 
 	for (const key of changed) {
