@@ -1063,6 +1063,38 @@ test.describe('data-sveltekit attributes', () => {
 		expect(responses.length).toEqual(1);
 	});
 
+	test('data-sveltekit-preload-code="viewport" on an SVG link', async ({ page }) => {
+		/** @type {Error[]} */
+		const errors = [];
+		page.on('pageerror', (error) => errors.push(error));
+
+		/** @type {string[]} */
+		const responses = [];
+
+		const nodes_location = process.env.DEV
+			? '.svelte-kit/generated/dev/client/nodes/'
+			: '/_app/immutable/nodes/';
+
+		page.on('response', (response) => {
+			const url = response.url();
+			if (url.includes(nodes_location)) {
+				responses.push(url);
+			}
+		});
+
+		await page.goto('/data-sveltekit/preload-code/svg');
+
+		responses.length = 0;
+		await page.locator('#viewport').scrollIntoViewIfNeeded();
+		await Promise.all([
+			page.waitForTimeout(100), // wait for preloading to start
+			page.waitForLoadState('networkidle') // wait for preloading to finish
+		]);
+
+		expect(errors).toEqual([]);
+		expect(responses.length).toEqual(1);
+	});
+
 	test('data-sveltekit-preload-data', async ({ page }) => {
 		/** @type {string[]} */
 		const requests = [];
