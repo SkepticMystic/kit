@@ -334,12 +334,11 @@ export async function render_response({
 	const { data, chunks } = data_serializer.get_data(csp);
 
 	if (page_config.ssr && page_config.csr) {
-		body += `\n\t\t\t${join(
-			fetched.map((item) =>
+		body += `\n\t\t\t${fetched
+			.map((item) =>
 				serialize_data(item, resolve_opts.filterSerializedResponseHeaders, is_prerendering(state))
-			),
-			'\n\t\t\t'
-		)}`;
+			)
+			.join('\n\t\t\t')}`;
 	}
 
 	if (page_config.csr && client) {
